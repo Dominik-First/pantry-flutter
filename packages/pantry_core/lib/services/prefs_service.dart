@@ -38,6 +38,7 @@ class PrefsService extends ChangeNotifier {
   static const _barcodeFillNameKey = 'barcode_fill_name';
   static const _barcodeFillCategoryKey = 'barcode_fill_category';
   static const _barcodeFillImageKey = 'barcode_fill_image';
+  static const _smartItemInputKey = 'smart_item_input';
   static const _checklistViewKey = 'checklist_view';
   static const _checklistCheckboxPositionKey = 'checklist_checkbox_position';
   static const _composeBarPositionKey = 'compose_bar_position';
@@ -45,9 +46,11 @@ class PrefsService extends ChangeNotifier {
   static const _validDensities = {'normal', 'dense', 'compact'};
   static const _swipeActionsEnabledKey = 'swipe_actions_enabled';
   static const _startShoppingFabEnabledKey = 'start_shopping_fab_enabled';
+  static const _keepScreenOnWhileShoppingKey = 'keep_screen_on_while_shopping';
   static const _listMenuStyleKey = 'list_menu_style';
   static const _validListMenuStyles = {'grid', 'list'};
   static const _truncateItemNamesKey = 'truncate_item_names';
+  static const _notesCheckedToBottomKey = 'notes_checked_to_bottom';
   static const _itemDescriptionDisplayKey = 'item_description_display';
   static const _validItemDescriptionDisplays = {'off', 'line', 'chip'};
   static const _checklistListFilterKey = 'checklist_list_filter';
@@ -56,6 +59,8 @@ class PrefsService extends ChangeNotifier {
   static const _allListsProgressHeroHiddenKey =
       'all_lists_progress_hero_hidden';
   static const _progressHeroHiddenListIdsKey = 'progress_hero_hidden_list_ids';
+  static const _restockNoticeHiddenListIdsKey =
+      'restock_notice_hidden_list_ids';
   static const _lastSeenOnboardingVersionKey = 'last_seen_onboarding_version';
   static const _navOrderKey = 'nav_order';
   static const _navDisabledKey = 'nav_disabled';
@@ -171,6 +176,12 @@ class PrefsService extends ChangeNotifier {
   bool _barcodeFillImage = true;
   bool get barcodeFillImage => _barcodeFillImage;
 
+  /// When true (default), typing an item reads its quantity out of the name
+  /// ("2 L milk") and offers the category and amount the household used
+  /// before.
+  bool _smartItemInput = true;
+  bool get smartItemInput => _smartItemInput;
+
   /// "list" or "cards"
   String _checklistView = 'list';
   String get checklistView => _checklistView;
@@ -213,6 +224,11 @@ class PrefsService extends ChangeNotifier {
   bool _startShoppingFabEnabled = true;
   bool get startShoppingFabEnabled => _startShoppingFabEnabled;
 
+  /// When true, the screen stays awake while a shopping trip is open. Off by
+  /// default since a screen that never dims costs battery.
+  bool _keepScreenOnWhileShopping = false;
+  bool get keepScreenOnWhileShopping => _keepScreenOnWhileShopping;
+
   /// How the checklist overflow menu presents its actions: "grid" (default)
   /// shows a grid of categories that drill into their actions; "list" shows
   /// every action in one labelled list.
@@ -223,6 +239,12 @@ class PrefsService extends ChangeNotifier {
   /// each item name is kept to a single line and truncated with an ellipsis.
   bool _truncateItemNames = false;
   bool get truncateItemNames => _truncateItemNames;
+
+  /// When true, checking a task-list item in a note moves its line below the
+  /// unchecked ones, and unchecking moves it back above the checked ones. The
+  /// move is written into the note, so every client sees the same order.
+  bool _notesCheckedToBottom = false;
+  bool get notesCheckedToBottom => _notesCheckedToBottom;
 
   /// How much of an item's description its row shows: "off" (default) marks an
   /// item that has one with a note icon alone; "line" opens it on its own line
@@ -266,6 +288,11 @@ class PrefsService extends ChangeNotifier {
   Set<int> get progressHeroHiddenListIds => _progressHeroHiddenListIds;
   bool isListProgressHeroHidden(int id) =>
       _progressHeroHiddenListIds.contains(id);
+
+  /// IDs of inventories whose no-restock-checklist notice the user closed.
+  Set<int> _restockNoticeHiddenListIds = {};
+  bool isRestockNoticeHidden(int id) =>
+      _restockNoticeHiddenListIds.contains(id);
 
   /// The app version of the most recent onboarding the user finished or
   /// skipped. `null` means the user has never seen any onboarding (treat as
@@ -515,6 +542,8 @@ class PrefsService extends ChangeNotifier {
       _startShoppingFabEnabled = startShoppingFab == 'true';
     }
 
+    _keepScreenOnWhileShopping = all[_keepScreenOnWhileShoppingKey] == 'true';
+
     final listMenuStyle = all[_listMenuStyleKey];
     if (listMenuStyle != null && _validListMenuStyles.contains(listMenuStyle)) {
       _listMenuStyle = listMenuStyle;
@@ -523,6 +552,14 @@ class PrefsService extends ChangeNotifier {
     final truncateItemNames = all[_truncateItemNamesKey];
     if (truncateItemNames != null) {
       _truncateItemNames = truncateItemNames == 'true';
+    }
+
+    final smartItemInput = all[_smartItemInputKey];
+    if (smartItemInput != null) _smartItemInput = smartItemInput == 'true';
+
+    final notesCheckedToBottom = all[_notesCheckedToBottomKey];
+    if (notesCheckedToBottom != null) {
+      _notesCheckedToBottom = notesCheckedToBottom == 'true';
     }
 
     final descriptionDisplay = all[_itemDescriptionDisplayKey];
@@ -561,6 +598,15 @@ class PrefsService extends ChangeNotifier {
     final hiddenHeroIds = all[_progressHeroHiddenListIdsKey];
     if (hiddenHeroIds != null && hiddenHeroIds.isNotEmpty) {
       _progressHeroHiddenListIds = hiddenHeroIds
+          .split(',')
+          .map(int.tryParse)
+          .whereType<int>()
+          .toSet();
+    }
+
+    final hiddenRestockIds = all[_restockNoticeHiddenListIdsKey];
+    if (hiddenRestockIds != null && hiddenRestockIds.isNotEmpty) {
+      _restockNoticeHiddenListIds = hiddenRestockIds
           .split(',')
           .map(int.tryParse)
           .whereType<int>()
@@ -714,14 +760,18 @@ class PrefsService extends ChangeNotifier {
     _checklistDensity = 'normal';
     _swipeActionsEnabled = true;
     _startShoppingFabEnabled = true;
+    _keepScreenOnWhileShopping = false;
     _listMenuStyle = 'grid';
     _truncateItemNames = false;
+    _smartItemInput = true;
+    _notesCheckedToBottom = false;
     _itemDescriptionDisplay = 'off';
     _checklistListFilter = {};
     _hiddenItemChips = {};
     _checklistDoneCollapsed = true;
     _allListsProgressHeroHidden = false;
     _progressHeroHiddenListIds = {};
+    _restockNoticeHiddenListIds = {};
     _lastSeenOnboardingVersion = null;
     _navOrder = List.of(kDefaultNavOrder);
     _navDisabled = {};
@@ -765,14 +815,18 @@ class PrefsService extends ChangeNotifier {
       _checklistDensityKey,
       _swipeActionsEnabledKey,
       _startShoppingFabEnabledKey,
+      _keepScreenOnWhileShoppingKey,
       _listMenuStyleKey,
       _truncateItemNamesKey,
+      _smartItemInputKey,
+      _notesCheckedToBottomKey,
       _itemDescriptionDisplayKey,
       _checklistListFilterKey,
       _hiddenItemChipsKey,
       _checklistDoneCollapsedKey,
       _allListsProgressHeroHiddenKey,
       _progressHeroHiddenListIdsKey,
+      _restockNoticeHiddenListIdsKey,
       _lastSeenOnboardingVersionKey,
       _navOrderKey,
       _navDisabledKey,

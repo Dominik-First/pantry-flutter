@@ -45,7 +45,7 @@ Future<void> showImportToListDialog(
     if (!context.mounted) return;
 
     final lists = controller.sortedLists
-        .where((l) => l.id != kAllListsId && l.isWritable)
+        .where((l) => !isAllListsId(l.id) && l.isWritable)
         .toList();
     if (lists.isEmpty) {
       showAppToast(message: m.notesWall.importNoLists, kind: ToastKind.error);
@@ -60,6 +60,7 @@ Future<void> showImportToListDialog(
     final result = await showDialog<MarkdownImportResult>(
       context: context,
       builder: (_) => MarkdownImportDialog(
+        houseId: houseId,
         categories: controller.categoriesForList(initialId),
         reusePref: prefs.reuseExistingItems,
         reuseFeatureAvailable: ServerFeature.reuseExistingItems,
@@ -99,6 +100,7 @@ Future<void> showImportToListDialog(
         rrule: s.rrule,
         repeatFromCompletion: s.repeatFromCompletion,
         deleteOnDone: s.deleteOnDone,
+        suggestionRejected: s.suggestionRejected,
       );
       added++;
     }

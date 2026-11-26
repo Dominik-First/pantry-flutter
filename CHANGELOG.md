@@ -1,5 +1,59 @@
 # Changelog
 
+## [0.40.0](https://github.com/chenasraf/pantry-flutter/compare/v0.39.0...v0.40.0) (2026-11-22)
+
+
+### Features
+
+* **checklists:** show an item's stores as a single chip ([b7151ef](https://github.com/chenasraf/pantry-flutter/commit/b7151ef9abca19ffd68bd9b3dab8febe22e829cb))
+* **items:** fill in the amount and suggest a category as you type an item ([b8591d6](https://github.com/chenasraf/pantry-flutter/commit/b8591d6c0168427600768ec93ba6d49bb6475948))
+* **lists:** show an estimated total for the items you still need to buy ([6d3ee54](https://github.com/chenasraf/pantry-flutter/commit/6d3ee5471e95f98acef50ccae2acc57e20d7c3c3))
+* **notes:** keep a note in sync with a file in your Nextcloud, or create a note from a file ([fa88929](https://github.com/chenasraf/pantry-flutter/commit/fa8892951a746c894ea1dc244b76a60eacf63e43))
+* **notes:** show whose files a synced note is saved in when they are not yours ([ed172e3](https://github.com/chenasraf/pantry-flutter/commit/ed172e3274c4baa87f104e22993b9a73d81dc21a))
+* **onboarding:** introduce smart input when adding items ([5dcf7e0](https://github.com/chenasraf/pantry-flutter/commit/5dcf7e094254e743b6bd4453e0eac75c8ddd1296))
+* **photos:** allow attaching photos that are already in your Nextcloud files ([01622fb](https://github.com/chenasraf/pantry-flutter/commit/01622fbb729d35e234202ec49e6ad57b144216aa))
+* **shopping:** allow undoing a finished shopping trip ([c0616a0](https://github.com/chenasraf/pantry-flutter/commit/c0616a0f20e8fdb3ef89912a624d35596e059399))
+* **templates:** allow a template to add new items from its lists automatically ([96268f2](https://github.com/chenasraf/pantry-flutter/commit/96268f278778d63a43e886f0423275863fd85ba4))
+
+
+### Bug Fixes
+
+* **categories:** inventory lists will now show their names in category management ([1debdbe](https://github.com/chenasraf/pantry-flutter/commit/1debdbefd2f58b0f760456564e2ea1a6e764d1bf))
+* **desktop:** inventory rows will now show at their full height ([62f77f2](https://github.com/chenasraf/pantry-flutter/commit/62f77f2088164b0afe77e78fd3f0bf72b6e9ed2d))
+* **inventory:** setting a category or labels on several items will now offer the ones from their lists ([e9de5fc](https://github.com/chenasraf/pantry-flutter/commit/e9de5fc01785a5fbde39f35d3fc0052274f7dcc6))
+* **labels:** inventory lists will now show their names when managing labels and custom fields ([e2da700](https://github.com/chenasraf/pantry-flutter/commit/e2da700bbdf5fd61e118d5c42f4d6a95dd7c79fb))
+* **lists:** templates and lists picked when creating a list will now be saved ([892c665](https://github.com/chenasraf/pantry-flutter/commit/892c665cb7933dadaa2419a0e355399adaa11543))
+* **mobile:** swiping over a row's open actions will now close them ([fa23ca4](https://github.com/chenasraf/pantry-flutter/commit/fa23ca407eb4fa62dedec932d093bbabe33a8435))
+* **notes:** checking off checklist items in a note will now work without editing it ([1cadf6e](https://github.com/chenasraf/pantry-flutter/commit/1cadf6eb01c13217cc4fcbee4ce1178f96995719)), closes [#206](https://github.com/chenasraf/pantry-flutter/issues/206)
+
+## [0.39.0](https://github.com/chenasraf/pantry-flutter/compare/v0.38.0...v0.39.0) (2026-11-15)
+
+
+### Features
+
+* **categories:** warn when a category with the same name already exists ([22ce27b](https://github.com/chenasraf/pantry-flutter/commit/22ce27b3b90bd3fdf01cffce0e81e370f0909240))
+* **inventory:** add all-inventories view and shopping put away ([#203](https://github.com/chenasraf/pantry-flutter/issues/203)) ([2a801b8](https://github.com/chenasraf/pantry-flutter/commit/2a801b81c0c356d23351cbb850908a4244fa1641))
+* **notes:** option to move checked checklist items to the bottom of a note ([8f2c1d8](https://github.com/chenasraf/pantry-flutter/commit/8f2c1d80c28ae6739ab126d4f417746b981355d8))
+* **notes:** tap anywhere on a checklist item to check it ([e29d6b3](https://github.com/chenasraf/pantry-flutter/commit/e29d6b34d8ad9a674419ceb521b097a8c415e050))
+* **shopping:** add an option to keep the screen on while shopping ([a600e2e](https://github.com/chenasraf/pantry-flutter/commit/a600e2e5a0cdbe050f1765d65d6d189d563c1caa)), closes [#205](https://github.com/chenasraf/pantry-flutter/issues/205)
+* **shopping:** allow cancelling a shopping trip without changing any lists ([bf359e7](https://github.com/chenasraf/pantry-flutter/commit/bf359e7526ffefbb23d262a1e815fc76287c1253))
+* **shopping:** items checked on a trip are checked off when you finish it ([0130516](https://github.com/chenasraf/pantry-flutter/commit/01305162d00c33e4a34695d713f20ce68109d794))
+* **shopping:** step the amount bought on trip items ([4ca0c13](https://github.com/chenasraf/pantry-flutter/commit/4ca0c1391ff86b8b229fe89ad6cc2b7088331b99))
+
+
+### Bug Fixes
+
+* auto-refresh no longer re-downloads every list each time ([6d64c45](https://github.com/chenasraf/pantry-flutter/commit/6d64c45fa4b7ee9809e82a058f033f77c060c183))
+* **barcode:** name unnamed Open Food Facts products from lang name, category or brand ([73b55fc](https://github.com/chenasraf/pantry-flutter/commit/73b55fc80ba9bdf2a861c638e3fef9474f6bbd64))
+* **categories:** keep your category order when reordering after adding a category ([c15aa3f](https://github.com/chenasraf/pantry-flutter/commit/c15aa3fe68a33fcd91473f64cd8e9f316f97bf11))
+* **checklists:** reconnecting no longer reopens items already checked off ([84569ef](https://github.com/chenasraf/pantry-flutter/commit/84569ef049bf03f51b46ae411ae5f268a40c890b)), closes [#209](https://github.com/chenasraf/pantry-flutter/issues/209)
+* **lists:** set both on hand and target when adding to an inventory ([0dc1d10](https://github.com/chenasraf/pantry-flutter/commit/0dc1d10f97ddd0bacc870b764c6f181f46f38efa))
+* **notes:** erasing the first checklist item now removes its checkbox ([8df5341](https://github.com/chenasraf/pantry-flutter/commit/8df53410fe29bbca6462da8f97718fd1712edc03))
+* say why the server refused a change instead of only its error code ([967786b](https://github.com/chenasraf/pantry-flutter/commit/967786b9cc271104fcaeab5c42f5a8a6ba3bf6f9))
+* **shopping:** show the estimated total in the amount paid field ([b2d9dba](https://github.com/chenasraf/pantry-flutter/commit/b2d9dba47b3dc279685815dca2aa484dca47f36f))
+* show all categories, labels, stores and other lists in large households ([025852d](https://github.com/chenasraf/pantry-flutter/commit/025852d28b0a41af86f891c99c2992ffae9d3b19))
+* stop spurious connection errors when leaving the app mid-refresh ([c7e6d3a](https://github.com/chenasraf/pantry-flutter/commit/c7e6d3a12d674968ced3f3bcb6b0a44d75742a14))
+
 ## [0.38.0](https://github.com/chenasraf/pantry-flutter/compare/v0.37.1...v0.38.0) (2026-10-30)
 
 

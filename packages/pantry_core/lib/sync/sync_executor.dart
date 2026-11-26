@@ -2,6 +2,7 @@ import 'package:pantry_core/models/stock.dart';
 import 'package:pantry_core/models/category.dart';
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/custom_field.dart';
+import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/item_defaults.dart';
 import 'package:pantry_core/models/list_kind.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
@@ -9,6 +10,7 @@ import 'package:pantry_core/models/label.dart';
 import 'package:pantry_core/models/note.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/models/store.dart';
+import 'package:pantry_core/models/suggestion_rejected.dart';
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/category_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
@@ -17,6 +19,7 @@ import 'package:pantry_core/services/label_service.dart';
 import 'package:pantry_core/services/note_service.dart';
 import 'package:pantry_core/services/pending_upload_store.dart';
 import 'package:pantry_core/services/photo_service.dart';
+import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/sync/sync_op.dart';
@@ -328,6 +331,9 @@ class SyncExecutor {
           reorderPoint: op.body['reorderPoint'] as String?,
           expiresAt: op.body['expiresAt'] as int?,
           shelfLifeDays: op.body['shelfLifeDays'] as int?,
+          suggestionRejected: SuggestionRejected.fromJson(
+            op.body['suggestionRejected'],
+          ),
         );
         return SyncResult(item);
       case SyncOpKind.update:
@@ -374,7 +380,16 @@ class SyncExecutor {
         return SyncResult.empty;
       case SyncOpKind.toggle:
         if (listId == null || id == null) return SyncResult.empty;
-        final item = await svc.toggleItem(houseId, listId, id);
+        // A toggle held over a timeout may already have landed, so a replayed
+        // flip would undo it. Servers that take the target state make the
+        // replay a no-op; older ones only flip.
+        final done = op.body['done'] as bool?;
+        final item = await svc.toggleItem(
+          houseId,
+          listId,
+          id,
+          done: ServerFeature.absoluteItemToggle ? done : null,
+        );
         return SyncResult(item);
       case SyncOpKind.restore:
         if (listId == null || id == null) return SyncResult.empty;
@@ -434,9 +449,10 @@ class SyncExecutor {
         : svc.unlinkItem(op.houseId, listId, itemId);
   }
 
-  /// Attach a queued image to an item. The bytes sit in [PendingUploadStore]
-  /// under the op's uuid; if they are gone there is nothing left to send, so
-  /// the op resolves empty and drains rather than wedging the queue behind a
+  /// Attach a queued image to an item: one of the caller's Nextcloud files when
+  /// the op names a `fileId`, otherwise bytes that sit in [PendingUploadStore]
+  /// under the op's uuid. If the bytes are gone there is nothing left to send,
+  /// so the op resolves empty and drains rather than wedging the queue behind a
   /// file that will never come back.
   Future<SyncResult> _executeItemImage(
     ChecklistService svc,
@@ -445,6 +461,18 @@ class SyncExecutor {
     int itemId,
     SyncOp op,
   ) async {
+    final fileId = op.body[itemImageFileIdKey] as int?;
+    if (fileId != null) {
+      return SyncResult(
+        await svc.attachItemImageFromFile(
+          houseId,
+          listId,
+          itemId,
+          fileId: fileId,
+          mode: FileAttachMode.parse(op.body[itemImageModeKey]),
+        ),
+      );
+    }
     final bytes = await PendingUploadStore.instance.read(op.uuid);
     if (bytes == null) return SyncResult.empty;
     final item = await svc.uploadItemImage(
@@ -878,9 +906,13 @@ class SyncExecutor {
     }
     final content = note?.content;
     if (note == null || content == null) return SyncResult.empty;
-    final target = resolveTaskLine(content, ordinal: ordinal, text: text);
-    if (target == null) return SyncResult(note);
-    final updated = setChecklistItem(content, target, checked);
+    final updated = applyTaskLineWrite(
+      content,
+      ordinal: ordinal,
+      text: text,
+      checked: checked,
+      sink: body['sink'] == true,
+    );
     if (updated == content) return SyncResult(note);
     return SyncResult(await svc.updateNote(houseId, id, content: updated));
   }

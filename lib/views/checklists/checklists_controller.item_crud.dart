@@ -99,9 +99,10 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
     String? reorderPoint,
     int? expiresAt,
     int? shelfLifeDays,
+    SuggestionRejected? suggestionRejected,
   }) async {
     final list = _currentList;
-    if (list == null || list.id == kAllListsId) {
+    if (list == null || isAllListsId(list.id)) {
       throw StateError(
         list == null
             ? 'No list selected'
@@ -128,6 +129,7 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
       reorderPoint: reorderPoint,
       expiresAt: expiresAt,
       shelfLifeDays: shelfLifeDays,
+      suggestionRejected: suggestionRejected,
     );
   }
 
@@ -155,6 +157,7 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
     String? reorderPoint,
     int? expiresAt,
     int? shelfLifeDays,
+    SuggestionRejected? suggestionRejected,
   }) async {
     final listId = targetListId;
     final tempId = _sync.newTempId();
@@ -232,6 +235,8 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
           'reorderPoint': ?reorderPoint,
           'expiresAt': ?expiresAt,
           'shelfLifeDays': ?shelfLifeDays,
+          if (suggestionRejected != null && !suggestionRejected.isEmpty)
+            'suggestionRejected': suggestionRejected.toJson(),
         },
         createdAt: _now(),
       ),
@@ -516,6 +521,47 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
     }
   }
 
+  /// Attach one of the account's Nextcloud files as [item]'s image. Queued for
+  /// an item the server has not created yet, like a picture would be; there is
+  /// nothing to keep on the device, only the file's id.
+  Future<void> attachItemImageFromFile(
+    ListItem item,
+    NextcloudImagePick pick,
+  ) async {
+    if (item.id > 0 && _sync.isOnline) {
+      final updated = await _checklistService.attachItemImageFromFile(
+        houseId,
+        item.listId,
+        item.id,
+        fileId: pick.fileId,
+        mode: pick.mode,
+      );
+      final index = _items.indexWhere((i) => i.id == item.id);
+      if (index != -1) {
+        _items[index] = updated;
+        _cacheVisibleItems(item.listId);
+        notifyListeners();
+      }
+      return;
+    }
+    _sync.enqueue(
+      SyncOp(
+        uuid: SyncIds.newOpUuid(),
+        entity: SyncEntity.checklistItem,
+        op: SyncOpKind.setImage,
+        houseId: houseId,
+        parentId: item.listId,
+        entityId: item.id < 0 ? null : item.id,
+        tempEntityId: item.id < 0 ? item.id : null,
+        body: {
+          itemImageFileIdKey: pick.fileId,
+          itemImageModeKey: pick.mode.name,
+        },
+        createdAt: _now(),
+      ),
+    );
+  }
+
   Future<void> deleteItemImage(ListItem item) async {
     final index = _items.indexWhere((i) => i.id == item.id);
     if (index != -1) {
@@ -643,7 +689,7 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
   }
 
   Future<void> emptyTrash() async {
-    if (_currentList == null || _currentList!.id == kAllListsId) return;
+    if (_currentList == null || isAllListsId(_currentList!.id)) return;
     if (_isTrashMode) {
       _items = [];
       notifyListeners();
@@ -686,6 +732,7 @@ extension ChecklistsControllerItemCrud on ChecklistsController {
         parentId: item.listId,
         entityId: item.id < 0 ? null : item.id,
         tempEntityId: item.id < 0 ? item.id : null,
+        body: {'done': !item.done},
         createdAt: _now(),
       ),
     );

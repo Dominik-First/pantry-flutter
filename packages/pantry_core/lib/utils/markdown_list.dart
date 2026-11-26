@@ -142,6 +142,29 @@ List<TaskLine> taskLines(String content) {
   return out;
 }
 
+/// The ordinals of [content]'s task lines in the order a markdown renderer
+/// finishes building their list items, which is the order it asks for their
+/// checkboxes: an item completes only after the items nested in it, so a
+/// parent comes after its sub-items. Position N holds the ordinal of the Nth
+/// checkbox built.
+List<int> taskLinesInBuildOrder(String content) {
+  final out = <int>[];
+  final open = <({int ordinal, int indent})>[];
+  var ordinal = 0;
+  for (final line in content.split(RegExp(r'\r?\n'))) {
+    if (!_taskLineRe.hasMatch(line)) continue;
+    final indent = _leadingWhitespaceRe.firstMatch(line)!.end;
+    while (open.isNotEmpty && open.last.indent >= indent) {
+      out.add(open.removeLast().ordinal);
+    }
+    open.add((ordinal: ordinal++, indent: indent));
+  }
+  while (open.isNotEmpty) {
+    out.add(open.removeLast().ordinal);
+  }
+  return out;
+}
+
 /// Which task line a write recorded against [ordinal], on a line then reading
 /// [text], should land on in the [content] as it stands now — or null when no
 /// line can be named without guessing.
@@ -194,6 +217,92 @@ String setChecklistItem(String content, int ordinal, bool checked) {
     seen++;
   }
   return content;
+}
+
+/// [content] with a recorded task-line write landed on it: the line
+/// [resolveTaskLine] names is set to [checked] and, with [sink], moved by
+/// [sinkTaskLine]. A line that already holds [checked] is left where it is, so
+/// a write replayed over a body that has caught up with it changes nothing.
+String applyTaskLineWrite(
+  String content, {
+  required int ordinal,
+  required String text,
+  required bool checked,
+  bool sink = false,
+}) {
+  final target = resolveTaskLine(content, ordinal: ordinal, text: text);
+  if (target == null) return content;
+  final updated = setChecklistItem(content, target, checked);
+  if (!sink || updated == content) return updated;
+  return sinkTaskLine(updated, target);
+}
+
+final _leadingWhitespaceRe = RegExp(r'^\s*');
+
+/// [content] with the task line at [ordinal] moved among its siblings to the
+/// edge of its own state: a checked line to just below the last unchecked one,
+/// an unchecked line to just above the first checked one. A line already on
+/// its side of that boundary stays put, so lines that were left out of order
+/// are not reshuffled around it.
+///
+/// Siblings are the task lines at the same indent in one unbroken run; a blank
+/// line, a shallower line, or a non-task line at that indent ends the run. A
+/// line moves together with its more deeply indented lines (sub-items,
+/// continuations).
+String sinkTaskLine(String content, int ordinal) {
+  final lines = content.split(RegExp(r'\r?\n'));
+  int indentOf(String line) => _leadingWhitespaceRe.firstMatch(line)!.end;
+
+  int? at;
+  var seen = 0;
+  for (var i = 0; i < lines.length && at == null; i++) {
+    if (_taskLineRe.hasMatch(lines[i]) && seen++ == ordinal) at = i;
+  }
+  if (at == null) return content;
+  final indent = indentOf(lines[at]);
+
+  bool isSibling(int i) =>
+      _taskLineRe.hasMatch(lines[i]) && indentOf(lines[i]) == indent;
+  bool isChild(int i) =>
+      lines[i].trim().isNotEmpty && indentOf(lines[i]) > indent;
+
+  var runStart = at;
+  for (var i = at - 1; i >= 0; i--) {
+    if (isChild(i)) continue;
+    if (!isSibling(i)) break;
+    runStart = i;
+  }
+
+  final entries = <({int start, int end, bool checked})>[];
+  var i = runStart;
+  while (i < lines.length && isSibling(i)) {
+    final start = i;
+    final checked = _taskLineRe.firstMatch(lines[i])!.group(2)! != ' ';
+    i++;
+    while (i < lines.length && isChild(i)) {
+      i++;
+    }
+    entries.add((start: start, end: i, checked: checked));
+  }
+
+  final target = entries.indexWhere((e) => e.start == at);
+  final moving = entries[target];
+  final int insertAt;
+  if (moving.checked) {
+    final lastUnchecked = entries.lastIndexWhere((e) => !e.checked);
+    if (lastUnchecked < target) return content;
+    insertAt = lastUnchecked + 1;
+  } else {
+    final firstChecked = entries.indexWhere((e) => e.checked);
+    if (firstChecked == -1 || firstChecked > target) return content;
+    insertAt = firstChecked;
+  }
+
+  final order = [...entries]..removeAt(target);
+  order.insert(insertAt > target ? insertAt - 1 : insertAt, moving);
+  final run = [for (final e in order) ...lines.sublist(e.start, e.end)];
+  lines.replaceRange(runStart, i, run);
+  return lines.join('\n');
 }
 
 /// Flip the `[ ]` / `[x]` state of the checkbox at position [ordinal] (0-based,

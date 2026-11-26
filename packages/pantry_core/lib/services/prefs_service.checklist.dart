@@ -159,6 +159,36 @@ extension PrefsServiceChecklistSetters on PrefsService {
     notifyListeners();
   }
 
+  Future<void> setSmartItemInput(bool value) async {
+    if (_smartItemInput == value) return;
+    _smartItemInput = value;
+    await _storage.write(
+      key: PrefsService._smartItemInputKey,
+      value: value.toString(),
+    );
+    notifyListeners();
+  }
+
+  Future<void> setKeepScreenOnWhileShopping(bool value) async {
+    if (_keepScreenOnWhileShopping == value) return;
+    _keepScreenOnWhileShopping = value;
+    await _storage.write(
+      key: PrefsService._keepScreenOnWhileShoppingKey,
+      value: value.toString(),
+    );
+    notifyListeners();
+  }
+
+  Future<void> setNotesCheckedToBottom(bool value) async {
+    if (_notesCheckedToBottom == value) return;
+    _notesCheckedToBottom = value;
+    await _storage.write(
+      key: PrefsService._notesCheckedToBottomKey,
+      value: value.toString(),
+    );
+    notifyListeners();
+  }
+
   Future<void> setItemDescriptionDisplay(String value) async {
     if (!PrefsService._validItemDescriptionDisplays.contains(value)) return;
     if (_itemDescriptionDisplay == value) return;
@@ -232,6 +262,15 @@ extension PrefsServiceChecklistSetters on PrefsService {
       value: _progressHeroHiddenListIds.isEmpty
           ? ''
           : _progressHeroHiddenListIds.join(','),
+    );
+    notifyListeners();
+  }
+
+  Future<void> hideRestockNotice(int id) async {
+    if (!_restockNoticeHiddenListIds.add(id)) return;
+    await _storage.write(
+      key: PrefsService._restockNoticeHiddenListIdsKey,
+      value: _restockNoticeHiddenListIds.join(','),
     );
     notifyListeners();
   }

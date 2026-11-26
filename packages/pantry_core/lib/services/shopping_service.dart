@@ -4,8 +4,10 @@ import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/shopping_history_row.dart';
 import 'package:pantry_core/models/shopping_presence_entry.dart';
 import 'package:pantry_core/models/shopping_reminder.dart';
+import 'package:pantry_core/models/shopping_put_away.dart';
 import 'package:pantry_core/models/shopping_review.dart';
 import 'package:pantry_core/models/shopping_session.dart';
+import 'package:pantry_core/models/shopping_undo.dart';
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/cache_store.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -173,10 +175,21 @@ class ShoppingService {
 
   /// (4) Close the session (irreversible). Throws [ShoppingSessionConflict]
   /// (from a 409) carrying the already-closed session when called twice.
-  Future<ShoppingSession> close(int houseId, int sessionId) async {
+  /// [putAway] moves bought items to the inventories picked in the review;
+  /// items it leaves out keep what their tick restocked.
+  Future<ShoppingSession> close(
+    int houseId,
+    int sessionId, {
+    List<PutAwayEntry> putAway = const [],
+  }) async {
     try {
       final session = await _api.post<Map<String, dynamic>, ShoppingSession>(
         '${_base(houseId)}/sessions/$sessionId/close',
+        body: putAway.isEmpty
+            ? null
+            : {
+                'putAway': [for (final e in putAway) e.toJson()],
+              },
         fromJson: ShoppingSession.fromJson,
       );
       cacheSession(null);
@@ -185,6 +198,29 @@ class ShoppingService {
       final existing = _sessionFromErrorBody(e);
       if (e.statusCode == 409 && existing != null) {
         // Already closed is closed: the cached trip is as stale as the caller's.
+        cacheSession(null);
+        throw ShoppingSessionConflict(existing);
+      }
+      rethrow;
+    }
+  }
+
+  /// (4a) Cancel the trip for everyone on it: it ends with nothing checked on
+  /// it reaching the lists and no stock changed. Sent directly, never queued —
+  /// a 409 means a housemate finished it first and their checks went through,
+  /// which the shopper has to be told rather than have replayed later.
+  /// Throws [ShoppingSessionConflict] carrying the already-ended session.
+  Future<ShoppingSession> abort(int houseId, int sessionId) async {
+    try {
+      final session = await _api.post<Map<String, dynamic>, ShoppingSession>(
+        '${_base(houseId)}/sessions/$sessionId/abort',
+        fromJson: ShoppingSession.fromJson,
+      );
+      cacheSession(null);
+      return session;
+    } on ApiException catch (e) {
+      final existing = _sessionFromErrorBody(e);
+      if (e.statusCode == 409 && existing != null) {
         cacheSession(null);
         throw ShoppingSessionConflict(existing);
       }
@@ -473,6 +509,17 @@ class ShoppingService {
     return _api.delete('${_base(houseId)}/sessions/$sessionId');
   }
 
+  /// (23) Walk back a finished trip: reopen what it checked off and take what
+  /// it put away back out. Sent directly for the same reason as
+  /// [deleteSession]. A 409 [ApiException] means the trip can no longer be
+  /// undone — still live, cancelled, or already undone.
+  Future<ShoppingUndoResult> undoSession(int houseId, int sessionId) {
+    return _api.post<Map<String, dynamic>, ShoppingUndoResult>(
+      '${_base(houseId)}/sessions/$sessionId/undo',
+      fromJson: ShoppingUndoResult.fromJson,
+    );
+  }
+
   // -- Helpers ---------------------------------------------------------------
 
   static List<ShoppingPresenceEntry> _parsePresence(List data) => data
@@ -506,7 +553,8 @@ class ShoppingService {
   }
 }
 
-/// Thrown by [ShoppingService.createSession] / [ShoppingService.close] on a 409,
+/// Thrown by [ShoppingService.createSession] / [ShoppingService.close] /
+/// [ShoppingService.abort] on a 409,
 /// carrying the session the server returned so the UI can offer Resume / End.
 class ShoppingSessionConflict implements Exception {
   final ShoppingSession session;

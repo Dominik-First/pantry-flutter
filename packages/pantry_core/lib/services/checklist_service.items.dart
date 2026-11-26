@@ -9,55 +9,28 @@ extension ChecklistServiceItems on ChecklistService {
     return _fetchAllItems('${listPath(houseId, listId)}/items', sortBy: sortBy);
   }
 
-  /// Aggregate items across every (non-deleted) list in the house. Backs the
-  /// synthetic "All lists" meta view. Items carry their real `listId` so all
-  /// per-item operations resolve correctly against the underlying list.
+  /// Aggregate items across every (non-deleted) list of [kind] in the house.
+  /// Backs the synthetic "All lists" and "All inventories" meta views. Items
+  /// carry their real `listId` so all per-item operations resolve correctly
+  /// against the underlying list.
   Future<List<ListItem>> getHouseItems(
     int houseId, {
     String sortBy = 'newest',
+    ListKind kind = ListKind.checklist,
   }) async {
-    return _fetchAllItems('/houses/$houseId/items', sortBy: sortBy);
+    final path = kind.isChecklist
+        ? '/houses/$houseId/items'
+        : '${kindPath(houseId, kind)}/items';
+    return _fetchAllItems(path, sortBy: sortBy);
   }
 
-  /// Page through an items endpoint until every item is retrieved. The server
-  /// caps the number of items returned per request, so a single call silently
-  /// drops the trailing items of long lists — when sorted by category that
-  /// looks like the last categories disappearing entirely.
-  Future<List<ListItem>> _fetchAllItems(
-    String path, {
-    required String sortBy,
-  }) async {
-    const pageSize = 500;
-    final all = <ListItem>[];
-    final seenIds = <int>{};
-    var offset = 0;
-    while (true) {
-      final page = await ApiClient.instance.get<List, List<ListItem>>(
-        path,
-        query: {
-          'sortBy': sortBy,
-          'limit': pageSize.toString(),
-          'offset': offset.toString(),
-        },
-        fromJson: (data) => data
-            .map((e) => ListItem.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      );
-      var added = 0;
-      for (final item in page) {
-        if (seenIds.add(item.id)) {
-          all.add(item);
-          added++;
-        }
-      }
-      // A short page is the last page. `added == 0` guards against a server
-      // that ignores `offset` and returns the same page every request — left
-      // unchecked that loops forever, appending until the app runs out of
-      // memory.
-      if (page.length < pageSize || added == 0) break;
-      offset += pageSize;
-    }
-    return all;
+  Future<List<ListItem>> _fetchAllItems(String path, {required String sortBy}) {
+    return ApiClient.instance.getAll(
+      path,
+      query: {'sortBy': sortBy},
+      fromJson: ListItem.fromJson,
+      idOf: (item) => item.id,
+    );
   }
 
   Future<ListItem> moveItem(
@@ -107,6 +80,7 @@ extension ChecklistServiceItems on ChecklistService {
     String? reorderPoint,
     int? expiresAt,
     int? shelfLifeDays,
+    SuggestionRejected? suggestionRejected,
   }) async {
     final loginName = AuthService.instance.credentials?.loginName;
     return ApiClient.instance.post<Map<String, dynamic>, ListItem>(
@@ -140,6 +114,8 @@ extension ChecklistServiceItems on ChecklistService {
           'expiresAt': ?expiresAt,
           'shelfLifeDays': ?shelfLifeDays,
         },
+        if (ServerFeature.itemMemory && suggestionRejected != null)
+          'suggestionRejected': suggestionRejected.toJson(),
       },
       fromJson: (data) => ListItem.fromJson(data),
     );
@@ -256,18 +232,11 @@ extension ChecklistServiceItems on ChecklistService {
     );
   }
 
-  Future<List<ListItem>> getDeletedItems(
-    int houseId,
-    int listId, {
-    int limit = 200,
-    int offset = 0,
-  }) async {
-    return ApiClient.instance.get<List, List<ListItem>>(
+  Future<List<ListItem>> getDeletedItems(int houseId, int listId) {
+    return ApiClient.instance.getAll(
       '${listPath(houseId, listId)}/items/trash',
-      query: {'limit': limit.toString(), 'offset': offset.toString()},
-      fromJson: (data) => data
-          .map((e) => ListItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      fromJson: ListItem.fromJson,
+      idOf: (item) => item.id,
     );
   }
 
@@ -292,18 +261,11 @@ extension ChecklistServiceItems on ChecklistService {
     await ApiClient.instance.delete('${listPath(houseId, listId)}/items/trash');
   }
 
-  Future<List<ListItem>> getArchivedItems(
-    int houseId,
-    int listId, {
-    int limit = 200,
-    int offset = 0,
-  }) async {
-    return ApiClient.instance.get<List, List<ListItem>>(
+  Future<List<ListItem>> getArchivedItems(int houseId, int listId) {
+    return ApiClient.instance.getAll(
       '${listPath(houseId, listId)}/items/archive',
-      query: {'limit': limit.toString(), 'offset': offset.toString()},
-      fromJson: (data) => data
-          .map((e) => ListItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      fromJson: ListItem.fromJson,
+      idOf: (item) => item.id,
     );
   }
 
@@ -321,9 +283,17 @@ extension ChecklistServiceItems on ChecklistService {
     );
   }
 
-  Future<ListItem> toggleItem(int houseId, int listId, int itemId) async {
+  /// Flips the item's done state, or with [done] sets it to that state and
+  /// leaves an item already there untouched.
+  Future<ListItem> toggleItem(
+    int houseId,
+    int listId,
+    int itemId, {
+    bool? done,
+  }) async {
     return ApiClient.instance.post<Map<String, dynamic>, ListItem>(
       '${listPath(houseId, listId)}/items/$itemId/toggle',
+      body: done == null ? null : {'done': done},
       fromJson: (data) => ListItem.fromJson(data),
     );
   }
@@ -342,6 +312,21 @@ extension ChecklistServiceItems on ChecklistService {
       fileName: fileName,
       mimeType: mimeType,
       fieldName: 'image',
+      fromJson: (data) => ListItem.fromJson(data),
+    );
+  }
+
+  /// Attach one of the caller's own Nextcloud files as the item's image.
+  Future<ListItem> attachItemImageFromFile(
+    int houseId,
+    int listId,
+    int itemId, {
+    required int fileId,
+    required FileAttachMode mode,
+  }) async {
+    return ApiClient.instance.post<Map<String, dynamic>, ListItem>(
+      '${listPath(houseId, listId)}/items/$itemId/image/files',
+      body: {'fileId': fileId, 'mode': mode.name},
       fromJson: (data) => ListItem.fromJson(data),
     );
   }

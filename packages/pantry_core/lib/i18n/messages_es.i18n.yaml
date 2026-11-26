@@ -188,6 +188,14 @@ onboarding:
   templateMockTyped: "Le"
   templateMockFirst: "Leche"
   templateMockSecond: "Lechuga"
+  smartInputTitle: "Escríbelo como lo dirías"
+  smartInputBody: 'Escribe "2 L de leche" y Pantry rellena la cantidad y sugiere una categoría según lo que tu hogar eligió antes para ese artículo. Lo que escribas o elijas tú siempre tiene prioridad.'
+  smartInputHow(String settings, String section, String toggle): "Descarta una sugerencia que no quieras con su ✕. Para dejar de recibir sugerencias, desactiva ${toggle} en ${settings} → ${section}."
+  smartInputMockTyped: "2 L de leche"
+  smartInputMockName: "leche"
+  smartInputMockAmount: "2 L"
+  smartInputMockCategory: "Lácteos"
+  smartInputMemoryNote(String version): "* Las sugerencias de categoría requieren Pantry para Nextcloud v${version}+"
   dev:
     showOnboarding: "Mostrar introducción"
     pickLastSeenTitle: "Ver novedades"
@@ -231,7 +239,9 @@ settings:
   interfaceListsSection: Listas
   interfaceItemActionsSection: Acciones de elementos
   interfaceAddingSection: Añadir elementos
+  interfaceNotesSection: Notas
   interfaceBarcodeSection: "Escaneo de códigos de barras"
+  interfaceShoppingSection: "Compras"
   defaultItemTapAction: Acción al tocar un elemento
   defaultItemTapActionBody: "Qué ocurre al tocar la fila de un elemento."
   itemTapActionNames:
@@ -276,6 +286,10 @@ settings:
     list: Lista
   truncateItemNames: Truncar nombres de artículos largos
   truncateItemNamesBody: Mantén cada nombre de artículo en una sola línea, terminando con puntos suspensivos. Si se desactiva, los nombres largos se ajustan en varias líneas.
+  notesCheckedToBottom: Mover los elementos marcados al final
+  notesCheckedToBottomBody: "Al marcar un elemento de la lista de una nota, se mueve debajo de los no marcados. Al desmarcarlo, vuelve a subir."
+  keepScreenOnWhileShopping: "Mantener la pantalla encendida al comprar"
+  keepScreenOnWhileShoppingBody: "La pantalla no se apaga sola durante una compra. El botón de encendido la sigue apagando."
   itemDescription: Descripción en los artículos
   itemDescriptionBody: Dónde se muestra la descripción de un artículo en su fila. Una descripción demasiado larga termina con puntos suspensivos en ambos casos.
   itemDescriptionNames:
@@ -290,6 +304,8 @@ settings:
     never: Nunca reutilizar
   suggestArchivedItems: Sugerir artículos archivados
   suggestArchivedItemsBody: Al añadir un artículo, buscar también sugerencias de reutilización entre los artículos archivados. Reutilizar un artículo archivado lo desarchiva.
+  smartItemInput: Entrada inteligente
+  smartItemInputBody: Reconocer cantidades como «2 L leche» al escribir y sugerir la categoría y la cantidad usadas antes.
   barcodeFillName: "Rellenar el nombre"
   barcodeFillNameBody: "Usar el nombre del producto de un código de barras escaneado como nombre del artículo."
   barcodeFillCategory: "Rellenar la categoría"
@@ -415,6 +431,7 @@ categories:
   deleteConfirmBody: "Los artículos en esta categoría quedarán sin categoría. Esta acción no se puede deshacer."
   list: Lista
   globalList: Todas las listas (global)
+  nameTaken: "Ya existe una categoría con este nombre"
   sort:
     nameAZ: "Nombre A–Z"
     nameZA: "Nombre Z–A"
@@ -489,6 +506,8 @@ customFields:
 stores:
   manageTitle: Gestionar tiendas
   noStores: Aún no hay tiendas.
+  count(int count): "${_plural(count, one: '1 tienda', many: '$count tiendas')}"
+  itemStoresTitle: Tiendas
   editTitle: Editar tienda
   addTitle: Nueva tienda
   name: Nombre
@@ -602,6 +621,8 @@ checklists:
     storesTitle: Establecer tiendas
     labelsTitle: Establecer etiquetas
     clearCategory: Sin categoría
+    noSharedCategories: "Los artículos seleccionados están en listas distintas que no comparten categorías."
+    noSharedLabels: "Los artículos seleccionados están en listas distintas que no comparten etiquetas."
     move: Mover
     copy: Copiar
     category: Categoría
@@ -747,7 +768,9 @@ checklists:
     image: Imagen
     addImage: Agregar imagen
     takePhoto: Tomar foto
-    chooseImage: Elegir imagen
+    fromDevice: "Del dispositivo"
+    fromComputer: "Del ordenador"
+    fromNextcloud: "De Nextcloud"
     replaceImage: Reemplazar
     removeImage: Eliminar
     imageQueuedOffline: "Sin conexión: la imagen se adjuntará cuando vuelvas a estar en línea."
@@ -777,6 +800,7 @@ checklists:
   hideProgressHero: "Ocultar tarjeta de progreso"
   sortTooltip: "Ordenar"
   doneCount(int count): "Hechos · $count"
+  estimatedTotal: "Total estimado:"
   uncheckAll: "Desmarcar todo"
   uncheckAllConfirm: "¿Desmarcar todos los artículos?"
   uncheckAllConfirmBody: "Todos los artículos marcados de esta lista volverán a la lista activa."
@@ -880,6 +904,8 @@ checklists:
     pickTargetList: Elige una lista
     multiple: Varios
     multipleHint: Separa los elementos con saltos de línea
+    suggested: Sugerido
+    dropSuggestion: Quitar sugerencia
   price:
     label: Precio
     set: Fijo
@@ -981,6 +1007,8 @@ listKinds:
     listMovedToTrash: Inventario movido a la papelera
     listArchived: Inventario archivado
     listUnarchived: Inventario desarchivado
+    allTitle: "Todos los inventarios"
+    allSubtitle: "Elementos de todos los inventarios"
   template:
     title: Plantillas
     name: Plantilla
@@ -1017,6 +1045,8 @@ templates:
   everyList: Todas las listas
   suggestInPlaceholder: Sin listas
   suggestInHint: Al escribir un artículo nuevo en estas listas, se sugieren artículos coincidentes de esta plantilla. Al seleccionar "Todas las listas" también se incluyen las listas creadas más adelante.
+  learnItems: Añadir automáticamente los artículos nuevos de las listas vinculadas
+  learnItemsHint: Un artículo añadido en estas listas se copia a esta plantilla, salvo que una plantilla vinculada a esa lista ya tenga un artículo con el mismo nombre.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: No se pudieron guardar las plantillas adjuntas
   fillLabel: Rellenar los artículos de plantillas con estos valores
@@ -1185,6 +1215,9 @@ stock:
     autoHintNoChecklist: Elige una lista de reposición en los ajustes del inventario para buscar o añadir este artículo allí.
     autoHintOff: Este artículo solo se marca aquí cuando baja.
     linkToItem: Vincular a un artículo …
+    addToList: "Añadir a una lista de la compra …"
+    addToListTitle: "¿A qué lista añadirlo?"
+    addToListFailed: "No se pudo añadir a la lista"
     pickerTitle: Vincular a un artículo de una lista
     pickerField: Artículo de la lista
     pickerSearch: Buscar artículos de listas …
@@ -1260,6 +1293,32 @@ notesWall:
   syncedToFile(String path): "Sincronizada con ${path}"
   syncedFileMissing: Falta el archivo sincronizado
   syncedAt(String when): "Sincronizada ${when}"
+  startFileSync: "Sincronizar con un archivo"
+  stopFileSync: "Dejar de sincronizar con el archivo"
+  importFromNextcloud: "Importar desde Nextcloud"
+  syncingWith(String path): "Sincronizando con ${path}"
+  fileSyncStopped: "Se dejó de sincronizar con el archivo"
+  importedNote(String title): "${title} importada"
+  startFileSyncFailed: "No se pudo empezar a sincronizar con un archivo."
+  stopFileSyncFailed: "No se pudo dejar de sincronizar con el archivo."
+  importFromFileFailed: "No se pudo importar el archivo."
+  stopFileSyncConfirm: "¿Dejar de sincronizar con el archivo?"
+  stopFileSyncConfirmBody: "La nota y el archivo conservan lo que tienen ahora, pero los cambios en uno ya no llegarán al otro."
+  filePicker:
+    chooseFolder: "Elegir una carpeta"
+    chooseFile: "Elegir un archivo"
+    chooseThisFolder: "Elegir esta carpeta"
+    root: "Archivos"
+    emptyFolder: "Esta carpeta está vacía."
+    noTextFiles: "No hay archivos de texto en esta carpeta."
+    failedToLoad: "No se pudo abrir esta carpeta."
+    folderReadOnly: "No puedes añadir archivos a esta carpeta."
+    chooseImage: "Elegir una imagen"
+    noImages: "No hay imágenes en esta carpeta."
+    linkFile: "Vincular al archivo"
+    linkFileHint: "Muestra el archivo desde tu Nextcloud. Sigue funcionando si lo renombras o lo mueves."
+    importCopy: "Importar una copia"
+    importCopyHint: "Guarda una copia aparte en Pantry. Los cambios en el original no le afectan."
   title: "Título"
   content: Contenido
   color: Color
@@ -1275,6 +1334,7 @@ photoBoard:
   failedToLoad: No se pudieron cargar las fotos.
   uploadFailed: No se pudo subir la foto.
   queuedOffline(int count): "${_plural(count, one: 'Sin conexión: la foto se subirá cuando vuelvas a estar en línea.', many: 'Sin conexión: $count fotos se subirán cuando vuelvas a estar en línea.')}"
+  attachFromFilesFailed: "No se pudo añadir ese archivo."
   waitingForConnection: Esperando una conexión
   deleteFailed: No se pudo eliminar la foto.
   deleteConfirm: "¿Eliminar esta foto?"
@@ -1306,8 +1366,10 @@ photoBoard:
   caption: "Descripción"
   photoCount(int count): "$count"
   addMenu:
-    upload: Subir fotos
+    fromDevice: "Del dispositivo"
+    fromComputer: "Del ordenador"
     camera: Tomar foto
+    fromFiles: "De los archivos de Nextcloud"
     newFolder: Nueva carpeta
   sort:
     foldersFirst: Carpetas primero
@@ -1375,8 +1437,18 @@ shopping:
   doneToday(int count): "Hecho ($count)"
   nothingToBuyHere: Nada que comprar aquí.
   checkFailed: No se pudo actualizar el artículo.
+  buyLess: Reducir la cantidad comprada
+  buyMore: Aumentar la cantidad comprada
+  quantityFailed: No se pudo cambiar la cantidad comprada.
   loadItemsFailed: No se pudieron cargar los artículos.
-  tripFinishedByHousemate: Esta compra ha terminado.
+  tripEndedByHousemate: Esta compra ha terminado.
+  cancelTrip: Cancelar compra
+  cancelTripTitle: ¿Cancelar esta compra?
+  cancelTripBody: La compra termina para todos los que participan. Nada de lo marcado en esta compra se marca en tus listas, y no se cambia ningún stock.
+  keepShopping: Seguir comprando
+  tripCancelled: Compra cancelada
+  tripAlreadyEnded: Esta compra ya había terminado.
+  cancelTripFailed: No se pudo cancelar la compra.
   shoppingWith(int count): "${_plural(count, one: 'Comprando con 1 persona', many: 'Comprando con $count personas')}"
   removeFromTrip: Quitar de la compra
   removedFromTrip: Quitado de esta compra
@@ -1391,10 +1463,19 @@ shopping:
   grandTotal: Total
   itemsWithoutPrice(int count): "${_plural(count, one: '1 artículo sin precio', many: '$count artículos sin precio')}"
   itemsStillUnchecked(int count): "${_plural(count, one: '1 artículo sin marcar', many: '$count artículos sin marcar')}"
+  finishChecksOff: Al terminar la compra, estos artículos se marcan en sus listas.
   anyStore: Cualquier tienda
   editTotalsTitle: Editar los totales de la compra
   editTotals: Editar totales
   doneEditing: Listo
+  putAwayTitle: "Guardar"
+  putAwayHint: "Elige dónde va lo que compraste. Cada elemento empieza donde suele ir."
+  putAwayFull: "Lleno"
+  putAwayRemove: "Quitar de este inventario"
+  putAwayAdd: "Añadir a un inventario …"
+  notPutAway: "Sin guardar"
+  unknownInventory: "Inventario desconocido"
+  putAwayAmount(String item, String storage): "Cantidad de $item guardada en $storage"
   remindersTitle: Recordatorios
   manageReminders: Gestionar recordatorios
   reminderGroupStart: Al empezar
@@ -1424,6 +1505,19 @@ shopping:
   deleteTripTitle: Eliminar compra
   deleteTripBody: Esta compra y sus totales se eliminarán permanentemente del historial de compras. Esta acción no se puede deshacer.
   deleteTripFailed: No se pudo eliminar la compra.
+  cancelledBadge: Cancelada
+  undoTrip: Deshacer compra
+  undoTripTitle: "¿Deshacer esta compra?"
+  undoTripBody: Todo lo marcado en esta compra vuelve a su lista, y lo que añadió a tus inventarios se vuelve a quitar. Los artículos que cambiaron desde la compra se quedan como están.
+  undoTripDone: Compra deshecha
+  undoTripConflict: Esta compra ya no se puede deshacer
+  undoTripFailed: No se pudo deshacer la compra.
+  undoSkippedTitle: Algunos artículos se quedaron como estaban
+  undoSkippedBody: "La compra se deshizo, pero estos artículos no se restauraron:"
+  undoSkippedUnnamed: Un artículo
+  undoSkippedChanged: cambió después de la compra
+  undoSkippedGone: se eliminó
+  undoneBadge: Deshecha
   loadFailed: Algo salió mal. Inténtalo de nuevo.
   uncategorized: Sin categoría
 
@@ -1517,6 +1611,9 @@ sync:
   refusedNamed(String name, int status): "No se pudo guardar «${name}»: el servidor rechazó el cambio (${status})."
   refusedOne(int status): "No se pudo guardar un cambio: el servidor lo rechazó (${status})."
   refusedMany(int count, int status): "No se pudieron guardar ${count} cambios: el servidor los rechazó (${status})."
+  refusedNamedSaying(String name, String reason): "No se pudo guardar «${name}». El servidor respondió: ${reason}"
+  refusedOneSaying(String reason): "No se pudo guardar un cambio. El servidor respondió: ${reason}"
+  refusedManySaying(int count, String reason): "No se pudieron guardar ${count} cambios. El servidor respondió: ${reason}"
   failedNamed(String name): "No se pudo guardar «${name}»: el servidor siguió fallando."
   failedOne: "No se pudo guardar un cambio: el servidor siguió fallando."
   failedMany(int count): "No se pudieron guardar ${count} cambios: el servidor siguió fallando."
@@ -1609,6 +1706,8 @@ wear:
   sharedTrip: Compra compartida
   leaveTripBody: La compra sigue para los demás.
   leaveFailed: No se pudo salir
+  cancelTripBody: Termina para todos. Nada marcado llega a tus listas.
+  cancelFailed: No se pudo cancelar
   boughtTally(int count): "${_plural(count, one: '1 comprado', many: '$count comprados')}"
   storeTally(int count): "${_plural(count, one: '1 tienda', many: '$count tiendas')}"
   notBilled: Sin definir

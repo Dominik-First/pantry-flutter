@@ -1,3 +1,4 @@
+import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/photo.dart';
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/cache_store.dart';
@@ -56,17 +57,12 @@ class PhotoService {
 
   // -- Photos --
 
-  Future<List<Photo>> getPhotos(
-    int houseId, {
-    String sortBy = 'custom',
-    int limit = 200,
-    int offset = 0,
-  }) async {
-    return ApiClient.instance.get<List, List<Photo>>(
+  Future<List<Photo>> getPhotos(int houseId, {String sortBy = 'custom'}) {
+    return ApiClient.instance.getAll(
       '/houses/$houseId/photos',
-      query: {'sortBy': sortBy, 'limit': '$limit', 'offset': '$offset'},
-      fromJson: (data) =>
-          data.map((e) => Photo.fromJson(e as Map<String, dynamic>)).toList(),
+      query: {'sortBy': sortBy},
+      fromJson: Photo.fromJson,
+      idOf: (p) => p.id,
     );
   }
 
@@ -93,6 +89,20 @@ class PhotoService {
     );
   }
 
+  /// Add one of the caller's own Nextcloud files to the board.
+  Future<Photo> attachPhotoFromFile(
+    int houseId, {
+    required int fileId,
+    required FileAttachMode mode,
+    int? folderId,
+  }) async {
+    return ApiClient.instance.post<Map<String, dynamic>, Photo>(
+      '/houses/$houseId/photos/files',
+      body: {'fileId': fileId, 'mode': mode.name, 'folderId': ?folderId},
+      fromJson: (data) => Photo.fromJson(data),
+    );
+  }
+
   Future<Photo> updatePhoto(
     int houseId,
     int photoId, {
@@ -115,16 +125,11 @@ class PhotoService {
     await ApiClient.instance.delete('/houses/$houseId/photos/$photoId');
   }
 
-  Future<List<Photo>> getDeletedPhotos(
-    int houseId, {
-    int limit = 200,
-    int offset = 0,
-  }) async {
-    return ApiClient.instance.get<List, List<Photo>>(
+  Future<List<Photo>> getDeletedPhotos(int houseId) {
+    return ApiClient.instance.getAll(
       '/houses/$houseId/photos/trash',
-      query: {'limit': '$limit', 'offset': '$offset'},
-      fromJson: (data) =>
-          data.map((e) => Photo.fromJson(e as Map<String, dynamic>)).toList(),
+      fromJson: Photo.fromJson,
+      idOf: (p) => p.id,
     );
   }
 
@@ -173,12 +178,11 @@ class PhotoService {
     int houseId, {
     String sortBy = 'custom',
   }) async {
-    return ApiClient.instance.get<List, List<PhotoFolder>>(
+    return ApiClient.instance.getAll(
       '/houses/$houseId/photos/folders',
       query: {'sortBy': sortBy},
-      fromJson: (data) => data
-          .map((e) => PhotoFolder.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      fromJson: PhotoFolder.fromJson,
+      idOf: (f) => f.id,
     );
   }
 

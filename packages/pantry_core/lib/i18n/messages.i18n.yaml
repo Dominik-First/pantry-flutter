@@ -188,6 +188,14 @@ onboarding:
   templateMockTyped: "Mi"
   templateMockFirst: "Milk"
   templateMockSecond: "Mince"
+  smartInputTitle: "Type it the way you'd say it"
+  smartInputBody: 'Write "2 L milk" and Pantry fills in the amount, then suggests a category from what your household picked for that item before. Anything you type or pick yourself always wins.'
+  smartInputHow(String settings, String section, String toggle): "Drop a guess you don't want with its ✕. To stop the guessing altogether, turn off ${toggle} in ${settings} → ${section}."
+  smartInputMockTyped: "2 L milk"
+  smartInputMockName: "milk"
+  smartInputMockAmount: "2 L"
+  smartInputMockCategory: "Dairy"
+  smartInputMemoryNote(String version): "* Category suggestions require Pantry for Nextcloud v${version}+"
   dev:
     showOnboarding: "Show onboarding"
     pickLastSeenTitle: "Preview what's new"
@@ -231,7 +239,9 @@ settings:
   interfaceListsSection: Lists
   interfaceItemActionsSection: Item actions
   interfaceAddingSection: Adding items
+  interfaceNotesSection: Notes
   interfaceBarcodeSection: Barcode scanning
+  interfaceShoppingSection: "Shopping"
   defaultItemTapAction: Default item tap action
   defaultItemTapActionBody: "What happens when you tap an item row."
   itemTapActionNames:
@@ -276,6 +286,10 @@ settings:
     list: List
   truncateItemNames: Truncate long item names
   truncateItemNamesBody: Keep each item name on a single line, ending with an ellipsis. When off, long names wrap onto multiple lines.
+  notesCheckedToBottom: Move checked items to the bottom
+  notesCheckedToBottomBody: "When you check an item in a note's checklist, move it below the unchecked items. Unchecking moves it back up."
+  keepScreenOnWhileShopping: "Keep screen on while shopping"
+  keepScreenOnWhileShoppingBody: "Stop the screen from turning off by itself during a shopping trip. The power button still turns it off."
   itemDescription: Description on items
   itemDescriptionBody: Where an item's description is shown on its row. A description too long to fit ends with an ellipsis either way.
   itemDescriptionNames:
@@ -290,6 +304,8 @@ settings:
     never: Never reuse
   suggestArchivedItems: Suggest archived items
   suggestArchivedItemsBody: When adding an item, also search archived items for reuse suggestions. Reusing an archived item unarchives it.
+  smartItemInput: Smart input
+  smartItemInputBody: 'Read amounts like "2 L milk" as you type, and suggest the category and amount used before.'
   barcodeFillName: Fill in the name
   barcodeFillNameBody: Use the product name from a scanned barcode as the item name.
   barcodeFillCategory: Fill in the category
@@ -415,6 +431,7 @@ categories:
   deleteConfirmBody: "Items currently in this category will be uncategorized. This cannot be undone."
   list: List
   globalList: All lists (global)
+  nameTaken: "A category with this name already exists"
   sort:
     nameAZ: "Name A–Z"
     nameZA: "Name Z–A"
@@ -489,6 +506,8 @@ customFields:
 stores:
   manageTitle: Manage stores
   noStores: No stores yet.
+  count(int count): "${_plural(count, one: '1 store', many: '$count stores')}"
+  itemStoresTitle: Stores
   editTitle: Edit store
   addTitle: New store
   name: Name
@@ -602,6 +621,8 @@ checklists:
     storesTitle: Set stores
     labelsTitle: Set labels
     clearCategory: No category
+    noSharedCategories: "The selected items are on different lists, which share no categories."
+    noSharedLabels: "The selected items are on different lists, which share no labels."
     move: Move
     copy: Copy
     category: Category
@@ -747,7 +768,9 @@ checklists:
     image: Image
     addImage: Add image
     takePhoto: Take photo
-    chooseImage: Choose image
+    fromDevice: "From device"
+    fromComputer: "From computer"
+    fromNextcloud: "From Nextcloud"
     replaceImage: Replace
     removeImage: Remove
     imageQueuedOffline: No connection — the image will be attached once you are back online.
@@ -777,6 +800,7 @@ checklists:
   hideProgressHero: "Hide progress card"
   sortTooltip: "Sort"
   doneCount(int count): "Done · $count"
+  estimatedTotal: "Estimated total:"
   uncheckAll: Uncheck all
   uncheckAllConfirm: Uncheck all items?
   uncheckAllConfirmBody: Every checked item in this list will be returned to the active list.
@@ -880,6 +904,8 @@ checklists:
     pickTargetList: Pick a list
     multiple: Multiple
     multipleHint: Separate items by new lines
+    suggested: Suggested
+    dropSuggestion: Remove suggestion
   price:
     label: Price
     set: Set
@@ -981,6 +1007,8 @@ listKinds:
     listMovedToTrash: Inventory moved to trash
     listArchived: Inventory archived
     listUnarchived: Inventory unarchived
+    allTitle: "All inventories"
+    allSubtitle: "Items from every inventory"
   template:
     title: Templates
     name: Template
@@ -1017,6 +1045,8 @@ templates:
   everyList: Every list
   suggestInPlaceholder: No lists
   suggestInHint: Typing a new item on these lists suggests matching items from this template. Selecting "Every list" includes lists made later.
+  learnItems: Automatically add new items from attached lists
+  learnItemsHint: An item added on these lists is copied into this template, unless a template attached to that list already has an item with the same name.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Could not save the attached templates
   fillLabel: Fill template items from these defaults
@@ -1185,6 +1215,9 @@ stock:
     autoHintNoChecklist: Pick a restock checklist in the inventory settings to find or add this item there.
     autoHintOff: This item is only marked here when it runs low.
     linkToItem: Link to an item …
+    addToList: "Add to a shopping list …"
+    addToListTitle: "Add it to which list?"
+    addToListFailed: "Could not add it to the list"
     pickerTitle: Link to a checklist item
     pickerField: Checklist item
     pickerSearch: Search checklist items …
@@ -1260,6 +1293,32 @@ notesWall:
   syncedToFile(String path): "Synced to ${path}"
   syncedFileMissing: Synced file is missing
   syncedAt(String when): "Synced ${when}"
+  startFileSync: "Sync with a file"
+  stopFileSync: "Stop syncing with file"
+  importFromNextcloud: "Import from Nextcloud"
+  syncingWith(String path): "Syncing with ${path}"
+  fileSyncStopped: "Stopped syncing with the file"
+  importedNote(String title): "Imported ${title}"
+  startFileSyncFailed: "Could not start syncing with a file."
+  stopFileSyncFailed: "Could not stop syncing with the file."
+  importFromFileFailed: "Could not import the file."
+  stopFileSyncConfirm: "Stop syncing with the file?"
+  stopFileSyncConfirmBody: "The note and the file keep what they have now, but changes to one will no longer reach the other."
+  filePicker:
+    chooseFolder: "Choose a folder"
+    chooseFile: "Choose a file"
+    chooseThisFolder: "Choose this folder"
+    root: "Files"
+    emptyFolder: "This folder is empty."
+    noTextFiles: "No text files in this folder."
+    failedToLoad: "Could not open this folder."
+    folderReadOnly: "You can't add files to this folder."
+    chooseImage: "Choose an image"
+    noImages: "No images in this folder."
+    linkFile: "Link to file"
+    linkFileHint: "Shows the file from your Nextcloud. It keeps working if you rename or move it."
+    importCopy: "Import a copy"
+    importCopyHint: "Saves a separate copy in Pantry. Changes to the original won't affect it."
   title: Title
   content: Content
   color: Color
@@ -1275,6 +1334,7 @@ photoBoard:
   failedToLoad: Failed to load photos.
   uploadFailed: Failed to upload photo.
   queuedOffline(int count): "${_plural(count, one: 'No connection — the photo will be uploaded once you are back online.', many: 'No connection — $count photos will be uploaded once you are back online.')}"
+  attachFromFilesFailed: "Couldn't add that file."
   waitingForConnection: Waiting for a connection
   deleteFailed: Failed to delete photo.
   deleteConfirm: Delete this photo?
@@ -1306,8 +1366,10 @@ photoBoard:
   caption: Caption
   photoCount(int count): "$count"
   addMenu:
-    upload: Upload photos
+    fromDevice: "From device"
+    fromComputer: "From computer"
     camera: Take photo
+    fromFiles: "From Nextcloud files"
     newFolder: New folder
   sort:
     foldersFirst: Folders first
@@ -1380,8 +1442,18 @@ shopping:
   doneToday(int count): "Done ($count)"
   nothingToBuyHere: Nothing to buy here.
   checkFailed: Couldn't update the item.
+  buyLess: Decrease the amount bought
+  buyMore: Increase the amount bought
+  quantityFailed: Could not change the amount bought.
   loadItemsFailed: Failed to load items.
-  tripFinishedByHousemate: This shopping trip was finished.
+  tripEndedByHousemate: This shopping trip has ended.
+  cancelTrip: Cancel trip
+  cancelTripTitle: Cancel this trip?
+  cancelTripBody: The trip ends for everyone on it. Nothing checked off on this trip is checked off on your lists, and no stock is changed.
+  keepShopping: Keep shopping
+  tripCancelled: Shopping trip cancelled
+  tripAlreadyEnded: This shopping trip had already ended.
+  cancelTripFailed: Couldn't cancel the trip.
   shoppingWith(int count): "${_plural(count, one: 'Shopping with 1 housemate', many: 'Shopping with $count housemates')}"
   removeFromTrip: Remove from trip
   removedFromTrip: Removed from this trip
@@ -1397,11 +1469,20 @@ shopping:
   grandTotal: Grand total
   itemsWithoutPrice(int count): "${_plural(count, one: '1 item without a price', many: '$count items without a price')}"
   itemsStillUnchecked(int count): "${_plural(count, one: '1 item still unchecked', many: '$count items still unchecked')}"
+  finishChecksOff: Finishing the trip checks these items off on their lists.
   anyStore: Any store
   # Amending a past trip
   editTotalsTitle: Edit trip totals
   editTotals: Edit totals
   doneEditing: Done
+  putAwayTitle: "Put away"
+  putAwayHint: "Choose where what you bought goes. Each item starts where it usually goes."
+  putAwayFull: "Full"
+  putAwayRemove: "Remove from this storage"
+  putAwayAdd: "Add to a storage …"
+  notPutAway: "Not put away"
+  unknownInventory: "Unknown inventory"
+  putAwayAmount(String item, String storage): "Amount of $item put away in $storage"
   # Reminders
   remindersTitle: Reminders
   manageReminders: Manage reminders
@@ -1433,6 +1514,19 @@ shopping:
   deleteTripTitle: Delete trip
   deleteTripBody: This trip and its totals will be permanently removed from shopping history. This cannot be undone.
   deleteTripFailed: Could not delete the trip.
+  cancelledBadge: Cancelled
+  undoTrip: Undo trip
+  undoTripTitle: "Undo this trip?"
+  undoTripBody: Everything checked off on this trip goes back on its list, and what it added to your inventories is taken back out. Items changed since the trip are left as they are.
+  undoTripDone: Shopping trip undone
+  undoTripConflict: This trip can no longer be undone
+  undoTripFailed: Could not undo the trip.
+  undoSkippedTitle: Some items were left as they are
+  undoSkippedBody: "The trip was undone, but these items were not put back:"
+  undoSkippedUnnamed: An item
+  undoSkippedChanged: it changed after the trip
+  undoSkippedGone: it was deleted
+  undoneBadge: Undone
   # Common
   loadFailed: Something went wrong. Please try again.
   uncategorized: Uncategorized
@@ -1527,6 +1621,9 @@ sync:
   refusedNamed(String name, int status): "Couldn't save “${name}”: the server refused the change (${status})."
   refusedOne(int status): "Couldn't save a change: the server refused it (${status})."
   refusedMany(int count, int status): "Couldn't save ${count} changes: the server refused them (${status})."
+  refusedNamedSaying(String name, String reason): "Couldn't save “${name}”. The server said: ${reason}"
+  refusedOneSaying(String reason): "Couldn't save a change. The server said: ${reason}"
+  refusedManySaying(int count, String reason): "Couldn't save ${count} changes. The server said: ${reason}"
   failedNamed(String name): "Couldn't save “${name}”: the server kept failing."
   failedOne: "Couldn't save a change: the server kept failing."
   failedMany(int count): "Couldn't save ${count} changes: the server kept failing."
@@ -1619,6 +1716,8 @@ wear:
   sharedTrip: Shared trip
   leaveTripBody: The trip keeps going for everyone else.
   leaveFailed: Couldn't leave
+  cancelTripBody: Ends it for everyone. Nothing checked off reaches your lists.
+  cancelFailed: Couldn't cancel
   boughtTally(int count): "${_plural(count, one: '1 bought', many: '$count bought')}"
   storeTally(int count): "${_plural(count, one: '1 shop', many: '$count shops')}"
   notBilled: Not set

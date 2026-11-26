@@ -188,6 +188,14 @@ onboarding:
   templateMockTyped: "חל"
   templateMockFirst: "חלב"
   templateMockSecond: "חלה"
+  smartInputTitle: "כתבו כמו שאתם אומרים"
+  smartInputBody: 'כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.'
+  smartInputHow(String settings, String section, String toggle): "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  smartInputMockTyped: "2 ליטר חלב"
+  smartInputMockName: "חלב"
+  smartInputMockAmount: "2 ליטר"
+  smartInputMockCategory: "מוצרי חלב"
+  smartInputMemoryNote(String version): "* הצעות קטגוריה דורשות את Pantry ל-Nextcloud בגרסה ${version}+"
   dev:
     showOnboarding: "הצג היכרות"
     pickLastSeenTitle: "תצוגה מקדימה של החדש"
@@ -231,7 +239,9 @@ settings:
   interfaceListsSection: רשימות
   interfaceItemActionsSection: פעולות על פריטים
   interfaceAddingSection: הוספת פריטים
+  interfaceNotesSection: פתקים
   interfaceBarcodeSection: "סריקת ברקוד"
+  interfaceShoppingSection: "קניות"
   defaultItemTapAction: פעולת ברירת מחדל בלחיצה
   defaultItemTapActionBody: מה קורה כאשר לוחצים על שורת פריט.
   itemTapActionNames:
@@ -276,6 +286,10 @@ settings:
     list: רשימה
   truncateItemNames: קיצור שמות פריטים ארוכים
   truncateItemNamesBody: שמירת כל שם פריט בשורה אחת, המסתיימת בשלוש נקודות. כשמכובה, שמות ארוכים נשברים לכמה שורות.
+  notesCheckedToBottom: העברת פריטים מסומנים לתחתית
+  notesCheckedToBottomBody: "כשמסמנים פריט ברשימת סימון בפתק, הוא עובר אל מתחת לפריטים שלא סומנו. ביטול הסימון מחזיר אותו למעלה."
+  keepScreenOnWhileShopping: "השארת המסך דלוק בזמן קניות"
+  keepScreenOnWhileShoppingBody: "המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו."
   itemDescription: תיאור על פריטים
   itemDescriptionBody: היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.
   itemDescriptionNames:
@@ -290,6 +304,8 @@ settings:
     never: לעולם לא להשתמש מחדש
   suggestArchivedItems: הצעת פריטים בארכיון
   suggestArchivedItemsBody: בעת הוספת פריט, לחפש הצעות לשימוש חוזר גם בפריטים שבארכיון. שימוש חוזר בפריט מארכיון מוציא אותו מהארכיון.
+  smartItemInput: קלט חכם
+  smartItemInputBody: זיהוי כמויות כמו ״2 ליטר חלב״ בזמן ההקלדה, והצעת הקטגוריה והכמות שבהן השתמשתם בעבר.
   barcodeFillName: "מילוי השם"
   barcodeFillNameBody: "שימוש בשם המוצר מברקוד שנסרק כשם הפריט."
   barcodeFillCategory: "מילוי הקטגוריה"
@@ -415,6 +431,7 @@ categories:
   deleteConfirmBody: "פריטים בקטגוריה זו יהפכו ללא קטגוריה. לא ניתן לבטל פעולה זו."
   list: רשימה
   globalList: כל הרשימות (גלובלי)
+  nameTaken: "כבר קיימת קטגוריה בשם הזה"
   sort:
     nameAZ: "שם א'–ת'"
     nameZA: "שם ת'–א'"
@@ -489,6 +506,8 @@ customFields:
 stores:
   manageTitle: ניהול חנויות
   noStores: אין חנויות עדיין.
+  count(int count): "${_plural(count, one: 'חנות אחת', many: '$count חנויות')}"
+  itemStoresTitle: חנויות
   editTitle: עריכת חנות
   addTitle: חנות חדשה
   name: שם
@@ -602,6 +621,8 @@ checklists:
     storesTitle: הגדרת חנויות
     labelsTitle: הגדרת תוויות
     clearCategory: ללא קטגוריה
+    noSharedCategories: "הפריטים שנבחרו נמצאים ברשימות שונות שאין להן קטגוריות משותפות."
+    noSharedLabels: "הפריטים שנבחרו נמצאים ברשימות שונות שאין להן תוויות משותפות."
     move: העבר
     copy: העתק
     category: קטגוריה
@@ -747,7 +768,9 @@ checklists:
     image: תמונה
     addImage: הוסף תמונה
     takePhoto: צלם תמונה
-    chooseImage: בחר תמונה
+    fromDevice: "מהמכשיר"
+    fromComputer: "מהמחשב"
+    fromNextcloud: "מ-Nextcloud"
     replaceImage: החלף
     removeImage: הסר
     imageQueuedOffline: אין חיבור — התמונה תצורף כשהחיבור יחזור.
@@ -777,6 +800,7 @@ checklists:
   hideProgressHero: "הסתר כרטיס התקדמות"
   sortTooltip: "מיון"
   doneCount(int count): "בוצעו · $count"
+  estimatedTotal: "סה״כ משוער:"
   uncheckAll: "בטל סימון להכול"
   uncheckAllConfirm: "לבטל את הסימון של כל הפריטים?"
   uncheckAllConfirmBody: "כל פריט מסומן ברשימה זו יוחזר לרשימה הפעילה."
@@ -880,6 +904,8 @@ checklists:
     pickTargetList: בחר רשימה
     multiple: מרובה
     multipleHint: הפרד פריטים בשורות חדשות
+    suggested: מוצע
+    dropSuggestion: הסרת ההצעה
   price:
     label: מחיר
     set: קבוע
@@ -981,6 +1007,8 @@ listKinds:
     listMovedToTrash: רשימת המלאי הועברה לאשפה
     listArchived: רשימת המלאי הועברה לארכיון
     listUnarchived: רשימת המלאי הוצאה מהארכיון
+    allTitle: "כל רשימות המלאי"
+    allSubtitle: "פריטים מכל רשימות המלאי"
   template:
     title: תבניות
     name: תבנית
@@ -1017,6 +1045,8 @@ templates:
   everyList: כל הרשימות
   suggestInPlaceholder: אין רשימות
   suggestInHint: הקלדת פריט חדש ברשימות האלה מציעה פריטים תואמים מהתבנית הזו. בחירה ב"כל הרשימות" כוללת גם רשימות שייווצרו בהמשך.
+  learnItems: הוספה אוטומטית של פריטים חדשים מהרשימות המקושרות
+  learnItemsHint: פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: לא ניתן היה לשמור את התבניות המצורפות
   fillLabel: מילוי פריטי תבנית מברירות המחדל האלה
@@ -1185,6 +1215,9 @@ stock:
     autoHintNoChecklist: יש לבחור רשימת סימון לחידוש מלאי בהגדרות רשימת המלאי כדי למצוא או להוסיף שם את הפריט.
     autoHintOff: הפריט הזה רק מסומן כאן כשהוא נמוך.
     linkToItem: קישור לפריט …
+    addToList: "הוספה לרשימת קניות …"
+    addToListTitle: "לאיזו רשימה להוסיף?"
+    addToListFailed: "לא ניתן היה להוסיף לרשימה"
     pickerTitle: קישור לפריט ברשימת סימון
     pickerField: פריט ברשימת סימון
     pickerSearch: חיפוש פריטים ברשימות סימון …
@@ -1260,6 +1293,32 @@ notesWall:
   syncedToFile(String path): "מסונכרן עם ${path}"
   syncedFileMissing: הקובץ המסונכרן חסר
   syncedAt(String when): "סונכרן ${when}"
+  startFileSync: "סנכרון עם קובץ"
+  stopFileSync: "הפסקת סנכרון עם הקובץ"
+  importFromNextcloud: "ייבוא מ-Nextcloud"
+  syncingWith(String path): "מסונכרן עם ${path}"
+  fileSyncStopped: "הסנכרון עם הקובץ הופסק"
+  importedNote(String title): "${title} יובאה"
+  startFileSyncFailed: "לא ניתן להתחיל סנכרון עם קובץ."
+  stopFileSyncFailed: "לא ניתן להפסיק את הסנכרון עם הקובץ."
+  importFromFileFailed: "לא ניתן לייבא את הקובץ."
+  stopFileSyncConfirm: "להפסיק את הסנכרון עם הקובץ?"
+  stopFileSyncConfirmBody: "ההערה והקובץ ישמרו את התוכן הנוכחי, אבל שינויים באחד לא יגיעו עוד לשני."
+  filePicker:
+    chooseFolder: "בחירת תיקייה"
+    chooseFile: "בחירת קובץ"
+    chooseThisFolder: "בחירת תיקייה זו"
+    root: "קבצים"
+    emptyFolder: "התיקייה ריקה."
+    noTextFiles: "אין קובצי טקסט בתיקייה זו."
+    failedToLoad: "לא ניתן לפתוח את התיקייה."
+    folderReadOnly: "אין לך הרשאה להוסיף קבצים לתיקייה זו."
+    chooseImage: "בחר תמונה"
+    noImages: "אין תמונות בתיקייה הזו."
+    linkFile: "קישור לקובץ"
+    linkFileHint: "מציג את הקובץ מה-Nextcloud שלך. ממשיך לעבוד גם אם תשנה את שמו או תעביר אותו."
+    importCopy: "ייבוא עותק"
+    importCopyHint: "שומר עותק נפרד ב-Pantry. שינויים בקובץ המקורי לא ישפיעו עליו."
   title: כותרת
   content: תוכן
   color: צבע
@@ -1275,6 +1334,7 @@ photoBoard:
   failedToLoad: טעינת התמונות נכשלה.
   uploadFailed: העלאת התמונה נכשלה.
   queuedOffline(int count): "${_plural(count, one: 'אין חיבור — התמונה תועלה כשהחיבור יחזור.', many: 'אין חיבור — $count תמונות יועלו כשהחיבור יחזור.')}"
+  attachFromFilesFailed: "לא ניתן להוסיף את הקובץ."
   waitingForConnection: ממתין לחיבור
   deleteFailed: מחיקת התמונה נכשלה.
   deleteConfirm: למחוק את התמונה?
@@ -1306,8 +1366,10 @@ photoBoard:
   caption: כיתוב
   photoCount(int count): "$count"
   addMenu:
-    upload: העלאת תמונות
+    fromDevice: "מהמכשיר"
+    fromComputer: "מהמחשב"
     camera: צילום תמונה
+    fromFiles: "מקבצי Nextcloud"
     newFolder: תיקייה חדשה
   sort:
     foldersFirst: תיקיות קודם
@@ -1375,8 +1437,18 @@ shopping:
   doneToday(int count): "הושלם ($count)"
   nothingToBuyHere: אין מה לקנות כאן.
   checkFailed: עדכון הפריט נכשל.
+  buyLess: הקטנת הכמות שנקנתה
+  buyMore: הגדלת הכמות שנקנתה
+  quantityFailed: שינוי הכמות שנקנתה נכשל.
   loadItemsFailed: טעינת הפריטים נכשלה.
-  tripFinishedByHousemate: הקנייה הזאת הסתיימה.
+  tripEndedByHousemate: הקנייה הזאת הסתיימה.
+  cancelTrip: ביטול קנייה
+  cancelTripTitle: לבטל את הקנייה הזאת?
+  cancelTripBody: הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.
+  keepShopping: להמשיך בקנייה
+  tripCancelled: הקנייה בוטלה
+  tripAlreadyEnded: הקנייה הזאת כבר הסתיימה.
+  cancelTripFailed: ביטול הקנייה נכשל.
   shoppingWith(int count): "${_plural(count, one: 'קונים יחד עם עוד אחד', many: 'קונים יחד עם עוד $count')}"
   removeFromTrip: הסרה מהקנייה
   removedFromTrip: הוסר מהקנייה הזו
@@ -1391,10 +1463,19 @@ shopping:
   grandTotal: סך הכול
   itemsWithoutPrice(int count): "${_plural(count, one: 'פריט אחד ללא מחיר', many: '$count פריטים ללא מחיר')}"
   itemsStillUnchecked(int count): "${_plural(count, one: 'פריט אחד עדיין לא סומן', many: '$count פריטים עדיין לא סומנו')}"
+  finishChecksOff: סיום הקנייה מסמן את הפריטים האלה ברשימות שלהם.
   anyStore: כל חנות
   editTotalsTitle: עריכת סכומי הקנייה
   editTotals: עריכת סכומים
   doneEditing: סיום
+  putAwayTitle: "אחסון"
+  putAwayHint: "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
+  putAwayFull: "מלא"
+  putAwayRemove: "הסרה מרשימת המלאי הזו"
+  putAwayAdd: "הוספה לרשימת מלאי …"
+  notPutAway: "לא אוחסן"
+  unknownInventory: "רשימת מלאי לא ידועה"
+  putAwayAmount(String item, String storage): "הכמות של $item שאוחסנה ב־$storage"
   remindersTitle: תזכורות
   manageReminders: ניהול תזכורות
   reminderGroupStart: בהתחלה
@@ -1424,6 +1505,19 @@ shopping:
   deleteTripTitle: מחיקת קנייה
   deleteTripBody: הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.
   deleteTripFailed: מחיקת הקנייה נכשלה.
+  cancelledBadge: בוטלה
+  undoTrip: החזרת הקנייה לאחור
+  undoTripTitle: "להחזיר את הקנייה הזאת לאחור?"
+  undoTripBody: כל מה שסומן בקנייה הזאת יחזור לרשימה שלו, ומה שהיא הוסיפה למלאי יוסר ממנו. פריטים שהשתנו מאז הקנייה יישארו כמו שהם.
+  undoTripDone: הקנייה הוחזרה לאחור
+  undoTripConflict: כבר אי אפשר להחזיר את הקנייה הזאת לאחור
+  undoTripFailed: החזרת הקנייה לאחור נכשלה.
+  undoSkippedTitle: חלק מהפריטים נשארו כמו שהם
+  undoSkippedBody: "הקנייה הוחזרה לאחור, אבל הפריטים האלה לא הוחזרו:"
+  undoSkippedUnnamed: פריט
+  undoSkippedChanged: הוא השתנה אחרי הקנייה
+  undoSkippedGone: הוא נמחק
+  undoneBadge: הוחזרה לאחור
   loadFailed: משהו השתבש. נסו שוב.
   uncategorized: ללא קטגוריה
 
@@ -1517,6 +1611,9 @@ sync:
   refusedNamed(String name, int status): "לא ניתן היה לשמור את „${name}”: השרת דחה את השינוי (${status})."
   refusedOne(int status): "לא ניתן היה לשמור שינוי: השרת דחה אותו (${status})."
   refusedMany(int count, int status): "לא ניתן היה לשמור ${count} שינויים: השרת דחה אותם (${status})."
+  refusedNamedSaying(String name, String reason): "לא ניתן היה לשמור את „${name}”. השרת השיב: ${reason}"
+  refusedOneSaying(String reason): "לא ניתן היה לשמור שינוי. השרת השיב: ${reason}"
+  refusedManySaying(int count, String reason): "לא ניתן היה לשמור ${count} שינויים. השרת השיב: ${reason}"
   failedNamed(String name): "לא ניתן היה לשמור את „${name}”: השרת נכשל שוב ושוב."
   failedOne: "לא ניתן היה לשמור שינוי: השרת נכשל שוב ושוב."
   failedMany(int count): "לא ניתן היה לשמור ${count} שינויים: השרת נכשל שוב ושוב."
@@ -1609,6 +1706,8 @@ wear:
   sharedTrip: קנייה משותפת
   leaveTripBody: הקנייה ממשיכה לשאר.
   leaveFailed: לא הצלחנו לצאת
+  cancelTripBody: מסתיימת עבור כולם. שום סימון לא מגיע לרשימות.
+  cancelFailed: הביטול נכשל
   boughtTally(int count): "${_plural(count, one: 'פריט אחד', many: '$count פריטים')}"
   storeTally(int count): "${_plural(count, one: 'חנות אחת', many: '$count חנויות')}"
   notBilled: לא הוזן

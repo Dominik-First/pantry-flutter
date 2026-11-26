@@ -188,6 +188,14 @@ onboarding:
   templateMockTyped: "Mi"
   templateMockFirst: "Milch"
   templateMockSecond: "Mineralwasser"
+  smartInputTitle: "Schreib es, wie du es sagst"
+  smartInputBody: "Schreib „2 L Milch“, und Pantry trägt die Menge ein und schlägt eine Kategorie vor – nach dem, was dein Haushalt zuvor für diesen Artikel gewählt hat. Was du selbst eingibst oder auswählst, hat immer Vorrang."
+  smartInputHow(String settings, String section, String toggle): "Einen Vorschlag, den du nicht willst, entfernst du mit seinem ✕. Um gar keine Vorschläge mehr zu bekommen, schalte ${toggle} unter ${settings} → ${section} aus."
+  smartInputMockTyped: "2 L Milch"
+  smartInputMockName: "Milch"
+  smartInputMockAmount: "2 L"
+  smartInputMockCategory: "Milchprodukte"
+  smartInputMemoryNote(String version): "* Kategorievorschläge erfordern Pantry für Nextcloud v${version}+"
   dev:
     showOnboarding: "Onboarding anzeigen"
     pickLastSeenTitle: "Neuigkeiten ansehen"
@@ -231,7 +239,9 @@ settings:
   interfaceListsSection: Listen
   interfaceItemActionsSection: Eintragsaktionen
   interfaceAddingSection: Einträge hinzufügen
+  interfaceNotesSection: Notizen
   interfaceBarcodeSection: "Barcode-Scan"
+  interfaceShoppingSection: "Einkaufen"
   defaultItemTapAction: Standardaktion beim Tippen
   defaultItemTapActionBody: "Was passiert, wenn du eine Eintragszeile antippst."
   itemTapActionNames:
@@ -276,6 +286,10 @@ settings:
     list: Liste
   truncateItemNames: Lange Eintragsnamen kürzen
   truncateItemNamesBody: Jeden Eintragsnamen einzeilig halten und mit Auslassungspunkten kürzen. Wenn aus, werden lange Namen auf mehrere Zeilen umgebrochen.
+  notesCheckedToBottom: Erledigte Einträge nach unten verschieben
+  notesCheckedToBottomBody: "Wenn du einen Checklisteneintrag in einer Notiz abhakst, wird er unter die offenen Einträge verschoben. Beim Zurücksetzen wandert er wieder nach oben."
+  keepScreenOnWhileShopping: "Bildschirm beim Einkaufen anlassen"
+  keepScreenOnWhileShoppingBody: "Der Bildschirm schaltet sich während eines Einkaufs nicht von selbst aus. Mit der Ein-/Aus-Taste kannst du ihn weiterhin ausschalten."
   itemDescription: Beschreibung bei Einträgen
   itemDescriptionBody: Wo die Beschreibung eines Eintrags in seiner Zeile erscheint. Eine zu lange Beschreibung endet in beiden Fällen mit Auslassungspunkten.
   itemDescriptionNames:
@@ -290,6 +304,8 @@ settings:
     never: Nie wiederverwenden
   suggestArchivedItems: Archivierte Einträge vorschlagen
   suggestArchivedItemsBody: Beim Hinzufügen eines Eintrags auch archivierte Einträge für Wiederverwendungsvorschläge durchsuchen. Das Wiederverwenden eines archivierten Eintrags hebt die Archivierung auf.
+  smartItemInput: Intelligente Eingabe
+  smartItemInputBody: Mengen wie „2 L Milch“ beim Tippen erkennen und die zuvor verwendete Kategorie und Menge vorschlagen.
   barcodeFillName: "Namen ausfüllen"
   barcodeFillNameBody: "Den Produktnamen eines gescannten Barcodes als Namen des Eintrags verwenden."
   barcodeFillCategory: "Kategorie ausfüllen"
@@ -415,6 +431,7 @@ categories:
   deleteConfirmBody: "Einträge in dieser Kategorie werden unkategorisiert. Dies kann nicht rückgängig gemacht werden."
   list: Liste
   globalList: Alle Listen (global)
+  nameTaken: "Eine Kategorie mit diesem Namen gibt es bereits"
   sort:
     nameAZ: "Name A–Z"
     nameZA: "Name Z–A"
@@ -489,6 +506,8 @@ customFields:
 stores:
   manageTitle: Geschäfte verwalten
   noStores: Noch keine Geschäfte.
+  count(int count): "${_plural(count, one: '1 Geschäft', many: '$count Geschäfte')}"
+  itemStoresTitle: Geschäfte
   editTitle: Geschäft bearbeiten
   addTitle: Neues Geschäft
   name: Name
@@ -602,6 +621,8 @@ checklists:
     storesTitle: Geschäfte festlegen
     labelsTitle: Etiketten festlegen
     clearCategory: Keine Kategorie
+    noSharedCategories: "Die ausgewählten Einträge liegen in verschiedenen Listen, die keine gemeinsamen Kategorien haben."
+    noSharedLabels: "Die ausgewählten Einträge liegen in verschiedenen Listen, die keine gemeinsamen Etiketten haben."
     move: Verschieben
     copy: Kopieren
     category: Kategorie
@@ -747,7 +768,9 @@ checklists:
     image: Bild
     addImage: Bild hinzufügen
     takePhoto: Foto aufnehmen
-    chooseImage: Bild auswählen
+    fromDevice: "Vom Gerät"
+    fromComputer: "Vom Computer"
+    fromNextcloud: "Aus Nextcloud"
     replaceImage: Ersetzen
     removeImage: Entfernen
     imageQueuedOffline: Keine Verbindung — das Bild wird angehängt, sobald du wieder online bist.
@@ -777,6 +800,7 @@ checklists:
   hideProgressHero: "Fortschrittskarte ausblenden"
   sortTooltip: "Sortieren"
   doneCount(int count): "Erledigt · $count"
+  estimatedTotal: "Geschätzte Summe:"
   uncheckAll: "Alle Häkchen entfernen"
   uncheckAllConfirm: "Bei allen Einträgen das Häkchen entfernen?"
   uncheckAllConfirmBody: "Jeder abgehakte Eintrag in dieser Liste wird in die aktive Liste zurückgeholt."
@@ -880,6 +904,8 @@ checklists:
     pickTargetList: Liste wählen
     multiple: Mehrere
     multipleHint: Einträge durch Zeilenumbrüche trennen
+    suggested: Vorgeschlagen
+    dropSuggestion: Vorschlag entfernen
   price:
     label: Preis
     set: Fest
@@ -981,6 +1007,8 @@ listKinds:
     listMovedToTrash: Bestandsliste in den Papierkorb verschoben
     listArchived: Bestandsliste archiviert
     listUnarchived: Bestandsliste dearchiviert
+    allTitle: "Alle Bestandslisten"
+    allSubtitle: "Einträge aus allen Bestandslisten"
   template:
     title: Vorlagen
     name: Vorlage
@@ -1017,6 +1045,8 @@ templates:
   everyList: Jede Liste
   suggestInPlaceholder: Keine Listen
   suggestInHint: Beim Eintippen eines neuen Eintrags auf diesen Listen werden passende Einträge aus dieser Vorlage vorgeschlagen. Mit „Jede Liste“ werden auch später erstellte Listen einbezogen.
+  learnItems: Neue Einträge aus verknüpften Listen automatisch hinzufügen
+  learnItemsHint: Ein auf diesen Listen hinzugefügter Eintrag wird in diese Vorlage kopiert, außer eine mit der Liste verknüpfte Vorlage enthält bereits einen Eintrag mit demselben Namen.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Die angehängten Vorlagen konnten nicht gespeichert werden
   fillLabel: Vorlageneinträge mit diesen Vorgaben füllen
@@ -1185,6 +1215,9 @@ stock:
     autoHintNoChecklist: Wähle in den Bestandslisten-Einstellungen eine Nachkauf-Checkliste, um diesen Eintrag dort zu finden oder zu ergänzen.
     autoHintOff: Dieser Eintrag wird nur hier markiert, wenn er knapp wird.
     linkToItem: Mit einem Eintrag verknüpfen …
+    addToList: "Zu einer Einkaufsliste hinzufügen …"
+    addToListTitle: "Zu welcher Liste hinzufügen?"
+    addToListFailed: "Konnte nicht zur Liste hinzugefügt werden"
     pickerTitle: Mit einem Checklisten-Eintrag verknüpfen
     pickerField: Checklisten-Eintrag
     pickerSearch: Checklisten-Einträge suchen …
@@ -1260,6 +1293,32 @@ notesWall:
   syncedToFile(String path): "Synchronisiert mit ${path}"
   syncedFileMissing: Synchronisierte Datei fehlt
   syncedAt(String when): "Synchronisiert ${when}"
+  startFileSync: "Mit einer Datei synchronisieren"
+  stopFileSync: "Synchronisierung mit Datei beenden"
+  importFromNextcloud: "Aus Nextcloud importieren"
+  syncingWith(String path): "Wird mit ${path} synchronisiert"
+  fileSyncStopped: "Synchronisierung mit der Datei beendet"
+  importedNote(String title): "${title} importiert"
+  startFileSyncFailed: "Synchronisierung mit einer Datei konnte nicht gestartet werden."
+  stopFileSyncFailed: "Synchronisierung mit der Datei konnte nicht beendet werden."
+  importFromFileFailed: "Die Datei konnte nicht importiert werden."
+  stopFileSyncConfirm: "Synchronisierung mit der Datei beenden?"
+  stopFileSyncConfirmBody: "Notiz und Datei behalten ihren aktuellen Inhalt, aber Änderungen an einer erreichen die andere nicht mehr."
+  filePicker:
+    chooseFolder: "Ordner auswählen"
+    chooseFile: "Datei auswählen"
+    chooseThisFolder: "Diesen Ordner auswählen"
+    root: "Dateien"
+    emptyFolder: "Dieser Ordner ist leer."
+    noTextFiles: "Keine Textdateien in diesem Ordner."
+    failedToLoad: "Dieser Ordner konnte nicht geöffnet werden."
+    folderReadOnly: "Du kannst diesem Ordner keine Dateien hinzufügen."
+    chooseImage: "Bild auswählen"
+    noImages: "Keine Bilder in diesem Ordner."
+    linkFile: "Mit Datei verknüpfen"
+    linkFileHint: "Zeigt die Datei aus deiner Nextcloud. Sie bleibt verfügbar, wenn du sie umbenennst oder verschiebst."
+    importCopy: "Kopie importieren"
+    importCopyHint: "Speichert eine eigene Kopie in Pantry. Änderungen am Original wirken sich nicht darauf aus."
   title: Titel
   content: Inhalt
   color: Farbe
@@ -1275,6 +1334,7 @@ photoBoard:
   failedToLoad: Fotos konnten nicht geladen werden.
   uploadFailed: Foto konnte nicht hochgeladen werden.
   queuedOffline(int count): "${_plural(count, one: 'Keine Verbindung — das Foto wird hochgeladen, sobald du wieder online bist.', many: 'Keine Verbindung — $count Fotos werden hochgeladen, sobald du wieder online bist.')}"
+  attachFromFilesFailed: "Die Datei konnte nicht hinzugefügt werden."
   waitingForConnection: Warten auf eine Verbindung
   deleteFailed: "Foto konnte nicht gelöscht werden."
   deleteConfirm: "Dieses Foto löschen?"
@@ -1306,8 +1366,10 @@ photoBoard:
   caption: Beschriftung
   photoCount(int count): "$count"
   addMenu:
-    upload: Fotos hochladen
+    fromDevice: "Vom Gerät"
+    fromComputer: "Vom Computer"
     camera: Foto aufnehmen
+    fromFiles: "Aus Nextcloud-Dateien"
     newFolder: Neuer Ordner
   sort:
     foldersFirst: Ordner zuerst
@@ -1375,8 +1437,18 @@ shopping:
   doneToday(int count): "Erledigt ($count)"
   nothingToBuyHere: Hier gibt es nichts zu kaufen.
   checkFailed: Artikel konnte nicht aktualisiert werden.
+  buyLess: Gekaufte Menge verringern
+  buyMore: Gekaufte Menge erhöhen
+  quantityFailed: Die gekaufte Menge konnte nicht geändert werden.
   loadItemsFailed: Artikel konnten nicht geladen werden.
-  tripFinishedByHousemate: Dieser Einkauf wurde beendet.
+  tripEndedByHousemate: Dieser Einkauf ist beendet.
+  cancelTrip: Einkauf abbrechen
+  cancelTripTitle: Diesen Einkauf abbrechen?
+  cancelTripBody: Der Einkauf endet für alle, die dabei sind. Nichts, was bei diesem Einkauf abgehakt wurde, wird auf euren Listen abgehakt, und kein Vorrat wird geändert.
+  keepShopping: Weiter einkaufen
+  tripCancelled: Einkauf abgebrochen
+  tripAlreadyEnded: Dieser Einkauf war bereits beendet.
+  cancelTripFailed: Der Einkauf konnte nicht abgebrochen werden.
   shoppingWith(int count): "${_plural(count, one: 'Einkauf mit 1 Person', many: 'Einkauf mit $count Personen')}"
   removeFromTrip: Aus Einkauf entfernen
   removedFromTrip: Aus diesem Einkauf entfernt
@@ -1391,10 +1463,19 @@ shopping:
   grandTotal: Gesamtsumme
   itemsWithoutPrice(int count): "${_plural(count, one: '1 Artikel ohne Preis', many: '$count Artikel ohne Preis')}"
   itemsStillUnchecked(int count): "${_plural(count, one: '1 Artikel noch nicht abgehakt', many: '$count Artikel noch nicht abgehakt')}"
+  finishChecksOff: Wenn du den Einkauf beendest, werden diese Artikel auf ihren Listen abgehakt.
   anyStore: Beliebiges Geschäft
   editTotalsTitle: Summen des Einkaufs bearbeiten
   editTotals: Summen bearbeiten
   doneEditing: Fertig
+  putAwayTitle: "Einräumen"
+  putAwayHint: "Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt."
+  putAwayFull: "Voll"
+  putAwayRemove: "Aus dieser Bestandsliste entfernen"
+  putAwayAdd: "Zu einer Bestandsliste hinzufügen …"
+  notPutAway: "Nicht eingeräumt"
+  unknownInventory: "Unbekannte Bestandsliste"
+  putAwayAmount(String item, String storage): "Menge von $item in $storage"
   remindersTitle: Erinnerungen
   manageReminders: Erinnerungen verwalten
   reminderGroupStart: Zu Beginn
@@ -1424,6 +1505,19 @@ shopping:
   deleteTripTitle: Einkauf löschen
   deleteTripBody: Dieser Einkauf und seine Summen werden dauerhaft aus dem Einkaufsverlauf entfernt. Das kann nicht rückgängig gemacht werden.
   deleteTripFailed: Der Einkauf konnte nicht gelöscht werden.
+  cancelledBadge: Abgebrochen
+  undoTrip: Einkauf rückgängig machen
+  undoTripTitle: "Diesen Einkauf rückgängig machen?"
+  undoTripBody: Alles, was bei diesem Einkauf abgehakt wurde, kommt zurück auf seine Liste, und was er euren Vorräten hinzugefügt hat, wird wieder abgezogen. Artikel, die seitdem geändert wurden, bleiben, wie sie sind.
+  undoTripDone: Einkauf rückgängig gemacht
+  undoTripConflict: Dieser Einkauf kann nicht mehr rückgängig gemacht werden
+  undoTripFailed: Der Einkauf konnte nicht rückgängig gemacht werden.
+  undoSkippedTitle: Einige Artikel wurden nicht verändert
+  undoSkippedBody: "Der Einkauf wurde rückgängig gemacht, aber diese Artikel wurden nicht zurückgesetzt:"
+  undoSkippedUnnamed: Ein Artikel
+  undoSkippedChanged: er wurde nach dem Einkauf geändert
+  undoSkippedGone: er wurde gelöscht
+  undoneBadge: Rückgängig gemacht
   loadFailed: Etwas ist schiefgelaufen. Bitte versuche es erneut.
   uncategorized: Ohne Kategorie
 
@@ -1517,6 +1611,9 @@ sync:
   refusedNamed(String name, int status): "„${name}“ konnte nicht gespeichert werden: Der Server hat die Änderung abgelehnt (${status})."
   refusedOne(int status): "Eine Änderung konnte nicht gespeichert werden: Der Server hat sie abgelehnt (${status})."
   refusedMany(int count, int status): "${count} Änderungen konnten nicht gespeichert werden: Der Server hat sie abgelehnt (${status})."
+  refusedNamedSaying(String name, String reason): "„${name}“ konnte nicht gespeichert werden. Der Server meldet: ${reason}"
+  refusedOneSaying(String reason): "Eine Änderung konnte nicht gespeichert werden. Der Server meldet: ${reason}"
+  refusedManySaying(int count, String reason): "${count} Änderungen konnten nicht gespeichert werden. Der Server meldet: ${reason}"
   failedNamed(String name): "„${name}“ konnte nicht gespeichert werden: Der Server hat wiederholt Fehler gemeldet."
   failedOne: "Eine Änderung konnte nicht gespeichert werden: Der Server hat wiederholt Fehler gemeldet."
   failedMany(int count): "${count} Änderungen konnten nicht gespeichert werden: Der Server hat wiederholt Fehler gemeldet."
@@ -1609,6 +1706,8 @@ wear:
   sharedTrip: Gemeinsamer Einkauf
   leaveTripBody: Der Einkauf läuft für die anderen weiter.
   leaveFailed: Verlassen ging nicht
+  cancelTripBody: Endet für alle. Nichts Abgehakte landet auf euren Listen.
+  cancelFailed: Abbrechen ging nicht
   boughtTally(int count): "${_plural(count, one: '1 gekauft', many: '$count gekauft')}"
   storeTally(int count): "${_plural(count, one: '1 Geschäft', many: '$count Geschäfte')}"
   notBilled: Nicht gesetzt

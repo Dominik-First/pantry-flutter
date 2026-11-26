@@ -25,6 +25,10 @@ class ChecklistItemList extends StatefulWidget {
   final ChecklistsController controller;
   final List<ListItem> activeItems;
   final List<ListItem> doneItems;
+
+  /// Formatted estimated total of [activeItems], shown above them; null hides
+  /// the line.
+  final String? estimate;
   final bool canReorder;
 
   /// When true (category / store sort with the within-group ordering
@@ -59,6 +63,7 @@ class ChecklistItemList extends StatefulWidget {
     required this.controller,
     required this.activeItems,
     required this.doneItems,
+    this.estimate,
     required this.canReorder,
     required this.canReorderGroups,
     required this.isCards,
@@ -157,6 +162,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
           top: widget.topInset > 4 ? widget.topInset : 4,
         ),
       ),
+      if (widget.estimate != null) _estimateLine(context, widget.estimate!),
     ];
 
     if (widget.canReorder) {
@@ -243,6 +249,35 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
         controller: _scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: slivers,
+      ),
+    );
+  }
+
+  Widget _estimateLine(BuildContext context, String estimate) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 20, 6),
+        child: Text.rich(
+          key: const ValueKey('list-estimate'),
+          TextSpan(
+            children: [
+              TextSpan(text: '${m.checklists.estimatedTotal} '),
+              TextSpan(
+                text: estimate,
+                style: TextStyle(
+                  color: cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          textAlign: TextAlign.end,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: cs.onSurfaceVariant,
+          ),
+        ),
       ),
     );
   }
@@ -610,7 +645,8 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
       category: item.categoryId != null
           ? controller.categories[item.categoryId]
           : null,
-      stores: controller.storesFor(item),
+      // Under store headers the chip would only repeat the header above it.
+      stores: widget.groupByStore ? const [] : controller.storesFor(item),
       labels: controller.labelsFor(item),
       pendingImage: controller.pendingItemImage(item.id),
       houseId: controller.houseId,
@@ -717,7 +753,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
         ? item.listId
         : controller.currentList?.id;
     final others = controller.lists
-        .where((l) => l.id != excludeId && l.id != kAllListsId)
+        .where((l) => l.id != excludeId && !isAllListsId(l.id))
         .toList();
     if (others.isEmpty) return;
     final targetId = await pickTargetList(
@@ -752,7 +788,7 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
         ? item.listId
         : controller.currentList?.id;
     final others = controller.lists
-        .where((l) => l.id != excludeId && l.id != kAllListsId)
+        .where((l) => l.id != excludeId && !isAllListsId(l.id))
         .toList();
     if (others.isEmpty) return;
     final targetId = await pickTargetList(
@@ -839,6 +875,10 @@ class _ChecklistItemListState extends State<ChecklistItemList> {
   void _maybeOpenPendingItem() {
     final id = ChecklistService.instance.pendingOpenItemId;
     if (id == null || !mounted || widget.controller.isLoading) return;
+    if (widget.controller.section !=
+        ChecklistService.instance.pendingLinkSection) {
+      return;
+    }
     ChecklistService.instance.pendingOpenItemId = null;
     for (final item in [...widget.activeItems, ...widget.doneItems]) {
       if (item.id == id) {

@@ -292,6 +292,14 @@ class InterfaceSettingsView extends StatelessWidget {
           labelOf: _composeBarPositionLabel,
           onChanged: (value) => _setComposeBarPosition(context, value),
         ),
+      SwitchListTile(
+        secondary: const Icon(Icons.auto_awesome_outlined),
+        title: Text(m.settings.smartItemInput),
+        subtitle: Text(m.settings.smartItemInputBody),
+        value: prefs.smartItemInput,
+        onChanged: (value) =>
+            context.read<PrefsService>().setSmartItemInput(value),
+      ),
       if (ServerFeature.reuseExistingItems)
         DropdownSettingTile<String>(
           icon: Icons.autorenew,
@@ -316,6 +324,29 @@ class InterfaceSettingsView extends StatelessWidget {
           key: ValueKey(prefs.lastHouseId),
           houseId: prefs.lastHouseId!,
         ),
+    ];
+
+    final shopping = <Widget>[
+      if (ServerFeature.shopping)
+        SwitchListTile(
+          secondary: const Icon(Icons.light_mode_outlined),
+          title: Text(m.settings.keepScreenOnWhileShopping),
+          subtitle: Text(m.settings.keepScreenOnWhileShoppingBody),
+          value: prefs.keepScreenOnWhileShopping,
+          onChanged: (value) =>
+              context.read<PrefsService>().setKeepScreenOnWhileShopping(value),
+        ),
+    ];
+
+    final notes = <Widget>[
+      SwitchListTile(
+        secondary: const Icon(Icons.checklist),
+        title: Text(m.settings.notesCheckedToBottom),
+        subtitle: Text(m.settings.notesCheckedToBottomBody),
+        value: prefs.notesCheckedToBottom,
+        onChanged: (value) =>
+            context.read<PrefsService>().setNotesCheckedToBottom(value),
+      ),
     ];
 
     final barcode = <Widget>[
@@ -357,6 +388,8 @@ class InterfaceSettingsView extends StatelessWidget {
           ..._section(m.settings.interfaceListsSection, lists),
           ..._section(m.settings.interfaceItemActionsSection, itemActions),
           ..._section(m.settings.interfaceAddingSection, adding),
+          ..._section(m.settings.interfaceShoppingSection, shopping),
+          ..._section(m.settings.interfaceNotesSection, notes),
           ..._section(m.settings.interfaceBarcodeSection, barcode),
         ],
       ),

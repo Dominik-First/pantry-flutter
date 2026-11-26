@@ -1071,6 +1071,49 @@ class OnboardingMessagesHe extends OnboardingMessages {
   /// "חלה"
   /// ```
   String get templateMockSecond => """חלה""";
+
+  /// ```dart
+  /// "כתבו כמו שאתם אומרים"
+  /// ```
+  String get smartInputTitle => """כתבו כמו שאתם אומרים""";
+
+  /// ```dart
+  /// "כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע."
+  /// ```
+  String get smartInputBody =>
+      """כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.""";
+
+  /// ```dart
+  /// "הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}."
+  /// ```
+  String smartInputHow(String settings, String section, String toggle) =>
+      """הסירו הצעה שאינכם רוצים עם ה־✕ שלה. כדי להפסיק את ההצעות לגמרי, כבו את ${toggle} ב־${settings} ← ${section}.""";
+
+  /// ```dart
+  /// "2 ליטר חלב"
+  /// ```
+  String get smartInputMockTyped => """2 ליטר חלב""";
+
+  /// ```dart
+  /// "חלב"
+  /// ```
+  String get smartInputMockName => """חלב""";
+
+  /// ```dart
+  /// "2 ליטר"
+  /// ```
+  String get smartInputMockAmount => """2 ליטר""";
+
+  /// ```dart
+  /// "מוצרי חלב"
+  /// ```
+  String get smartInputMockCategory => """מוצרי חלב""";
+
+  /// ```dart
+  /// "* הצעות קטגוריה דורשות את Pantry ל-Nextcloud בגרסה ${version}+"
+  /// ```
+  String smartInputMemoryNote(String version) =>
+      """* הצעות קטגוריה דורשות את Pantry ל-Nextcloud בגרסה ${version}+""";
   DevOnboardingMessagesHe get dev => DevOnboardingMessagesHe(this);
 }
 
@@ -1277,9 +1320,19 @@ class SettingsMessagesHe extends SettingsMessages {
   String get interfaceAddingSection => """הוספת פריטים""";
 
   /// ```dart
+  /// "פתקים"
+  /// ```
+  String get interfaceNotesSection => """פתקים""";
+
+  /// ```dart
   /// "סריקת ברקוד"
   /// ```
   String get interfaceBarcodeSection => """סריקת ברקוד""";
+
+  /// ```dart
+  /// "קניות"
+  /// ```
+  String get interfaceShoppingSection => """קניות""";
 
   /// ```dart
   /// "פעולת ברירת מחדל בלחיצה"
@@ -1402,6 +1455,28 @@ class SettingsMessagesHe extends SettingsMessages {
       """שמירת כל שם פריט בשורה אחת, המסתיימת בשלוש נקודות. כשמכובה, שמות ארוכים נשברים לכמה שורות.""";
 
   /// ```dart
+  /// "העברת פריטים מסומנים לתחתית"
+  /// ```
+  String get notesCheckedToBottom => """העברת פריטים מסומנים לתחתית""";
+
+  /// ```dart
+  /// "כשמסמנים פריט ברשימת סימון בפתק, הוא עובר אל מתחת לפריטים שלא סומנו. ביטול הסימון מחזיר אותו למעלה."
+  /// ```
+  String get notesCheckedToBottomBody =>
+      """כשמסמנים פריט ברשימת סימון בפתק, הוא עובר אל מתחת לפריטים שלא סומנו. ביטול הסימון מחזיר אותו למעלה.""";
+
+  /// ```dart
+  /// "השארת המסך דלוק בזמן קניות"
+  /// ```
+  String get keepScreenOnWhileShopping => """השארת המסך דלוק בזמן קניות""";
+
+  /// ```dart
+  /// "המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו."
+  /// ```
+  String get keepScreenOnWhileShoppingBody =>
+      """המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו.""";
+
+  /// ```dart
   /// "תיאור על פריטים"
   /// ```
   String get itemDescription => """תיאור על פריטים""";
@@ -1437,6 +1512,17 @@ class SettingsMessagesHe extends SettingsMessages {
   /// ```
   String get suggestArchivedItemsBody =>
       """בעת הוספת פריט, לחפש הצעות לשימוש חוזר גם בפריטים שבארכיון. שימוש חוזר בפריט מארכיון מוציא אותו מהארכיון.""";
+
+  /// ```dart
+  /// "קלט חכם"
+  /// ```
+  String get smartItemInput => """קלט חכם""";
+
+  /// ```dart
+  /// "זיהוי כמויות כמו ״2 ליטר חלב״ בזמן ההקלדה, והצעת הקטגוריה והכמות שבהן השתמשתם בעבר."
+  /// ```
+  String get smartItemInputBody =>
+      """זיהוי כמויות כמו ״2 ליטר חלב״ בזמן ההקלדה, והצעת הקטגוריה והכמות שבהן השתמשתם בעבר.""";
 
   /// ```dart
   /// "מילוי השם"
@@ -2257,6 +2343,11 @@ class CategoriesMessagesHe extends CategoriesMessages {
   /// "כל הרשימות (גלובלי)"
   /// ```
   String get globalList => """כל הרשימות (גלובלי)""";
+
+  /// ```dart
+  /// "כבר קיימת קטגוריה בשם הזה"
+  /// ```
+  String get nameTaken => """כבר קיימת קטגוריה בשם הזה""";
   SortCategoriesMessagesHe get sort => SortCategoriesMessagesHe(this);
   StoreOrderCategoriesMessagesHe get storeOrder =>
       StoreOrderCategoriesMessagesHe(this);
@@ -2626,6 +2717,17 @@ class StoresMessagesHe extends StoresMessages {
   /// "אין חנויות עדיין."
   /// ```
   String get noStores => """אין חנויות עדיין.""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'חנות אחת', many: '$count חנויות')}"
+  /// ```
+  String count(int count) =>
+      """${_plural(count, one: 'חנות אחת', many: '$count חנויות')}""";
+
+  /// ```dart
+  /// "חנויות"
+  /// ```
+  String get itemStoresTitle => """חנויות""";
 
   /// ```dart
   /// "עריכת חנות"
@@ -3379,6 +3481,11 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   String doneCount(int count) => """בוצעו · $count""";
 
   /// ```dart
+  /// "סה״כ משוער:"
+  /// ```
+  String get estimatedTotal => """סה״כ משוער:""";
+
+  /// ```dart
   /// "בטל סימון להכול"
   /// ```
   String get uncheckAll => """בטל סימון להכול""";
@@ -3798,6 +3905,18 @@ class BatchChecklistsMessagesHe extends BatchChecklistsMessages {
   String get clearCategory => """ללא קטגוריה""";
 
   /// ```dart
+  /// "הפריטים שנבחרו נמצאים ברשימות שונות שאין להן קטגוריות משותפות."
+  /// ```
+  String get noSharedCategories =>
+      """הפריטים שנבחרו נמצאים ברשימות שונות שאין להן קטגוריות משותפות.""";
+
+  /// ```dart
+  /// "הפריטים שנבחרו נמצאים ברשימות שונות שאין להן תוויות משותפות."
+  /// ```
+  String get noSharedLabels =>
+      """הפריטים שנבחרו נמצאים ברשימות שונות שאין להן תוויות משותפות.""";
+
+  /// ```dart
   /// "העבר"
   /// ```
   String get move => """העבר""";
@@ -4199,9 +4318,19 @@ class ItemFormChecklistsMessagesHe extends ItemFormChecklistsMessages {
   String get takePhoto => """צלם תמונה""";
 
   /// ```dart
-  /// "בחר תמונה"
+  /// "מהמכשיר"
   /// ```
-  String get chooseImage => """בחר תמונה""";
+  String get fromDevice => """מהמכשיר""";
+
+  /// ```dart
+  /// "מהמחשב"
+  /// ```
+  String get fromComputer => """מהמחשב""";
+
+  /// ```dart
+  /// "מ-Nextcloud"
+  /// ```
+  String get fromNextcloud => """מ-Nextcloud""";
 
   /// ```dart
   /// "החלף"
@@ -4658,6 +4787,16 @@ class ComposeChecklistsMessagesHe extends ComposeChecklistsMessages {
   /// "הפרד פריטים בשורות חדשות"
   /// ```
   String get multipleHint => """הפרד פריטים בשורות חדשות""";
+
+  /// ```dart
+  /// "מוצע"
+  /// ```
+  String get suggested => """מוצע""";
+
+  /// ```dart
+  /// "הסרת ההצעה"
+  /// ```
+  String get dropSuggestion => """הסרת ההצעה""";
 }
 
 class PriceChecklistsMessagesHe extends PriceChecklistsMessages {
@@ -5156,6 +5295,16 @@ class InventoryListKindsMessagesHe extends InventoryListKindsMessages {
   /// "רשימת המלאי הוצאה מהארכיון"
   /// ```
   String get listUnarchived => """רשימת המלאי הוצאה מהארכיון""";
+
+  /// ```dart
+  /// "כל רשימות המלאי"
+  /// ```
+  String get allTitle => """כל רשימות המלאי""";
+
+  /// ```dart
+  /// "פריטים מכל רשימות המלאי"
+  /// ```
+  String get allSubtitle => """פריטים מכל רשימות המלאי""";
 }
 
 class TemplateListKindsMessagesHe extends TemplateListKindsMessages {
@@ -5336,6 +5485,18 @@ class TemplatesMessagesHe extends TemplatesMessages {
   /// ```
   String get suggestInHint =>
       """הקלדת פריט חדש ברשימות האלה מציעה פריטים תואמים מהתבנית הזו. בחירה ב"כל הרשימות" כוללת גם רשימות שייווצרו בהמשך.""";
+
+  /// ```dart
+  /// "הוספה אוטומטית של פריטים חדשים מהרשימות המקושרות"
+  /// ```
+  String get learnItems =>
+      """הוספה אוטומטית של פריטים חדשים מהרשימות המקושרות""";
+
+  /// ```dart
+  /// "פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם."
+  /// ```
+  String get learnItemsHint =>
+      """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם.""";
 
   /// ```dart
   /// "$list ($kind)"
@@ -6224,6 +6385,21 @@ class LinksStockMessagesHe extends LinksStockMessages {
   String get linkToItem => """קישור לפריט …""";
 
   /// ```dart
+  /// "הוספה לרשימת קניות …"
+  /// ```
+  String get addToList => """הוספה לרשימת קניות …""";
+
+  /// ```dart
+  /// "לאיזו רשימה להוסיף?"
+  /// ```
+  String get addToListTitle => """לאיזו רשימה להוסיף?""";
+
+  /// ```dart
+  /// "לא ניתן היה להוסיף לרשימה"
+  /// ```
+  String get addToListFailed => """לא ניתן היה להוסיף לרשימה""";
+
+  /// ```dart
   /// "קישור לפריט ברשימת סימון"
   /// ```
   String get pickerTitle => """קישור לפריט ברשימת סימון""";
@@ -6612,6 +6788,64 @@ class NotesWallMessagesHe extends NotesWallMessages {
   String syncedAt(String when) => """סונכרן ${when}""";
 
   /// ```dart
+  /// "סנכרון עם קובץ"
+  /// ```
+  String get startFileSync => """סנכרון עם קובץ""";
+
+  /// ```dart
+  /// "הפסקת סנכרון עם הקובץ"
+  /// ```
+  String get stopFileSync => """הפסקת סנכרון עם הקובץ""";
+
+  /// ```dart
+  /// "ייבוא מ-Nextcloud"
+  /// ```
+  String get importFromNextcloud => """ייבוא מ-Nextcloud""";
+
+  /// ```dart
+  /// "מסונכרן עם ${path}"
+  /// ```
+  String syncingWith(String path) => """מסונכרן עם ${path}""";
+
+  /// ```dart
+  /// "הסנכרון עם הקובץ הופסק"
+  /// ```
+  String get fileSyncStopped => """הסנכרון עם הקובץ הופסק""";
+
+  /// ```dart
+  /// "${title} יובאה"
+  /// ```
+  String importedNote(String title) => """${title} יובאה""";
+
+  /// ```dart
+  /// "לא ניתן להתחיל סנכרון עם קובץ."
+  /// ```
+  String get startFileSyncFailed => """לא ניתן להתחיל סנכרון עם קובץ.""";
+
+  /// ```dart
+  /// "לא ניתן להפסיק את הסנכרון עם הקובץ."
+  /// ```
+  String get stopFileSyncFailed => """לא ניתן להפסיק את הסנכרון עם הקובץ.""";
+
+  /// ```dart
+  /// "לא ניתן לייבא את הקובץ."
+  /// ```
+  String get importFromFileFailed => """לא ניתן לייבא את הקובץ.""";
+
+  /// ```dart
+  /// "להפסיק את הסנכרון עם הקובץ?"
+  /// ```
+  String get stopFileSyncConfirm => """להפסיק את הסנכרון עם הקובץ?""";
+
+  /// ```dart
+  /// "ההערה והקובץ ישמרו את התוכן הנוכחי, אבל שינויים באחד לא יגיעו עוד לשני."
+  /// ```
+  String get stopFileSyncConfirmBody =>
+      """ההערה והקובץ ישמרו את התוכן הנוכחי, אבל שינויים באחד לא יגיעו עוד לשני.""";
+  FilePickerNotesWallMessagesHe get filePicker =>
+      FilePickerNotesWallMessagesHe(this);
+
+  /// ```dart
   /// "כותרת"
   /// ```
   String get title => """כותרת""";
@@ -6626,6 +6860,83 @@ class NotesWallMessagesHe extends NotesWallMessages {
   /// ```
   String get color => """צבע""";
   SortNotesWallMessagesHe get sort => SortNotesWallMessagesHe(this);
+}
+
+class FilePickerNotesWallMessagesHe extends FilePickerNotesWallMessages {
+  final NotesWallMessagesHe _parent;
+  const FilePickerNotesWallMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "בחירת תיקייה"
+  /// ```
+  String get chooseFolder => """בחירת תיקייה""";
+
+  /// ```dart
+  /// "בחירת קובץ"
+  /// ```
+  String get chooseFile => """בחירת קובץ""";
+
+  /// ```dart
+  /// "בחירת תיקייה זו"
+  /// ```
+  String get chooseThisFolder => """בחירת תיקייה זו""";
+
+  /// ```dart
+  /// "קבצים"
+  /// ```
+  String get root => """קבצים""";
+
+  /// ```dart
+  /// "התיקייה ריקה."
+  /// ```
+  String get emptyFolder => """התיקייה ריקה.""";
+
+  /// ```dart
+  /// "אין קובצי טקסט בתיקייה זו."
+  /// ```
+  String get noTextFiles => """אין קובצי טקסט בתיקייה זו.""";
+
+  /// ```dart
+  /// "לא ניתן לפתוח את התיקייה."
+  /// ```
+  String get failedToLoad => """לא ניתן לפתוח את התיקייה.""";
+
+  /// ```dart
+  /// "אין לך הרשאה להוסיף קבצים לתיקייה זו."
+  /// ```
+  String get folderReadOnly => """אין לך הרשאה להוסיף קבצים לתיקייה זו.""";
+
+  /// ```dart
+  /// "בחר תמונה"
+  /// ```
+  String get chooseImage => """בחר תמונה""";
+
+  /// ```dart
+  /// "אין תמונות בתיקייה הזו."
+  /// ```
+  String get noImages => """אין תמונות בתיקייה הזו.""";
+
+  /// ```dart
+  /// "קישור לקובץ"
+  /// ```
+  String get linkFile => """קישור לקובץ""";
+
+  /// ```dart
+  /// "מציג את הקובץ מה-Nextcloud שלך. ממשיך לעבוד גם אם תשנה את שמו או תעביר אותו."
+  /// ```
+  String get linkFileHint =>
+      """מציג את הקובץ מה-Nextcloud שלך. ממשיך לעבוד גם אם תשנה את שמו או תעביר אותו.""";
+
+  /// ```dart
+  /// "ייבוא עותק"
+  /// ```
+  String get importCopy => """ייבוא עותק""";
+
+  /// ```dart
+  /// "שומר עותק נפרד ב-Pantry. שינויים בקובץ המקורי לא ישפיעו עליו."
+  /// ```
+  String get importCopyHint =>
+      """שומר עותק נפרד ב-Pantry. שינויים בקובץ המקורי לא ישפיעו עליו.""";
 }
 
 class SortNotesWallMessagesHe extends SortNotesWallMessages {
@@ -6682,6 +6993,11 @@ class PhotoBoardMessagesHe extends PhotoBoardMessages {
   /// ```
   String queuedOffline(int count) =>
       """${_plural(count, one: 'אין חיבור — התמונה תועלה כשהחיבור יחזור.', many: 'אין חיבור — $count תמונות יועלו כשהחיבור יחזור.')}""";
+
+  /// ```dart
+  /// "לא ניתן להוסיף את הקובץ."
+  /// ```
+  String get attachFromFilesFailed => """לא ניתן להוסיף את הקובץ.""";
 
   /// ```dart
   /// "ממתין לחיבור"
@@ -6845,14 +7161,24 @@ class AddMenuPhotoBoardMessagesHe extends AddMenuPhotoBoardMessages {
   const AddMenuPhotoBoardMessagesHe(this._parent) : super(_parent);
 
   /// ```dart
-  /// "העלאת תמונות"
+  /// "מהמכשיר"
   /// ```
-  String get upload => """העלאת תמונות""";
+  String get fromDevice => """מהמכשיר""";
+
+  /// ```dart
+  /// "מהמחשב"
+  /// ```
+  String get fromComputer => """מהמחשב""";
 
   /// ```dart
   /// "צילום תמונה"
   /// ```
   String get camera => """צילום תמונה""";
+
+  /// ```dart
+  /// "מקבצי Nextcloud"
+  /// ```
+  String get fromFiles => """מקבצי Nextcloud""";
 
   /// ```dart
   /// "תיקייה חדשה"
@@ -7194,6 +7520,21 @@ class ShoppingMessagesHe extends ShoppingMessages {
   String get checkFailed => """עדכון הפריט נכשל.""";
 
   /// ```dart
+  /// "הקטנת הכמות שנקנתה"
+  /// ```
+  String get buyLess => """הקטנת הכמות שנקנתה""";
+
+  /// ```dart
+  /// "הגדלת הכמות שנקנתה"
+  /// ```
+  String get buyMore => """הגדלת הכמות שנקנתה""";
+
+  /// ```dart
+  /// "שינוי הכמות שנקנתה נכשל."
+  /// ```
+  String get quantityFailed => """שינוי הכמות שנקנתה נכשל.""";
+
+  /// ```dart
   /// "טעינת הפריטים נכשלה."
   /// ```
   String get loadItemsFailed => """טעינת הפריטים נכשלה.""";
@@ -7201,7 +7542,43 @@ class ShoppingMessagesHe extends ShoppingMessages {
   /// ```dart
   /// "הקנייה הזאת הסתיימה."
   /// ```
-  String get tripFinishedByHousemate => """הקנייה הזאת הסתיימה.""";
+  String get tripEndedByHousemate => """הקנייה הזאת הסתיימה.""";
+
+  /// ```dart
+  /// "ביטול קנייה"
+  /// ```
+  String get cancelTrip => """ביטול קנייה""";
+
+  /// ```dart
+  /// "לבטל את הקנייה הזאת?"
+  /// ```
+  String get cancelTripTitle => """לבטל את הקנייה הזאת?""";
+
+  /// ```dart
+  /// "הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה."
+  /// ```
+  String get cancelTripBody =>
+      """הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.""";
+
+  /// ```dart
+  /// "להמשיך בקנייה"
+  /// ```
+  String get keepShopping => """להמשיך בקנייה""";
+
+  /// ```dart
+  /// "הקנייה בוטלה"
+  /// ```
+  String get tripCancelled => """הקנייה בוטלה""";
+
+  /// ```dart
+  /// "הקנייה הזאת כבר הסתיימה."
+  /// ```
+  String get tripAlreadyEnded => """הקנייה הזאת כבר הסתיימה.""";
+
+  /// ```dart
+  /// "ביטול הקנייה נכשל."
+  /// ```
+  String get cancelTripFailed => """ביטול הקנייה נכשל.""";
 
   /// ```dart
   /// "${_plural(count, one: 'קונים יחד עם עוד אחד', many: 'קונים יחד עם עוד $count')}"
@@ -7277,6 +7654,12 @@ class ShoppingMessagesHe extends ShoppingMessages {
       """${_plural(count, one: 'פריט אחד עדיין לא סומן', many: '$count פריטים עדיין לא סומנו')}""";
 
   /// ```dart
+  /// "סיום הקנייה מסמן את הפריטים האלה ברשימות שלהם."
+  /// ```
+  String get finishChecksOff =>
+      """סיום הקנייה מסמן את הפריטים האלה ברשימות שלהם.""";
+
+  /// ```dart
   /// "כל חנות"
   /// ```
   String get anyStore => """כל חנות""";
@@ -7295,6 +7678,48 @@ class ShoppingMessagesHe extends ShoppingMessages {
   /// "סיום"
   /// ```
   String get doneEditing => """סיום""";
+
+  /// ```dart
+  /// "אחסון"
+  /// ```
+  String get putAwayTitle => """אחסון""";
+
+  /// ```dart
+  /// "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
+  /// ```
+  String get putAwayHint =>
+      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""";
+
+  /// ```dart
+  /// "מלא"
+  /// ```
+  String get putAwayFull => """מלא""";
+
+  /// ```dart
+  /// "הסרה מרשימת המלאי הזו"
+  /// ```
+  String get putAwayRemove => """הסרה מרשימת המלאי הזו""";
+
+  /// ```dart
+  /// "הוספה לרשימת מלאי …"
+  /// ```
+  String get putAwayAdd => """הוספה לרשימת מלאי …""";
+
+  /// ```dart
+  /// "לא אוחסן"
+  /// ```
+  String get notPutAway => """לא אוחסן""";
+
+  /// ```dart
+  /// "רשימת מלאי לא ידועה"
+  /// ```
+  String get unknownInventory => """רשימת מלאי לא ידועה""";
+
+  /// ```dart
+  /// "הכמות של $item שאוחסנה ב־$storage"
+  /// ```
+  String putAwayAmount(String item, String storage) =>
+      """הכמות של $item שאוחסנה ב־$storage""";
 
   /// ```dart
   /// "תזכורות"
@@ -7442,6 +7867,73 @@ class ShoppingMessagesHe extends ShoppingMessages {
   /// "מחיקת הקנייה נכשלה."
   /// ```
   String get deleteTripFailed => """מחיקת הקנייה נכשלה.""";
+
+  /// ```dart
+  /// "בוטלה"
+  /// ```
+  String get cancelledBadge => """בוטלה""";
+
+  /// ```dart
+  /// "החזרת הקנייה לאחור"
+  /// ```
+  String get undoTrip => """החזרת הקנייה לאחור""";
+
+  /// ```dart
+  /// "להחזיר את הקנייה הזאת לאחור?"
+  /// ```
+  String get undoTripTitle => """להחזיר את הקנייה הזאת לאחור?""";
+
+  /// ```dart
+  /// "כל מה שסומן בקנייה הזאת יחזור לרשימה שלו, ומה שהיא הוסיפה למלאי יוסר ממנו. פריטים שהשתנו מאז הקנייה יישארו כמו שהם."
+  /// ```
+  String get undoTripBody =>
+      """כל מה שסומן בקנייה הזאת יחזור לרשימה שלו, ומה שהיא הוסיפה למלאי יוסר ממנו. פריטים שהשתנו מאז הקנייה יישארו כמו שהם.""";
+
+  /// ```dart
+  /// "הקנייה הוחזרה לאחור"
+  /// ```
+  String get undoTripDone => """הקנייה הוחזרה לאחור""";
+
+  /// ```dart
+  /// "כבר אי אפשר להחזיר את הקנייה הזאת לאחור"
+  /// ```
+  String get undoTripConflict => """כבר אי אפשר להחזיר את הקנייה הזאת לאחור""";
+
+  /// ```dart
+  /// "החזרת הקנייה לאחור נכשלה."
+  /// ```
+  String get undoTripFailed => """החזרת הקנייה לאחור נכשלה.""";
+
+  /// ```dart
+  /// "חלק מהפריטים נשארו כמו שהם"
+  /// ```
+  String get undoSkippedTitle => """חלק מהפריטים נשארו כמו שהם""";
+
+  /// ```dart
+  /// "הקנייה הוחזרה לאחור, אבל הפריטים האלה לא הוחזרו:"
+  /// ```
+  String get undoSkippedBody =>
+      """הקנייה הוחזרה לאחור, אבל הפריטים האלה לא הוחזרו:""";
+
+  /// ```dart
+  /// "פריט"
+  /// ```
+  String get undoSkippedUnnamed => """פריט""";
+
+  /// ```dart
+  /// "הוא השתנה אחרי הקנייה"
+  /// ```
+  String get undoSkippedChanged => """הוא השתנה אחרי הקנייה""";
+
+  /// ```dart
+  /// "הוא נמחק"
+  /// ```
+  String get undoSkippedGone => """הוא נמחק""";
+
+  /// ```dart
+  /// "הוחזרה לאחור"
+  /// ```
+  String get undoneBadge => """הוחזרה לאחור""";
 
   /// ```dart
   /// "משהו השתבש. נסו שוב."
@@ -7912,6 +8404,24 @@ class SyncMessagesHe extends SyncMessages {
       """לא ניתן היה לשמור ${count} שינויים: השרת דחה אותם (${status}).""";
 
   /// ```dart
+  /// "לא ניתן היה לשמור את „${name}”. השרת השיב: ${reason}"
+  /// ```
+  String refusedNamedSaying(String name, String reason) =>
+      """לא ניתן היה לשמור את „${name}”. השרת השיב: ${reason}""";
+
+  /// ```dart
+  /// "לא ניתן היה לשמור שינוי. השרת השיב: ${reason}"
+  /// ```
+  String refusedOneSaying(String reason) =>
+      """לא ניתן היה לשמור שינוי. השרת השיב: ${reason}""";
+
+  /// ```dart
+  /// "לא ניתן היה לשמור ${count} שינויים. השרת השיב: ${reason}"
+  /// ```
+  String refusedManySaying(int count, String reason) =>
+      """לא ניתן היה לשמור ${count} שינויים. השרת השיב: ${reason}""";
+
+  /// ```dart
   /// "לא ניתן היה לשמור את „${name}”: השרת נכשל שוב ושוב."
   /// ```
   String failedNamed(String name) =>
@@ -8374,6 +8884,17 @@ class WearMessagesHe extends WearMessages {
   /// "לא הצלחנו לצאת"
   /// ```
   String get leaveFailed => """לא הצלחנו לצאת""";
+
+  /// ```dart
+  /// "מסתיימת עבור כולם. שום סימון לא מגיע לרשימות."
+  /// ```
+  String get cancelTripBody =>
+      """מסתיימת עבור כולם. שום סימון לא מגיע לרשימות.""";
+
+  /// ```dart
+  /// "הביטול נכשל"
+  /// ```
+  String get cancelFailed => """הביטול נכשל""";
 
   /// ```dart
   /// "${_plural(count, one: 'פריט אחד', many: '$count פריטים')}"
@@ -9204,6 +9725,13 @@ Map<String, String> get messagesHeMap => {
   """onboarding.templateMockTyped""": """חל""",
   """onboarding.templateMockFirst""": """חלב""",
   """onboarding.templateMockSecond""": """חלה""",
+  """onboarding.smartInputTitle""": """כתבו כמו שאתם אומרים""",
+  """onboarding.smartInputBody""":
+      """כתבו "2 ליטר חלב" ו־Pantry ימלא את הכמות ויציע קטגוריה לפי מה שבני הבית בחרו בעבר לפריט הזה. מה שאתם מקלידים או בוחרים בעצמכם תמיד קובע.""",
+  """onboarding.smartInputMockTyped""": """2 ליטר חלב""",
+  """onboarding.smartInputMockName""": """חלב""",
+  """onboarding.smartInputMockAmount""": """2 ליטר""",
+  """onboarding.smartInputMockCategory""": """מוצרי חלב""",
   """onboarding.dev.showOnboarding""": """הצג היכרות""",
   """onboarding.dev.pickLastSeenTitle""": """תצוגה מקדימה של החדש""",
   """onboarding.dev.pickLastSeenBody""":
@@ -9243,7 +9771,9 @@ Map<String, String> get messagesHeMap => {
   """settings.interfaceListsSection""": """רשימות""",
   """settings.interfaceItemActionsSection""": """פעולות על פריטים""",
   """settings.interfaceAddingSection""": """הוספת פריטים""",
+  """settings.interfaceNotesSection""": """פתקים""",
   """settings.interfaceBarcodeSection""": """סריקת ברקוד""",
+  """settings.interfaceShoppingSection""": """קניות""",
   """settings.defaultItemTapAction""": """פעולת ברירת מחדל בלחיצה""",
   """settings.defaultItemTapActionBody""":
       """מה קורה כאשר לוחצים על שורת פריט.""",
@@ -9293,6 +9823,12 @@ Map<String, String> get messagesHeMap => {
   """settings.truncateItemNames""": """קיצור שמות פריטים ארוכים""",
   """settings.truncateItemNamesBody""":
       """שמירת כל שם פריט בשורה אחת, המסתיימת בשלוש נקודות. כשמכובה, שמות ארוכים נשברים לכמה שורות.""",
+  """settings.notesCheckedToBottom""": """העברת פריטים מסומנים לתחתית""",
+  """settings.notesCheckedToBottomBody""":
+      """כשמסמנים פריט ברשימת סימון בפתק, הוא עובר אל מתחת לפריטים שלא סומנו. ביטול הסימון מחזיר אותו למעלה.""",
+  """settings.keepScreenOnWhileShopping""": """השארת המסך דלוק בזמן קניות""",
+  """settings.keepScreenOnWhileShoppingBody""":
+      """המסך לא ייכבה מעצמו במהלך קנייה. כפתור ההפעלה עדיין מכבה אותו.""",
   """settings.itemDescription""": """תיאור על פריטים""",
   """settings.itemDescriptionBody""":
       """היכן מוצג התיאור של פריט בשורה שלו. תיאור ארוך מדי מסתיים בשלוש נקודות בשני המקרים.""",
@@ -9308,6 +9844,9 @@ Map<String, String> get messagesHeMap => {
   """settings.suggestArchivedItems""": """הצעת פריטים בארכיון""",
   """settings.suggestArchivedItemsBody""":
       """בעת הוספת פריט, לחפש הצעות לשימוש חוזר גם בפריטים שבארכיון. שימוש חוזר בפריט מארכיון מוציא אותו מהארכיון.""",
+  """settings.smartItemInput""": """קלט חכם""",
+  """settings.smartItemInputBody""":
+      """זיהוי כמויות כמו ״2 ליטר חלב״ בזמן ההקלדה, והצעת הקטגוריה והכמות שבהן השתמשתם בעבר.""",
   """settings.barcodeFillName""": """מילוי השם""",
   """settings.barcodeFillNameBody""":
       """שימוש בשם המוצר מברקוד שנסרק כשם הפריט.""",
@@ -9448,6 +9987,7 @@ Map<String, String> get messagesHeMap => {
       """פריטים בקטגוריה זו יהפכו ללא קטגוריה. לא ניתן לבטל פעולה זו.""",
   """categories.list""": """רשימה""",
   """categories.globalList""": """כל הרשימות (גלובלי)""",
+  """categories.nameTaken""": """כבר קיימת קטגוריה בשם הזה""",
   """categories.sort.nameAZ""": """שם א'–ת'""",
   """categories.sort.nameZA""": """שם ת'–א'""",
   """categories.sort.custom""": """מותאם אישית""",
@@ -9516,6 +10056,7 @@ Map<String, String> get messagesHeMap => {
   """customFields.remapClear""": """לנקות אותה מהפריטים האלה""",
   """stores.manageTitle""": """ניהול חנויות""",
   """stores.noStores""": """אין חנויות עדיין.""",
+  """stores.itemStoresTitle""": """חנויות""",
   """stores.editTitle""": """עריכת חנות""",
   """stores.addTitle""": """חנות חדשה""",
   """stores.name""": """שם""",
@@ -9619,6 +10160,10 @@ Map<String, String> get messagesHeMap => {
   """checklists.batch.storesTitle""": """הגדרת חנויות""",
   """checklists.batch.labelsTitle""": """הגדרת תוויות""",
   """checklists.batch.clearCategory""": """ללא קטגוריה""",
+  """checklists.batch.noSharedCategories""":
+      """הפריטים שנבחרו נמצאים ברשימות שונות שאין להן קטגוריות משותפות.""",
+  """checklists.batch.noSharedLabels""":
+      """הפריטים שנבחרו נמצאים ברשימות שונות שאין להן תוויות משותפות.""",
   """checklists.batch.move""": """העבר""",
   """checklists.batch.copy""": """העתק""",
   """checklists.batch.category""": """קטגוריה""",
@@ -9741,7 +10286,9 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemForm.image""": """תמונה""",
   """checklists.itemForm.addImage""": """הוסף תמונה""",
   """checklists.itemForm.takePhoto""": """צלם תמונה""",
-  """checklists.itemForm.chooseImage""": """בחר תמונה""",
+  """checklists.itemForm.fromDevice""": """מהמכשיר""",
+  """checklists.itemForm.fromComputer""": """מהמחשב""",
+  """checklists.itemForm.fromNextcloud""": """מ-Nextcloud""",
   """checklists.itemForm.replaceImage""": """החלף""",
   """checklists.itemForm.removeImage""": """הסר""",
   """checklists.itemForm.imageQueuedOffline""":
@@ -9767,6 +10314,7 @@ Map<String, String> get messagesHeMap => {
   """checklists.allDone""": """הכל בוצע 🎉""",
   """checklists.hideProgressHero""": """הסתר כרטיס התקדמות""",
   """checklists.sortTooltip""": """מיון""",
+  """checklists.estimatedTotal""": """סה״כ משוער:""",
   """checklists.uncheckAll""": """בטל סימון להכול""",
   """checklists.uncheckAllConfirm""": """לבטל את הסימון של כל הפריטים?""",
   """checklists.uncheckAllConfirmBody""":
@@ -9873,6 +10421,8 @@ Map<String, String> get messagesHeMap => {
   """checklists.compose.pickTargetList""": """בחר רשימה""",
   """checklists.compose.multiple""": """מרובה""",
   """checklists.compose.multipleHint""": """הפרד פריטים בשורות חדשות""",
+  """checklists.compose.suggested""": """מוצע""",
+  """checklists.compose.dropSuggestion""": """הסרת ההצעה""",
   """checklists.price.label""": """מחיר""",
   """checklists.price.set""": """קבוע""",
   """checklists.price.range""": """טווח""",
@@ -9969,6 +10519,8 @@ Map<String, String> get messagesHeMap => {
   """listKinds.inventory.listMovedToTrash""": """רשימת המלאי הועברה לאשפה""",
   """listKinds.inventory.listArchived""": """רשימת המלאי הועברה לארכיון""",
   """listKinds.inventory.listUnarchived""": """רשימת המלאי הוצאה מהארכיון""",
+  """listKinds.inventory.allTitle""": """כל רשימות המלאי""",
+  """listKinds.inventory.allSubtitle""": """פריטים מכל רשימות המלאי""",
   """listKinds.template.title""": """תבניות""",
   """listKinds.template.name""": """תבנית""",
   """listKinds.template.newList""": """תבנית חדשה""",
@@ -10004,6 +10556,10 @@ Map<String, String> get messagesHeMap => {
   """templates.suggestInPlaceholder""": """אין רשימות""",
   """templates.suggestInHint""":
       """הקלדת פריט חדש ברשימות האלה מציעה פריטים תואמים מהתבנית הזו. בחירה ב"כל הרשימות" כוללת גם רשימות שייווצרו בהמשך.""",
+  """templates.learnItems""":
+      """הוספה אוטומטית של פריטים חדשים מהרשימות המקושרות""",
+  """templates.learnItemsHint""":
+      """פריט שנוסף לרשימות האלה מועתק לתבנית הזו, אלא אם לתבנית שמקושרת לאותה רשימה כבר יש פריט באותו שם.""",
   """templates.attachFailed""": """לא ניתן היה לשמור את התבניות המצורפות""",
   """templates.fillLabel""": """מילוי פריטי תבנית מברירות המחדל האלה""",
   """templates.fillHint""":
@@ -10137,6 +10693,9 @@ Map<String, String> get messagesHeMap => {
       """יש לבחור רשימת סימון לחידוש מלאי בהגדרות רשימת המלאי כדי למצוא או להוסיף שם את הפריט.""",
   """stock.links.autoHintOff""": """הפריט הזה רק מסומן כאן כשהוא נמוך.""",
   """stock.links.linkToItem""": """קישור לפריט …""",
+  """stock.links.addToList""": """הוספה לרשימת קניות …""",
+  """stock.links.addToListTitle""": """לאיזו רשימה להוסיף?""",
+  """stock.links.addToListFailed""": """לא ניתן היה להוסיף לרשימה""",
   """stock.links.pickerTitle""": """קישור לפריט ברשימת סימון""",
   """stock.links.pickerField""": """פריט ברשימת סימון""",
   """stock.links.pickerSearch""": """חיפוש פריטים ברשימות סימון …""",
@@ -10183,6 +10742,33 @@ Map<String, String> get messagesHeMap => {
   """notesWall.importToList""": """ייבוא לרשימה""",
   """notesWall.importNoLists""": """אין רשימות זמינות לייבוא.""",
   """notesWall.syncedFileMissing""": """הקובץ המסונכרן חסר""",
+  """notesWall.startFileSync""": """סנכרון עם קובץ""",
+  """notesWall.stopFileSync""": """הפסקת סנכרון עם הקובץ""",
+  """notesWall.importFromNextcloud""": """ייבוא מ-Nextcloud""",
+  """notesWall.fileSyncStopped""": """הסנכרון עם הקובץ הופסק""",
+  """notesWall.startFileSyncFailed""": """לא ניתן להתחיל סנכרון עם קובץ.""",
+  """notesWall.stopFileSyncFailed""": """לא ניתן להפסיק את הסנכרון עם הקובץ.""",
+  """notesWall.importFromFileFailed""": """לא ניתן לייבא את הקובץ.""",
+  """notesWall.stopFileSyncConfirm""": """להפסיק את הסנכרון עם הקובץ?""",
+  """notesWall.stopFileSyncConfirmBody""":
+      """ההערה והקובץ ישמרו את התוכן הנוכחי, אבל שינויים באחד לא יגיעו עוד לשני.""",
+  """notesWall.filePicker.chooseFolder""": """בחירת תיקייה""",
+  """notesWall.filePicker.chooseFile""": """בחירת קובץ""",
+  """notesWall.filePicker.chooseThisFolder""": """בחירת תיקייה זו""",
+  """notesWall.filePicker.root""": """קבצים""",
+  """notesWall.filePicker.emptyFolder""": """התיקייה ריקה.""",
+  """notesWall.filePicker.noTextFiles""": """אין קובצי טקסט בתיקייה זו.""",
+  """notesWall.filePicker.failedToLoad""": """לא ניתן לפתוח את התיקייה.""",
+  """notesWall.filePicker.folderReadOnly""":
+      """אין לך הרשאה להוסיף קבצים לתיקייה זו.""",
+  """notesWall.filePicker.chooseImage""": """בחר תמונה""",
+  """notesWall.filePicker.noImages""": """אין תמונות בתיקייה הזו.""",
+  """notesWall.filePicker.linkFile""": """קישור לקובץ""",
+  """notesWall.filePicker.linkFileHint""":
+      """מציג את הקובץ מה-Nextcloud שלך. ממשיך לעבוד גם אם תשנה את שמו או תעביר אותו.""",
+  """notesWall.filePicker.importCopy""": """ייבוא עותק""",
+  """notesWall.filePicker.importCopyHint""":
+      """שומר עותק נפרד ב-Pantry. שינויים בקובץ המקורי לא ישפיעו עליו.""",
   """notesWall.title""": """כותרת""",
   """notesWall.content""": """תוכן""",
   """notesWall.color""": """צבע""",
@@ -10194,6 +10780,7 @@ Map<String, String> get messagesHeMap => {
   """photoBoard.noPhotos""": """אין תמונות עדיין.""",
   """photoBoard.failedToLoad""": """טעינת התמונות נכשלה.""",
   """photoBoard.uploadFailed""": """העלאת התמונה נכשלה.""",
+  """photoBoard.attachFromFilesFailed""": """לא ניתן להוסיף את הקובץ.""",
   """photoBoard.waitingForConnection""": """ממתין לחיבור""",
   """photoBoard.deleteFailed""": """מחיקת התמונה נכשלה.""",
   """photoBoard.deleteConfirm""": """למחוק את התמונה?""",
@@ -10221,8 +10808,10 @@ Map<String, String> get messagesHeMap => {
   """photoBoard.folderName""": """שם התיקייה""",
   """photoBoard.renameFolder""": """שנה שם תיקייה""",
   """photoBoard.caption""": """כיתוב""",
-  """photoBoard.addMenu.upload""": """העלאת תמונות""",
+  """photoBoard.addMenu.fromDevice""": """מהמכשיר""",
+  """photoBoard.addMenu.fromComputer""": """מהמחשב""",
   """photoBoard.addMenu.camera""": """צילום תמונה""",
+  """photoBoard.addMenu.fromFiles""": """מקבצי Nextcloud""",
   """photoBoard.addMenu.newFolder""": """תיקייה חדשה""",
   """photoBoard.sort.foldersFirst""": """תיקיות קודם""",
   """photoBoard.sort.newestFirst""": """החדש ביותר""",
@@ -10280,8 +10869,19 @@ Map<String, String> get messagesHeMap => {
   """shopping.everythingInCart""": """הכול בעגלה.""",
   """shopping.nothingToBuyHere""": """אין מה לקנות כאן.""",
   """shopping.checkFailed""": """עדכון הפריט נכשל.""",
+  """shopping.buyLess""": """הקטנת הכמות שנקנתה""",
+  """shopping.buyMore""": """הגדלת הכמות שנקנתה""",
+  """shopping.quantityFailed""": """שינוי הכמות שנקנתה נכשל.""",
   """shopping.loadItemsFailed""": """טעינת הפריטים נכשלה.""",
-  """shopping.tripFinishedByHousemate""": """הקנייה הזאת הסתיימה.""",
+  """shopping.tripEndedByHousemate""": """הקנייה הזאת הסתיימה.""",
+  """shopping.cancelTrip""": """ביטול קנייה""",
+  """shopping.cancelTripTitle""": """לבטל את הקנייה הזאת?""",
+  """shopping.cancelTripBody""":
+      """הקנייה תסתיים עבור כל מי שמשתתף בה. שום דבר שסומן בקנייה הזאת לא יסומן ברשימות שלך, והמלאי לא ישתנה.""",
+  """shopping.keepShopping""": """להמשיך בקנייה""",
+  """shopping.tripCancelled""": """הקנייה בוטלה""",
+  """shopping.tripAlreadyEnded""": """הקנייה הזאת כבר הסתיימה.""",
+  """shopping.cancelTripFailed""": """ביטול הקנייה נכשל.""",
   """shopping.removeFromTrip""": """הסרה מהקנייה""",
   """shopping.removedFromTrip""": """הוסר מהקנייה הזו""",
   """shopping.undo""": """בטל""",
@@ -10292,10 +10892,20 @@ Map<String, String> get messagesHeMap => {
   """shopping.advanceTitle""": """החנות הבאה""",
   """shopping.actualPaid""": """שולם בפועל""",
   """shopping.grandTotal""": """סך הכול""",
+  """shopping.finishChecksOff""":
+      """סיום הקנייה מסמן את הפריטים האלה ברשימות שלהם.""",
   """shopping.anyStore""": """כל חנות""",
   """shopping.editTotalsTitle""": """עריכת סכומי הקנייה""",
   """shopping.editTotals""": """עריכת סכומים""",
   """shopping.doneEditing""": """סיום""",
+  """shopping.putAwayTitle""": """אחסון""",
+  """shopping.putAwayHint""":
+      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""",
+  """shopping.putAwayFull""": """מלא""",
+  """shopping.putAwayRemove""": """הסרה מרשימת המלאי הזו""",
+  """shopping.putAwayAdd""": """הוספה לרשימת מלאי …""",
+  """shopping.notPutAway""": """לא אוחסן""",
+  """shopping.unknownInventory""": """רשימת מלאי לא ידועה""",
   """shopping.remindersTitle""": """תזכורות""",
   """shopping.manageReminders""": """ניהול תזכורות""",
   """shopping.reminderGroupStart""": """בהתחלה""",
@@ -10325,6 +10935,22 @@ Map<String, String> get messagesHeMap => {
   """shopping.deleteTripBody""":
       """הקנייה והסכומים שלה יוסרו לצמיתות מהיסטוריית הקניות. לא ניתן לבטל פעולה זו.""",
   """shopping.deleteTripFailed""": """מחיקת הקנייה נכשלה.""",
+  """shopping.cancelledBadge""": """בוטלה""",
+  """shopping.undoTrip""": """החזרת הקנייה לאחור""",
+  """shopping.undoTripTitle""": """להחזיר את הקנייה הזאת לאחור?""",
+  """shopping.undoTripBody""":
+      """כל מה שסומן בקנייה הזאת יחזור לרשימה שלו, ומה שהיא הוסיפה למלאי יוסר ממנו. פריטים שהשתנו מאז הקנייה יישארו כמו שהם.""",
+  """shopping.undoTripDone""": """הקנייה הוחזרה לאחור""",
+  """shopping.undoTripConflict""":
+      """כבר אי אפשר להחזיר את הקנייה הזאת לאחור""",
+  """shopping.undoTripFailed""": """החזרת הקנייה לאחור נכשלה.""",
+  """shopping.undoSkippedTitle""": """חלק מהפריטים נשארו כמו שהם""",
+  """shopping.undoSkippedBody""":
+      """הקנייה הוחזרה לאחור, אבל הפריטים האלה לא הוחזרו:""",
+  """shopping.undoSkippedUnnamed""": """פריט""",
+  """shopping.undoSkippedChanged""": """הוא השתנה אחרי הקנייה""",
+  """shopping.undoSkippedGone""": """הוא נמחק""",
+  """shopping.undoneBadge""": """הוחזרה לאחור""",
   """shopping.loadFailed""": """משהו השתבש. נסו שוב.""",
   """shopping.uncategorized""": """ללא קטגוריה""",
   """share.title""": """שיתוף ל-Pantry""",
@@ -10469,6 +11095,9 @@ Map<String, String> get messagesHeMap => {
   """wear.sharedTrip""": """קנייה משותפת""",
   """wear.leaveTripBody""": """הקנייה ממשיכה לשאר.""",
   """wear.leaveFailed""": """לא הצלחנו לצאת""",
+  """wear.cancelTripBody""":
+      """מסתיימת עבור כולם. שום סימון לא מגיע לרשימות.""",
+  """wear.cancelFailed""": """הביטול נכשל""",
   """wear.notBilled""": """לא הוזן""",
   """wear.currency""": """מטבע""",
   """wear.notANumber""": """מספרים בלבד""",

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,7 @@ import 'package:pantry_core/models/label.dart' as models;
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/list_recurrence.dart';
+import 'package:pantry_core/models/shopping_estimate.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -56,9 +58,16 @@ class ChecklistsView extends StatefulWidget {
   /// focused one.
   final ValueNotifier<NavEdgeClaim>? edgeClaimHolder;
 
-  /// Slot the side rail reads this house's lists from, to nest them under its
-  /// checklists destination.
+  /// Slot the side rail reads this view's lists from, to nest them under its
+  /// destination.
   final ValueNotifier<HomeNavListsSpec?>? navListsHolder;
+
+  /// Pins the view to one kind of list, for the Inventories tab. Null shows
+  /// every kind but [excludedKinds], switched between in the list switcher.
+  final ListKind? section;
+
+  /// Kinds a lists view leaves to a tab of their own.
+  final Set<ListKind> excludedKinds;
 
   const ChecklistsView({
     super.key,
@@ -69,6 +78,8 @@ class ChecklistsView extends StatefulWidget {
     this.navActionHolder,
     this.edgeClaimHolder,
     this.navListsHolder,
+    this.section,
+    this.excludedKinds = const {},
   });
 
   @override
@@ -77,7 +88,10 @@ class ChecklistsView extends StatefulWidget {
 
 class _ChecklistsViewState extends State<ChecklistsView>
     with WidgetsBindingObserver {
-  late final _controller = ChecklistsController(houseId: widget.houseId);
+  late final _controller = ChecklistsController(
+    houseId: widget.houseId,
+    section: widget.section,
+  )..excludedKinds = widget.excludedKinds;
 
   /// Polls the server on the user-configured checklist interval (default 30s)
   /// so the list stays current without a pull-to-refresh. Paused while
@@ -120,7 +134,7 @@ class _ChecklistsViewState extends State<ChecklistsView>
       if (_controller.isSoftView) {
         _controller.refreshSoftView();
       } else {
-        _controller.refresh();
+        _controller.poll();
       }
     });
   }
@@ -143,7 +157,7 @@ class _ChecklistsViewState extends State<ChecklistsView>
       case AppLifecycleState.resumed:
         // Skip the resume refresh when auto-refresh is off — "off" means no
         // automatic server calls, only manual pull-to-refresh.
-        if (_refreshInterval != null) _controller.refresh();
+        if (_refreshInterval != null) _controller.poll();
         _startBackgroundRefreshTimer();
       case AppLifecycleState.hidden:
       case AppLifecycleState.paused:
@@ -151,6 +165,18 @@ class _ChecklistsViewState extends State<ChecklistsView>
         _stopBackgroundRefreshTimer();
       case AppLifecycleState.inactive:
         break;
+    }
+  }
+
+  @override
+  void didUpdateWidget(ChecklistsView old) {
+    super.didUpdateWidget(old);
+    // Leaving a now-excluded kind switches lists, which notifies; that waits
+    // for the frame being built to finish.
+    if (!setEquals(widget.excludedKinds, old.excludedKinds)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _controller.excludedKinds = widget.excludedKinds;
+      });
     }
   }
 
@@ -237,25 +263,31 @@ class _BodyState extends State<_Body> {
   }
 
   /// The lists the rail draws, in the order the switcher shows them and with
-  /// the same "All lists" entry at their head.
+  /// the same "All lists" and "All inventories" entries at the head of their
+  /// kind — only the kinds this view opens.
   HomeNavListsSpec _buildNavListsSpec(ChecklistsController controller) {
     final realLists = ServerFeature.checklistSort
         ? controller.sortedLists
         : controller.lists;
-    final showAllLists =
-        ServerFeature.checklistAllView &&
-        controller.listsOfKind(ListKind.checklist).length >= 2;
+    final kinds = controller.shownKinds;
     return HomeNavListsSpec(
       lists: [
-        if (showAllLists) allListsSentinel(controller.houseId),
-        ...realLists.where((l) => l.id != kAllListsId),
+        for (final kind in const [ListKind.checklist, ListKind.inventory])
+          if (kinds.contains(kind) && controller.hasAllView(kind))
+            allListsSentinel(controller.houseId, kind: kind),
+        ...realLists.where(
+          (l) => !isAllListsId(l.id) && kinds.contains(l.kind),
+        ),
       ],
       currentListId: controller.currentList?.id,
       onSelect: (list) {
         if (controller.currentList?.id == list.id) return;
         controller.selectList(list);
       },
-      onSelectKind: ServerFeature.listKinds ? controller.selectKind : null,
+      kinds: kinds,
+      onSelectKind: ServerFeature.listKinds && kinds.length > 1
+          ? controller.selectKind
+          : null,
     );
   }
 
@@ -305,10 +337,16 @@ class _BodyState extends State<_Body> {
 
           final list = controller.currentList;
           final isMeta = controller.isMetaMode;
-          // The per-list filter only exists in the All-lists view. Outside it,
-          // an empty set means it never narrows anything.
+          // The per-list filter only exists in the "All" views, where it
+          // narrows by the lists of the view's kind. Outside them, an empty
+          // set means it never narrows anything.
+          final kindListIds = {
+            for (final l in controller.listsOfKind(controller.kind)) l.id,
+          };
           final selectedListIds = isMeta
-              ? PrefsService.instance.checklistListFilter
+              ? PrefsService.instance.checklistListFilter.intersection(
+                  kindListIds,
+                )
               : const <int>{};
           final filteredItems = body.applyFilters(
             controller.items,
@@ -316,6 +354,22 @@ class _BodyState extends State<_Body> {
           );
           final activeItems = filteredItems.where((i) => !i.done).toList();
           final doneItems = filteredItems.where((i) => i.done).toList();
+          // Inventories are left out: their quantity is what's on hand, not
+          // what to buy. With a single store filtered, prices resolve against
+          // that store as they do on a trip there.
+          final estimate =
+              ServerFeature.itemPrice &&
+                  !controller.isInventoryKind &&
+                  !controller.isSoftView
+              ? formatShoppingEstimate(
+                  estimateItemsTotal(
+                    activeItems,
+                    body.selectedStoreIds.length == 1
+                        ? body.selectedStoreIds.first
+                        : null,
+                  ),
+                )
+              : null;
           final prefs = context.watch<PrefsService>();
           // Drag-to-reorder is only meaningful under custom sort, and only when
           // the active partition is the full set: reordering writes sort_order
@@ -437,6 +491,8 @@ class _BodyState extends State<_Body> {
                     .length
               : 0;
           if (showStockFilter &&
+              controller.section ==
+                  ChecklistService.instance.pendingLinkSection &&
               ChecklistService.instance.pendingNeedsRestockFilter &&
               !controller.isLoading) {
             ChecklistService.instance.pendingNeedsRestockFilter = false;
@@ -453,7 +509,7 @@ class _BodyState extends State<_Body> {
           // ones with no items in the current view — unlike categories, an
           // empty list is still a meaningful thing to focus on.
           final filterLists = isMeta
-              ? controller.sortedListsOfKind(ListKind.checklist)
+              ? controller.sortedListsOfKind(controller.kind)
               : const <ChecklistList>[];
 
           // Start / resume shopping, offered to the floating nav's trailing
@@ -522,9 +578,10 @@ class _BodyState extends State<_Body> {
                   builder: (context) {
                     final meta = controller.isMetaMode;
                     // In meta mode, drop the synthetic from the picker —
-                    // it's not a real target.
+                    // it's not a real target — and offer the lists of the
+                    // view's kind.
                     final realLists = meta
-                        ? controller.listsOfKind(ListKind.checklist)
+                        ? controller.listsOfKind(list.kind)
                         : null;
                     // Heal an orphaned selection (target list was
                     // deleted since last add) by clearing it silently.
@@ -580,12 +637,12 @@ class _BodyState extends State<_Body> {
                       listId: meta ? null : list.id,
                       recurrenceEnabled: list.kind.hasRecurrence,
                       stockKind:
-                          !meta &&
-                              !list.kind.isChecklist &&
-                              ServerFeature.inventoryStock
+                          !list.kind.isChecklist && ServerFeature.inventoryStock
                           ? list.kind
                           : null,
-                      expiryLeadDays: controller.expiryLeadDaysFor(list.id),
+                      expiryLeadDays: controller.expiryLeadDaysFor(
+                        (meta ? body.composeTargetListId : null) ?? list.id,
+                      ),
                       recurrenceDefault: meta
                           ? ListRecurrenceDefault.neutral
                           : list.recurrenceDefault,
@@ -841,7 +898,9 @@ class _BodyState extends State<_Body> {
                             if (!next.remove(id)) next.add(id);
                             prefs.setChecklistListFilter(next);
                           },
-                          onClearLists: () => prefs.setChecklistListFilter({}),
+                          onClearLists: () => prefs.setChecklistListFilter(
+                            prefs.checklistListFilter.difference(kindListIds),
+                          ),
                           showStoreFilter: showStoreFilter,
                           stores: filterStores,
                           selectedStoreIds: body.selectedStoreIds,
@@ -882,11 +941,17 @@ class _BodyState extends State<_Body> {
                         ChecklistsArchiveBanner(
                           onExit: () => controller.setArchiveMode(false),
                         ),
-                      if (showStockFilter &&
+                      // Only items nothing will put on a shopping list: a
+                      // linked one already goes back on its list, as does one
+                      // in an inventory with a restock checklist.
+                      if (list != null &&
+                          showStockFilter &&
                           !controller.isSoftView &&
-                          controller.currentList?.restockChecklistId == null &&
-                          stockNeedsRestockCount > 0)
-                        const NoRestockChecklistNotice(),
+                          controller.onlyFlaggedCount > 0 &&
+                          !controller.isRestockNoticeHidden(list.id))
+                        NoRestockChecklistNotice(
+                          onClose: () => controller.hideRestockNotice(list.id),
+                        ),
                       Expanded(
                         // While a fresh list (no cached items yet) is loading,
                         // show a spinner rather than the empty state — the list
@@ -927,6 +992,7 @@ class _BodyState extends State<_Body> {
                                             controller: controller,
                                             activeItems: activeItems,
                                             doneItems: doneItems,
+                                            estimate: estimate,
                                             canReorder: canReorder,
                                             canReorderGroups: canReorderGroups,
                                             isCards: isCards,

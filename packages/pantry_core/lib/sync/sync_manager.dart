@@ -533,9 +533,13 @@ class SyncManager {
       final text = op.body['text'] as String?;
       final checked = op.body['checked'] as bool?;
       if (ordinal == null || text == null || checked == null) continue;
-      final target = resolveTaskLine(out, ordinal: ordinal, text: text);
-      if (target == null) continue;
-      out = setChecklistItem(out, target, checked);
+      out = applyTaskLineWrite(
+        out,
+        ordinal: ordinal,
+        text: text,
+        checked: checked,
+        sink: op.body['sink'] == true,
+      );
     }
     return out;
   }
@@ -552,8 +556,13 @@ class SyncManager {
     for (final raw in _queue.all()) {
       if (raw.entity != SyncEntity.checklistItem) continue;
       if (raw.houseId != houseId) continue;
-      final isSet = raw.op == SyncOpKind.setImage;
-      if (!isSet && raw.op != SyncOpKind.clearImage) continue;
+      // A file from the account's Nextcloud has no bytes on this device to
+      // show, so it hides an earlier picture the same way a removal does.
+      final isSet =
+          raw.op == SyncOpKind.setImage && raw.body[itemImageFileIdKey] == null;
+      if (raw.op != SyncOpKind.setImage && raw.op != SyncOpKind.clearImage) {
+        continue;
+      }
       for (final id in [
         _remap.rewrite(raw).effectiveEntityId,
         raw.tempEntityId,
@@ -581,6 +590,33 @@ class SyncManager {
           op.houseId == houseId)
         op,
   ];
+
+  /// Drop every queued check, uncheck, skip, unskip and till total for
+  /// [sessionId]. A cancelled trip discards what was done on it, so replaying
+  /// any of it would be acting on a trip the shopper threw away.
+  void discardShoppingTrip(int houseId, int sessionId) {
+    const tripEntities = {
+      SyncEntity.shoppingCheck,
+      SyncEntity.shoppingSkip,
+      SyncEntity.shoppingSession,
+    };
+    final ops = _queue.all();
+    final kept = [
+      for (final op in ops)
+        if (!(tripEntities.contains(op.entity) &&
+            op.houseId == houseId &&
+            op.parentId == sessionId))
+          op,
+    ];
+    if (kept.length == ops.length) return;
+    _queue.replaceAll(kept);
+    pendingCount.value = _queue.length;
+    _log.info(
+      'sync',
+      'Discarded ${ops.length - kept.length} ops for cancelled trip '
+          '$sessionId, ${_queue.length} queued',
+    );
+  }
 
   /// Enqueue an op. Returns immediately. If online, kicks the flush loop.
   /// Every op waiting, oldest first, exactly as enqueued.

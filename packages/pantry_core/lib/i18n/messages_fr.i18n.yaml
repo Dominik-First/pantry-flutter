@@ -188,6 +188,14 @@ onboarding:
   templateMockTyped: "La"
   templateMockFirst: "Lait"
   templateMockSecond: "Lardons"
+  smartInputTitle: "Écrivez comme vous le diriez"
+  smartInputBody: "Tapez « 2 L de lait » et Pantry remplit la quantité, puis propose une catégorie d'après ce que votre foyer a choisi pour cet article auparavant. Ce que vous tapez ou choisissez vous-même l'emporte toujours."
+  smartInputHow(String settings, String section, String toggle): "Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section}."
+  smartInputMockTyped: "2 L de lait"
+  smartInputMockName: "lait"
+  smartInputMockAmount: "2 L"
+  smartInputMockCategory: "Produits laitiers"
+  smartInputMemoryNote(String version): "* Les suggestions de catégorie nécessitent Pantry pour Nextcloud v${version}+"
   dev:
     showOnboarding: "Afficher l'intro"
     pickLastSeenTitle: "Aperçu des nouveautés"
@@ -231,7 +239,9 @@ settings:
   interfaceListsSection: Listes
   interfaceItemActionsSection: "Actions sur les éléments"
   interfaceAddingSection: "Ajout d'éléments"
+  interfaceNotesSection: Notes
   interfaceBarcodeSection: "Lecture de codes-barres"
+  interfaceShoppingSection: "Courses"
   defaultItemTapAction: Action par défaut au toucher
   defaultItemTapActionBody: "Ce qui se passe quand vous touchez la ligne d'un élément."
   itemTapActionNames:
@@ -276,6 +286,10 @@ settings:
     list: Liste
   truncateItemNames: Tronquer les noms d'articles longs
   truncateItemNamesBody: "Garde chaque nom d'article sur une seule ligne, se terminant par des points de suspension. Désactivé, les noms longs passent sur plusieurs lignes."
+  notesCheckedToBottom: Déplacer les éléments cochés en bas
+  notesCheckedToBottomBody: "Quand vous cochez un élément de la liste d’une note, il passe sous les éléments non cochés. Le décocher le fait remonter."
+  keepScreenOnWhileShopping: "Garder l’écran allumé pendant les courses"
+  keepScreenOnWhileShoppingBody: "L’écran ne s’éteint pas tout seul pendant les courses. Le bouton d’alimentation l’éteint toujours."
   itemDescription: "Description sur les articles"
   itemDescriptionBody: "Où la description d'un article apparaît sur sa ligne. Une description trop longue se termine par des points de suspension dans les deux cas."
   itemDescriptionNames:
@@ -290,6 +304,8 @@ settings:
     never: "Ne jamais réutiliser"
   suggestArchivedItems: "Suggérer les articles archivés"
   suggestArchivedItemsBody: "Lors de l'ajout d'un article, rechercher aussi des suggestions de réutilisation parmi les articles archivés. Réutiliser un article archivé le désarchive."
+  smartItemInput: Saisie intelligente
+  smartItemInputBody: Reconnaître les quantités comme « 2 L lait » pendant la saisie et suggérer la catégorie et la quantité utilisées auparavant.
   barcodeFillName: "Remplir le nom"
   barcodeFillNameBody: "Utiliser le nom du produit d'un code-barres scanné comme nom de l'article."
   barcodeFillCategory: "Remplir la catégorie"
@@ -415,6 +431,7 @@ categories:
   deleteConfirmBody: "Les articles de cette catégorie seront non catégorisés. Cette action est irréversible."
   list: Liste
   globalList: Toutes les listes (global)
+  nameTaken: "Une catégorie portant ce nom existe déjà"
   sort:
     nameAZ: "Nom A–Z"
     nameZA: "Nom Z–A"
@@ -489,6 +506,8 @@ customFields:
 stores:
   manageTitle: Gérer les magasins
   noStores: Aucun magasin pour le moment.
+  count(int count): "${_plural(count, one: '1 magasin', many: '$count magasins')}"
+  itemStoresTitle: Magasins
   editTitle: Modifier le magasin
   addTitle: Nouveau magasin
   name: Nom
@@ -602,6 +621,8 @@ checklists:
     storesTitle: Définir les magasins
     labelsTitle: Définir les étiquettes
     clearCategory: Aucune catégorie
+    noSharedCategories: "Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune catégorie."
+    noSharedLabels: "Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune étiquette."
     move: Déplacer
     copy: Copier
     category: Catégorie
@@ -747,7 +768,9 @@ checklists:
     image: Image
     addImage: Ajouter une image
     takePhoto: Prendre une photo
-    chooseImage: Choisir une image
+    fromDevice: "De l'appareil"
+    fromComputer: "De l'ordinateur"
+    fromNextcloud: "De Nextcloud"
     replaceImage: Remplacer
     removeImage: Supprimer
     imageQueuedOffline: "Pas de connexion — l'image sera jointe dès votre retour en ligne."
@@ -777,6 +800,7 @@ checklists:
   hideProgressHero: "Masquer la carte de progression"
   sortTooltip: "Trier"
   doneCount(int count): "Faits · $count"
+  estimatedTotal: "Total estimé :"
   uncheckAll: "Tout décocher"
   uncheckAllConfirm: "Décocher tous les articles ?"
   uncheckAllConfirmBody: "Chaque article coché de cette liste sera renvoyé vers la liste active."
@@ -880,6 +904,8 @@ checklists:
     pickTargetList: Choisir une liste
     multiple: Plusieurs
     multipleHint: Séparer les éléments par des retours à la ligne
+    suggested: Suggéré
+    dropSuggestion: Retirer la suggestion
   price:
     label: Prix
     set: Fixe
@@ -981,6 +1007,8 @@ listKinds:
     listMovedToTrash: Inventaire déplacé vers la corbeille
     listArchived: Inventaire archivé
     listUnarchived: Inventaire désarchivé
+    allTitle: "Tous les inventaires"
+    allSubtitle: "Éléments de tous les inventaires"
   template:
     title: Modèles
     name: Modèle
@@ -1017,6 +1045,8 @@ templates:
   everyList: Toutes les listes
   suggestInPlaceholder: Aucune liste
   suggestInHint: La saisie d'un nouvel article dans ces listes suggère les articles correspondants de ce modèle. Sélectionner « Toutes les listes » inclut aussi les listes créées par la suite.
+  learnItems: Ajouter automatiquement les nouveaux articles des listes associées
+  learnItemsHint: Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Impossible d'enregistrer les modèles associés
   fillLabel: Remplir les articles de modèle avec ces valeurs
@@ -1185,6 +1215,9 @@ stock:
     autoHintNoChecklist: Choisissez une liste de réapprovisionnement dans les paramètres de l’inventaire pour y trouver ou ajouter cet article.
     autoHintOff: Cet article est seulement signalé ici quand il est bas.
     linkToItem: Lier à un article …
+    addToList: "Ajouter à une liste de courses …"
+    addToListTitle: "L’ajouter à quelle liste ?"
+    addToListFailed: "Impossible de l’ajouter à la liste"
     pickerTitle: Lier à un article de liste
     pickerField: Article de liste
     pickerSearch: Rechercher des articles …
@@ -1260,6 +1293,32 @@ notesWall:
   syncedToFile(String path): "Synchronisée avec ${path}"
   syncedFileMissing: Le fichier synchronisé est introuvable
   syncedAt(String when): "Synchronisée ${when}"
+  startFileSync: "Synchroniser avec un fichier"
+  stopFileSync: "Arrêter la synchronisation avec le fichier"
+  importFromNextcloud: "Importer depuis Nextcloud"
+  syncingWith(String path): "Synchronisation avec ${path}"
+  fileSyncStopped: "Synchronisation avec le fichier arrêtée"
+  importedNote(String title): "${title} importée"
+  startFileSyncFailed: "Impossible de démarrer la synchronisation avec un fichier."
+  stopFileSyncFailed: "Impossible d'arrêter la synchronisation avec le fichier."
+  importFromFileFailed: "Impossible d'importer le fichier."
+  stopFileSyncConfirm: "Arrêter la synchronisation avec le fichier ?"
+  stopFileSyncConfirmBody: "La note et le fichier gardent leur contenu actuel, mais les modifications de l'un n'atteindront plus l'autre."
+  filePicker:
+    chooseFolder: "Choisir un dossier"
+    chooseFile: "Choisir un fichier"
+    chooseThisFolder: "Choisir ce dossier"
+    root: "Fichiers"
+    emptyFolder: "Ce dossier est vide."
+    noTextFiles: "Aucun fichier texte dans ce dossier."
+    failedToLoad: "Impossible d'ouvrir ce dossier."
+    folderReadOnly: "Vous ne pouvez pas ajouter de fichiers à ce dossier."
+    chooseImage: "Choisir une image"
+    noImages: "Aucune image dans ce dossier."
+    linkFile: "Lier au fichier"
+    linkFileHint: "Affiche le fichier depuis votre Nextcloud. Il reste disponible si vous le renommez ou le déplacez."
+    importCopy: "Importer une copie"
+    importCopyHint: "Enregistre une copie distincte dans Pantry. Les modifications de l'original ne l'affectent pas."
   title: Titre
   content: Contenu
   color: Couleur
@@ -1275,6 +1334,7 @@ photoBoard:
   failedToLoad: Impossible de charger les photos.
   uploadFailed: "Impossible de télécharger la photo."
   queuedOffline(int count): "${_plural(count, one: 'Pas de connexion — la photo sera envoyée dès votre retour en ligne.', many: 'Pas de connexion — $count photos seront envoyées dès votre retour en ligne.')}"
+  attachFromFilesFailed: "Impossible d'ajouter ce fichier."
   waitingForConnection: "En attente d'une connexion"
   deleteFailed: Impossible de supprimer la photo.
   deleteConfirm: Supprimer cette photo ?
@@ -1306,8 +1366,10 @@ photoBoard:
   caption: "Légende"
   photoCount(int count): "$count"
   addMenu:
-    upload: Téléverser des photos
+    fromDevice: "De l'appareil"
+    fromComputer: "De l'ordinateur"
     camera: Prendre une photo
+    fromFiles: "Depuis les fichiers Nextcloud"
     newFolder: Nouveau dossier
   sort:
     foldersFirst: Dossiers en premier
@@ -1375,8 +1437,18 @@ shopping:
   doneToday(int count): "Fait ($count)"
   nothingToBuyHere: Rien à acheter ici.
   checkFailed: Impossible de mettre à jour l'article.
+  buyLess: Diminuer la quantité achetée
+  buyMore: Augmenter la quantité achetée
+  quantityFailed: Impossible de modifier la quantité achetée.
   loadItemsFailed: Impossible de charger les articles.
-  tripFinishedByHousemate: Ces courses ont été terminées.
+  tripEndedByHousemate: Ces courses sont terminées.
+  cancelTrip: Annuler les courses
+  cancelTripTitle: Annuler ces courses ?
+  cancelTripBody: Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié.
+  keepShopping: Continuer les courses
+  tripCancelled: Courses annulées
+  tripAlreadyEnded: Ces courses étaient déjà terminées.
+  cancelTripFailed: Impossible d'annuler les courses.
   shoppingWith(int count): "${_plural(count, one: 'Courses avec 1 personne', many: 'Courses avec $count personnes')}"
   removeFromTrip: Retirer de la sortie
   removedFromTrip: Retiré de cette sortie
@@ -1391,10 +1463,19 @@ shopping:
   grandTotal: Total général
   itemsWithoutPrice(int count): "${_plural(count, one: '1 article sans prix', many: '$count articles sans prix')}"
   itemsStillUnchecked(int count): "${_plural(count, one: '1 article non coché', many: '$count articles non cochés')}"
+  finishChecksOff: Terminer les courses coche ces articles sur leurs listes.
   anyStore: N'importe quel magasin
   editTotalsTitle: Modifier les totaux des courses
   editTotals: Modifier les totaux
   doneEditing: "Terminé"
+  putAwayTitle: "Ranger"
+  putAwayHint: "Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude."
+  putAwayFull: "Plein"
+  putAwayRemove: "Retirer de ce rangement"
+  putAwayAdd: "Ajouter à un rangement …"
+  notPutAway: "Non rangé"
+  unknownInventory: "Inventaire inconnu"
+  putAwayAmount(String item, String storage): "Quantité de $item rangée dans $storage"
   remindersTitle: Rappels
   manageReminders: Gérer les rappels
   reminderGroupStart: Au début
@@ -1424,6 +1505,19 @@ shopping:
   deleteTripTitle: Supprimer la course
   deleteTripBody: Cette course et ses totaux seront définitivement supprimés de l'historique des courses. Cette action est irréversible.
   deleteTripFailed: Impossible de supprimer la course.
+  cancelledBadge: Annulées
+  undoTrip: Défaire les courses
+  undoTripTitle: "Défaire ces courses ?"
+  undoTripBody: Tout ce qui a été coché pendant ces courses retourne sur sa liste, et ce qu'elles ont ajouté à vos inventaires en est retiré. Les articles modifiés depuis restent tels quels.
+  undoTripDone: Courses défaites
+  undoTripConflict: Ces courses ne peuvent plus être défaites
+  undoTripFailed: Impossible de défaire les courses.
+  undoSkippedTitle: Certains articles sont restés tels quels
+  undoSkippedBody: "Les courses ont été défaites, mais ces articles n'ont pas été rétablis :"
+  undoSkippedUnnamed: Un article
+  undoSkippedChanged: il a été modifié après les courses
+  undoSkippedGone: il a été supprimé
+  undoneBadge: Défaites
   loadFailed: Une erreur s'est produite. Veuillez réessayer.
   uncategorized: Sans catégorie
 
@@ -1517,6 +1611,9 @@ sync:
   refusedNamed(String name, int status): "Impossible d'enregistrer « ${name} » : le serveur a refusé la modification (${status})."
   refusedOne(int status): "Impossible d'enregistrer une modification : le serveur l'a refusée (${status})."
   refusedMany(int count, int status): "Impossible d'enregistrer ${count} modifications : le serveur les a refusées (${status})."
+  refusedNamedSaying(String name, String reason): "Impossible d'enregistrer « ${name} ». Le serveur a répondu : ${reason}"
+  refusedOneSaying(String reason): "Impossible d'enregistrer une modification. Le serveur a répondu : ${reason}"
+  refusedManySaying(int count, String reason): "Impossible d'enregistrer ${count} modifications. Le serveur a répondu : ${reason}"
   failedNamed(String name): "Impossible d'enregistrer « ${name} » : le serveur a échoué à plusieurs reprises."
   failedOne: "Impossible d'enregistrer une modification : le serveur a échoué à plusieurs reprises."
   failedMany(int count): "Impossible d'enregistrer ${count} modifications : le serveur a échoué à plusieurs reprises."
@@ -1609,6 +1706,8 @@ wear:
   sharedTrip: Sortie partagée
   leaveTripBody: La sortie continue pour les autres.
   leaveFailed: Impossible de quitter
+  cancelTripBody: Fin pour tout le monde. Rien de coché n'arrive sur vos listes.
+  cancelFailed: Impossible d'annuler
   boughtTally(int count): "${_plural(count, one: '1 acheté', many: '$count achetés')}"
   storeTally(int count): "${_plural(count, one: '1 magasin', many: '$count magasins')}"
   notBilled: Non renseigné

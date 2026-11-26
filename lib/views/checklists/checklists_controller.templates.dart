@@ -95,7 +95,7 @@ extension ChecklistsControllerTemplates on ChecklistsController {
     final visible =
         !isSoftView &&
         (isMetaMode
-            ? _checklistService.kindOf(listId).isChecklist
+            ? _checklistService.kindOf(listId) == kind
             : _currentList?.id == listId);
     if (!visible) {
       _checklistService.invalidateItemsFor(listId);
@@ -128,6 +128,29 @@ extension ChecklistsControllerTemplates on ChecklistsController {
     );
     _resetTemplateSuggestions();
     return saved;
+  }
+
+  /// The server's id for list [id] once its create has synced, or null if the
+  /// create was dropped.
+  Future<int?> serverListId(int id) {
+    if (id > 0) return Future.value(id);
+    final sync = SyncManager.instance;
+    final done = Completer<int?>();
+    late final StreamSubscription<SyncOpApplied> applied;
+    late final StreamSubscription<SyncOpSkipped> skipped;
+    void finish(int? realId) {
+      applied.cancel();
+      skipped.cancel();
+      if (!done.isCompleted) done.complete(realId);
+    }
+
+    applied = sync.onApplied.listen((e) {
+      if (e.op.tempEntityId == id) finish(e.boundRealId);
+    });
+    skipped = sync.onSkipped.listen((e) {
+      if (e.op.tempEntityId == id) finish(null);
+    });
+    return done.future;
   }
 
   Future<TemplateLists> loadTemplateLists(int templateId) =>

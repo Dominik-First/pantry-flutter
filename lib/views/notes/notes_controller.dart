@@ -251,7 +251,9 @@ class NotesController extends ChangeNotifier {
     return updated;
   }
 
-  /// Tick the task line at [ordinal] — reading [text] — to [checked].
+  /// Tick the task line at [ordinal] — reading [text] — to [checked], and with
+  /// [sink], move it to the edge of its state among its siblings (see
+  /// [sinkTaskLine]).
   ///
   /// Queued as the change rather than the rewritten body. A whole-document
   /// write is one the server cannot arbitrate: held behind an offline spell it
@@ -262,11 +264,13 @@ class NotesController extends ChangeNotifier {
     required int ordinal,
     required String text,
     required bool checked,
+    bool sink = false,
   }) async {
     final content = note.content;
     if (content == null) return note;
-    final body = setChecklistItem(content, ordinal, checked);
+    var body = setChecklistItem(content, ordinal, checked);
     if (body == content) return note;
+    if (sink) body = sinkTaskLine(body, ordinal);
     final updated = note.copyWith(content: body, updatedAt: _now());
     final index = _notes.indexWhere((n) => n.id == note.id);
     if (index != -1) {
@@ -283,7 +287,12 @@ class NotesController extends ChangeNotifier {
         houseId: houseId,
         entityId: isTemp ? null : note.id,
         tempEntityId: isTemp ? note.id : null,
-        body: {'ordinal': ordinal, 'text': text, 'checked': checked},
+        body: {
+          'ordinal': ordinal,
+          'text': text,
+          'checked': checked,
+          if (sink) 'sink': true,
+        },
         createdAt: _now(),
       ),
     );
@@ -347,6 +356,41 @@ class NotesController extends ChangeNotifier {
         createdAt: _now(),
       ),
     );
+  }
+
+  // -- File sync --
+  //
+  // Not queued: the server creates or reads a file the user picked while
+  // looking at it, and a failure (folder not writable, file too large) is
+  // theirs to see and correct now rather than at some later drain.
+
+  Future<Note> startFileSync(Note note, String folderPath) async {
+    final updated = await _service.startFileSync(houseId, note.id, folderPath);
+    _replace(updated);
+    return updated;
+  }
+
+  Future<Note> stopFileSync(Note note) async {
+    final updated = await _service.stopFileSync(houseId, note.id);
+    _replace(updated);
+    return updated;
+  }
+
+  Future<Note> importFromFile(String path) async {
+    final note = await _service.importFromFile(houseId, path);
+    final firstUnpinned = _notes.indexWhere((n) => !n.isPinned);
+    _notes.insert(firstUnpinned == -1 ? _notes.length : firstUnpinned, note);
+    _service.cacheNotes(houseId, _notes);
+    notifyListeners();
+    return note;
+  }
+
+  void _replace(Note note) {
+    final i = _notes.indexWhere((n) => n.id == note.id);
+    if (i == -1) return;
+    _notes[i] = _withPendingContent(note);
+    _service.cacheNotes(houseId, _notes);
+    notifyListeners();
   }
 
   // -- Trash --

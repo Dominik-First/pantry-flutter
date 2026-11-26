@@ -26,6 +26,8 @@ import 'package:pantry_core/sync/sync_ids.dart';
 import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/sync/sync_op.dart';
 import 'package:pantry_core/utils/currencies.dart';
+import 'package:pantry_core/utils/list_kind_strings.dart';
+import 'package:pantry_core/utils/quantity.dart';
 import 'package:pantry_core/utils/stock_display.dart';
 import 'package:pantry_core/utils/stock_rules.dart';
 
@@ -76,7 +78,9 @@ class ChecklistsController extends ChangeNotifier {
     String? currentUserId,
     String itemSort = 'custom',
     List<int> storeCategoryOrder = const [],
+    bool canEditLists = true,
   }) : _seededUserId = currentUserId {
+    _canEditLists = canEditLists;
     _itemSort = itemSort;
     _houseId = houseId;
     _list = list;
@@ -95,6 +99,13 @@ class ChecklistsController extends ChangeNotifier {
     _members = {for (final m in members) m.userId: m};
     _joinableTrips = joinableTrips;
     _loading = false;
+  }
+
+  /// Have a seeded controller hear the queue's answers, as [start] does.
+  @visibleForTesting
+  void listenToSyncForTest() {
+    _applied ??= _sync.onApplied.listen(_onApplied);
+    _skipped ??= _sync.onSkipped.listen(_onSkipped);
   }
 
   /// Stand a seeded trip in another shop and say so, which is what [advanceTo]
@@ -218,6 +229,10 @@ class ChecklistsController extends ChangeNotifier {
   /// permission joining asks for — joining a trip is checking things off it.
   var _canCheckItems = true;
 
+  /// Whether the wearer may edit items in the scoped house, which stepping the
+  /// amount bought on a trip does.
+  var _canEditLists = true;
+
   List<ListItem> _items = const [];
 
   /// What is still to check off: undone items when browsing, what is left to
@@ -322,10 +337,10 @@ class ChecklistsController extends ChangeNotifier {
 
   /// True when every row on screen is on the list the rail already names, so a
   /// chip naming it would repeat the header — the same rule that drops the
-  /// chip naming the current grouping. The all-lists view spans several, and a
+  /// chip naming the current grouping. The "All" views span several, and a
   /// trip spans several while the rail names the shop instead.
   bool get railNamesList =>
-      _session == null && _list != null && _list!.id != kAllListsId;
+      _session == null && _list != null && !isAllListsId(_list!.id);
 
   bool _loading = true;
   bool get isLoading => _loading;
@@ -350,6 +365,12 @@ class ChecklistsController extends ChangeNotifier {
   /// Kept until the op leaves the queue, so a poll landing mid-flight cannot
   /// flicker a row back.
   final _doneOverride = <int, bool>{};
+
+  /// The amount bought the wearer last stepped a trip item to, with the write
+  /// that carries it. Kept until that write leaves the queue, for the same
+  /// reason as [_doneOverride].
+  final _amountOverride =
+      <int, ({String opUuid, String quantity, String previous})>{};
 
   /// Whether the watch face is carrying the trip chip, as far as this process
   /// knows — null until the first read settles. A notification outlives the
@@ -583,11 +604,15 @@ class ChecklistsController extends ChangeNotifier {
 
   ChecklistList? _listFor(int? id, int house) {
     if (id == null) return null;
-    if (id == kAllListsId) {
+    if (isAllListsId(id)) {
+      final kind = id == kAllInventoriesId
+          ? ListKind.inventory
+          : ListKind.checklist;
       return ChecklistList(
-        id: kAllListsId,
+        id: id,
         houseId: house,
-        name: m.checklists.allLists,
+        name: kind.strings.allTitle,
+        kind: kind,
         icon: 'all-lists',
         sortOrder: -1 << 30,
         createdAt: 0,
@@ -603,14 +628,15 @@ class ChecklistsController extends ChangeNotifier {
   /// Every list the switcher offers, checklists first.
   List<ChecklistList> get _browsable => [..._lists, ..._inventories];
 
-  /// The all-lists view has no cache key of its own: it is the union of the
-  /// per-list snapshots, which is exactly what a fetch writes back.
+  /// The "All" views have no cache key of their own: each is the union of its
+  /// lists' snapshots, which is exactly what a fetch writes back.
   List<ListItem> _cachedItems(int? listId) {
     if (listId == null) return const [];
-    if (listId != kAllListsId) {
+    if (!isAllListsId(listId)) {
       return _checklists.getCachedItems(listId) ?? const [];
     }
-    return [for (final l in _lists) ...?_checklists.getCachedItems(l.id)];
+    final lists = listId == kAllInventoriesId ? _inventories : _lists;
+    return [for (final l in lists) ...?_checklists.getCachedItems(l.id)];
   }
 
   /// One pass over everything the page shows. Nothing here throws: a failed
@@ -651,6 +677,11 @@ class ChecklistsController extends ChangeNotifier {
   var _cacheAgain = false;
 
   Future<void> _refresh() async {
+    // Inventories, sorts, trips and the rest are gated on the server's version,
+    // which a watch signed in since its last launch has never read.
+    if (ServerVersionService.instance.pantryVersion == null) {
+      await ServerVersionService.instance.fetch();
+    }
     await _refreshHouses();
     await _refreshSession();
     // A trip the poll or the mirror has just found is a trip that became live
@@ -686,6 +717,7 @@ class ChecklistsController extends ChangeNotifier {
       if (house.id != id) continue;
       _houseName = house.name;
       _canCheckItems = house.effectivePermissions.canCheckItems;
+      _canEditLists = house.effectivePermissions.canEditLists;
       return;
     }
   }
@@ -727,7 +759,7 @@ class ChecklistsController extends ChangeNotifier {
         // a shared trip that is a housemate finishing it, and the watch
         // swapping out of session mode mid-aisle has to account for itself.
         if (was != null) {
-          _dropped ??= m.shopping.tripFinishedByHousemate;
+          _dropped ??= m.shopping.tripEndedByHousemate;
           // The remembered list needs no rule of its own: it is still there
           // when the session was in this house, and invalid — so the
           // lowest-sortOrder rule picks — when it was in another.
@@ -867,13 +899,7 @@ class ChecklistsController extends ChangeNotifier {
     } catch (_) {
       return false;
     }
-    _session = null;
-    _review = null;
-    _done = const [];
-    _removed = const [];
-    _mirror.setSession(null);
-    await _loadFromCache();
-    _emit();
+    await _dropTrip();
     return true;
   }
 
@@ -907,11 +933,16 @@ class ChecklistsController extends ChangeNotifier {
       // readily as a watch's it is the only place a check made by a previous
       // launch still exists.
       final held = _cachedItems(listId);
-      final fetched = listId == kAllListsId
-          ? await _checklists.getHouseItems(house)
+      final fetched = isAllListsId(listId)
+          ? await _checklists.getHouseItems(
+              house,
+              kind: listId == kAllInventoriesId
+                  ? ListKind.inventory
+                  : ListKind.checklist,
+            )
           : await _checklists.getItems(house, listId);
       final overlaid = _withPendingWrites(fetched, held, house);
-      if (listId == kAllListsId) {
+      if (isAllListsId(listId)) {
         _cacheByList(overlaid);
       } else {
         _checklists.cacheItems(listId, overlaid);
@@ -941,12 +972,16 @@ class ChecklistsController extends ChangeNotifier {
   }
 
   /// The list's own sort, on servers that keep one per list. A failed read
-  /// keeps the cached answer, which falls back to the house's sort.
+  /// keeps the cached answer, which falls back to the house's sort. Both "All"
+  /// views read the server's one meta-view slot, as the phone does.
   Future<void> _refreshListSort(int house, int listId) async {
     _itemSort = _checklists.cachedItemSort(house, listId);
     if (!ServerFeature.listItemSort) return;
     try {
-      final sort = await _checklists.getListItemSort(house, listId);
+      final sort = await _checklists.getListItemSort(
+        house,
+        isAllListsId(listId) ? kAllListsId : listId,
+      );
       _checklists.cacheItemSort(house, listId, sort);
       if (_list?.id == listId) _itemSort = sort;
     } catch (_) {}
@@ -1062,7 +1097,11 @@ class ChecklistsController extends ChangeNotifier {
     };
     return [
       for (final item in items)
-        if (!hidden.contains(item.id)) item,
+        if (!hidden.contains(item.id))
+          switch (_amountOverride[item.id]) {
+            final stepped? => item.copyWith(quantity: stepped.quantity),
+            null => item,
+          },
     ];
   }
 
@@ -1159,6 +1198,31 @@ class ChecklistsController extends ChangeNotifier {
     } catch (_) {
       return false;
     }
+    await _dropTrip();
+    return true;
+  }
+
+  /// End the trip for everyone on it with nothing checked on it reaching the
+  /// lists. Online only, like [closeTrip], and never queued: a trip a
+  /// housemate finished first had its checks go through, which the wearer is
+  /// told rather than shown a cancel that did not happen.
+  Future<bool> cancelTrip() async {
+    final house = _houseId;
+    final session = _session;
+    if (house == null || session == null || !_sync.isOnline) return false;
+    try {
+      await _shopping.abort(house, session.id);
+      _sync.discardShoppingTrip(house, session.id);
+    } on ShoppingSessionConflict catch (e) {
+      if (!e.session.isCancelled) _dropped = m.shopping.tripAlreadyEnded;
+    } catch (_) {
+      return false;
+    }
+    await _dropTrip();
+    return true;
+  }
+
+  Future<void> _dropTrip() async {
     _session = null;
     _review = null;
     _done = const [];
@@ -1166,7 +1230,6 @@ class ChecklistsController extends ChangeNotifier {
     _mirror.setSession(null);
     await _loadFromCache();
     _emit();
-    return true;
   }
 
   /// What was paid at [storeId]'s till — null for the trip's storeless
@@ -1255,6 +1318,7 @@ class ChecklistsController extends ChangeNotifier {
         parentId: item.listId,
         entityId: item.id < 0 ? null : item.id,
         tempEntityId: item.id < 0 ? item.id : null,
+        body: {'done': done},
         createdAt: DateTime.now().millisecondsSinceEpoch,
       ),
     );
@@ -1331,6 +1395,52 @@ class ChecklistsController extends ChangeNotifier {
         houseId: house,
         entityId: itemId,
         parentId: session.id,
+        createdAt: DateTime.now().millisecondsSinceEpoch,
+      ),
+    );
+  }
+
+  /// Whether the wearer can step how much of [item] they bought: a to-buy
+  /// trip item whose quantity has a number, on a list they may edit. The
+  /// phone's rule, so a row offers the same thing on both.
+  bool canStepAmount(ListItem item) =>
+      _session != null &&
+      !item.done &&
+      _items.any((i) => i.id == item.id) &&
+      firstNumber(item.quantity) != null &&
+      _canEditLists &&
+      (listOf(item)?.isWritable ?? true);
+
+  /// Record buying more or less of [item] than the list asked for, before it
+  /// is checked off — the check restocks by the item's quantity. Never below
+  /// 1: taking it off the trip is [skipItem].
+  void stepAmount(ListItem item, int direction) {
+    final house = _houseId;
+    final current = _itemById(item.id);
+    final previous = current?.quantity;
+    if (house == null || current == null || previous == null) return;
+    if (firstNumber(previous) == null) return;
+    final quantity = stepQuantity(previous, direction, min: 1);
+    if (quantity == previous) return;
+    final opUuid = SyncIds.newOpUuid();
+    _amountOverride[item.id] = (
+      opUuid: opUuid,
+      quantity: quantity,
+      previous: previous,
+    );
+    final updated = current.copyWith(quantity: quantity);
+    _replaceItem(updated);
+    _writeThrough(updated);
+    _emit();
+    _sync.enqueue(
+      SyncOp(
+        uuid: opUuid,
+        entity: SyncEntity.checklistItem,
+        op: SyncOpKind.update,
+        houseId: house,
+        parentId: current.listId,
+        entityId: current.id,
+        body: {'quantity': quantity},
         createdAt: DateTime.now().millisecondsSinceEpoch,
       ),
     );
@@ -1501,20 +1611,35 @@ class ChecklistsController extends ChangeNotifier {
     return defaultExpiryLeadDays;
   }
 
-  /// Keeps the switcher's counter in step with the rows on screen, which only
-  /// the inventory being browsed holds in full.
+  /// Keeps the switcher's counters in step with the rows on screen, which only
+  /// the inventory being browsed holds in full — or, on "All inventories",
+  /// every inventory.
   void _recountNeedsRestock() {
     final list = _list;
     if (list == null || list.kind != ListKind.inventory) return;
-    final count = _items
-        .where((i) => i.listId == list.id && i.needsStockRestock)
-        .length;
-    if (count == list.needsRestock) return;
-    final recounted = list.copyWith(needsRestock: count);
-    _list = recounted;
-    _inventories = [
-      for (final l in _inventories) l.id == list.id ? recounted : l,
-    ];
+    final all = list.id == kAllInventoriesId;
+    final counts = <int, int>{};
+    for (final i in _items) {
+      if (i.needsStockRestock) {
+        counts.update(i.listId, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    var changed = false;
+    final recounted = <ChecklistList>[];
+    for (final l in _inventories) {
+      final count = counts[l.id] ?? 0;
+      if ((all || l.id == list.id) && count != l.needsRestock) {
+        recounted.add(l.copyWith(needsRestock: count));
+        changed = true;
+      } else {
+        recounted.add(l);
+      }
+    }
+    if (!changed) return;
+    _inventories = recounted;
+    if (!all) {
+      _list = recounted.where((l) => l.id == list.id).firstOrNull ?? list;
+    }
     final house = _houseId;
     if (house != null) {
       _checklists.cacheListsOfKind(house, ListKind.inventory, _inventories);
@@ -1527,8 +1652,16 @@ class ChecklistsController extends ChangeNotifier {
     if (event.op.houseId != _houseId) return;
     if (event.op.entity == SyncEntity.checklistItem) {
       _doneOverride.remove(event.op.effectiveEntityId);
+      _releaseAmount(event.op);
     }
     unawaited(refresh());
+  }
+
+  /// Only the latest step's write settles the amount: an earlier one landing
+  /// says nothing about the taps after it.
+  void _releaseAmount(SyncOp op) {
+    final id = op.effectiveEntityId;
+    if (_amountOverride[id]?.opUuid == op.uuid) _amountOverride.remove(id);
   }
 
   /// A dropped op is the one case where the row has to go back: the server
@@ -1536,7 +1669,20 @@ class ChecklistsController extends ChangeNotifier {
   void _onSkipped(SyncOpSkipped event) {
     if (event.op.houseId != _houseId) return;
     _doneOverride.remove(event.op.effectiveEntityId);
-    _dropped = m.sync.syncError;
+    final id = event.op.effectiveEntityId;
+    final amount = _amountOverride[id];
+    if (amount != null && amount.opUuid == event.op.uuid) {
+      _amountOverride.remove(id);
+      final current = id == null ? null : _itemById(id);
+      if (current != null) {
+        final restored = current.copyWith(quantity: amount.previous);
+        _replaceItem(restored);
+        _writeThrough(restored);
+      }
+      _dropped = m.shopping.quantityFailed;
+    } else {
+      _dropped = m.sync.syncError;
+    }
     unawaited(refresh());
   }
 }

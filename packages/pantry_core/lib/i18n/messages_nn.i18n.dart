@@ -1074,6 +1074,49 @@ Passord: pantry""";
   /// "Mjøl"
   /// ```
   String get templateMockSecond => """Mjøl""";
+
+  /// ```dart
+  /// "Skriv det slik du seier det"
+  /// ```
+  String get smartInputTitle => """Skriv det slik du seier det""";
+
+  /// ```dart
+  /// "Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre."
+  /// ```
+  String get smartInputBody =>
+      """Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.""";
+
+  /// ```dart
+  /// "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}."
+  /// ```
+  String smartInputHow(String settings, String section, String toggle) =>
+      """Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}.""";
+
+  /// ```dart
+  /// "2 L mjølk"
+  /// ```
+  String get smartInputMockTyped => """2 L mjølk""";
+
+  /// ```dart
+  /// "mjølk"
+  /// ```
+  String get smartInputMockName => """mjølk""";
+
+  /// ```dart
+  /// "2 L"
+  /// ```
+  String get smartInputMockAmount => """2 L""";
+
+  /// ```dart
+  /// "Meieri"
+  /// ```
+  String get smartInputMockCategory => """Meieri""";
+
+  /// ```dart
+  /// "* Kategoriforslag krev Pantry for Nextcloud v${version}+"
+  /// ```
+  String smartInputMemoryNote(String version) =>
+      """* Kategoriforslag krev Pantry for Nextcloud v${version}+""";
   DevOnboardingMessagesNn get dev => DevOnboardingMessagesNn(this);
 }
 
@@ -1280,7 +1323,17 @@ class SettingsMessagesNn extends SettingsMessages {
   /// ```
   String get interfaceAddingSection => """Leggja til oppføringar""";
 
+  /// ```dart
+  /// "Notat"
+  /// ```
+  String get interfaceNotesSection => """Notat""";
+
   String get interfaceBarcodeSection => """null""";
+
+  /// ```dart
+  /// "Handel"
+  /// ```
+  String get interfaceShoppingSection => """Handel""";
 
   /// ```dart
   /// "Standardhandling for rad"
@@ -1405,6 +1458,28 @@ class SettingsMessagesNn extends SettingsMessages {
       """Hald kvart oppføringsnamn på ei enkelt linje, som sluttar med ellipse. Når slått av, bryt lange namn over fleire linjer.""";
 
   /// ```dart
+  /// "Flytt avkryssa punkt nedst"
+  /// ```
+  String get notesCheckedToBottom => """Flytt avkryssa punkt nedst""";
+
+  /// ```dart
+  /// "Når du kryssar av eit punkt i ei sjekkliste i eit notat, blir det flytt under dei som ikkje er kryssa av. Fjernar du krysset, flyttar det seg opp att."
+  /// ```
+  String get notesCheckedToBottomBody =>
+      """Når du kryssar av eit punkt i ei sjekkliste i eit notat, blir det flytt under dei som ikkje er kryssa av. Fjernar du krysset, flyttar det seg opp att.""";
+
+  /// ```dart
+  /// "Hald skjermen på under handelen"
+  /// ```
+  String get keepScreenOnWhileShopping => """Hald skjermen på under handelen""";
+
+  /// ```dart
+  /// "Skjermen slår seg ikkje av av seg sjølv under ein handel. Av/på-knappen slår han framleis av."
+  /// ```
+  String get keepScreenOnWhileShoppingBody =>
+      """Skjermen slår seg ikkje av av seg sjølv under ein handel. Av/på-knappen slår han framleis av.""";
+
+  /// ```dart
   /// "Skildring på oppføringar"
   /// ```
   String get itemDescription => """Skildring på oppføringar""";
@@ -1437,6 +1512,17 @@ class SettingsMessagesNn extends SettingsMessages {
   String get suggestArchivedItems => """Føreslå arkiverte oppføringar""";
 
   String get suggestArchivedItemsBody => """null""";
+
+  /// ```dart
+  /// "Smart innskriving"
+  /// ```
+  String get smartItemInput => """Smart innskriving""";
+
+  /// ```dart
+  /// "Les mengder som «2 L mjølk» medan du skriv, og føreslå kategorien og mengda som vart brukt før."
+  /// ```
+  String get smartItemInputBody =>
+      """Les mengder som «2 L mjølk» medan du skriv, og føreslå kategorien og mengda som vart brukt før.""";
 
   String get barcodeFillName => """null""";
 
@@ -2244,6 +2330,11 @@ class CategoriesMessagesNn extends CategoriesMessages {
   /// "Alle lister (global)"
   /// ```
   String get globalList => """Alle lister (global)""";
+
+  /// ```dart
+  /// "Det finst alt ein kategori med dette namnet"
+  /// ```
+  String get nameTaken => """Det finst alt ein kategori med dette namnet""";
   SortCategoriesMessagesNn get sort => SortCategoriesMessagesNn(this);
   StoreOrderCategoriesMessagesNn get storeOrder =>
       StoreOrderCategoriesMessagesNn(this);
@@ -2615,6 +2706,17 @@ class StoresMessagesNn extends StoresMessages {
   /// "Ingen butikkar enno."
   /// ```
   String get noStores => """Ingen butikkar enno.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 butikk', many: '$count butikkar')}"
+  /// ```
+  String count(int count) =>
+      """${_plural(count, one: '1 butikk', many: '$count butikkar')}""";
+
+  /// ```dart
+  /// "Butikkar"
+  /// ```
+  String get itemStoresTitle => """Butikkar""";
 
   /// ```dart
   /// "Rediger butikk"
@@ -3374,6 +3476,11 @@ class ChecklistsMessagesNn extends ChecklistsMessages {
   String doneCount(int count) => """Fullført · $count""";
 
   /// ```dart
+  /// "Estimert sum:"
+  /// ```
+  String get estimatedTotal => """Estimert sum:""";
+
+  /// ```dart
   /// "Fjern alle avkryssingar"
   /// ```
   String get uncheckAll => """Fjern alle avkryssingar""";
@@ -3793,6 +3900,18 @@ class BatchChecklistsMessagesNn extends BatchChecklistsMessages {
   String get clearCategory => """Ingen kategori""";
 
   /// ```dart
+  /// "Dei valde oppføringane er på ulike lister som ikkje har felles kategoriar."
+  /// ```
+  String get noSharedCategories =>
+      """Dei valde oppføringane er på ulike lister som ikkje har felles kategoriar.""";
+
+  /// ```dart
+  /// "Dei valde oppføringane er på ulike lister som ikkje har felles etikettar."
+  /// ```
+  String get noSharedLabels =>
+      """Dei valde oppføringane er på ulike lister som ikkje har felles etikettar.""";
+
+  /// ```dart
   /// "Flytt"
   /// ```
   String get move => """Flytt""";
@@ -4196,9 +4315,19 @@ class ItemFormChecklistsMessagesNn extends ItemFormChecklistsMessages {
   String get takePhoto => """Ta bilete""";
 
   /// ```dart
-  /// "Vel bilete"
+  /// "Frå eininga"
   /// ```
-  String get chooseImage => """Vel bilete""";
+  String get fromDevice => """Frå eininga""";
+
+  /// ```dart
+  /// "Frå datamaskina"
+  /// ```
+  String get fromComputer => """Frå datamaskina""";
+
+  /// ```dart
+  /// "Frå Nextcloud"
+  /// ```
+  String get fromNextcloud => """Frå Nextcloud""";
 
   /// ```dart
   /// "Erstatt"
@@ -4660,6 +4789,16 @@ class ComposeChecklistsMessagesNn extends ComposeChecklistsMessages {
   /// ```
   String get multipleHint =>
       """Skil ulike oppføringar ved å lage ei ny linje""";
+
+  /// ```dart
+  /// "Føreslått"
+  /// ```
+  String get suggested => """Føreslått""";
+
+  /// ```dart
+  /// "Fjern forslaget"
+  /// ```
+  String get dropSuggestion => """Fjern forslaget""";
 }
 
 class PriceChecklistsMessagesNn extends PriceChecklistsMessages {
@@ -5161,6 +5300,16 @@ class InventoryListKindsMessagesNn extends InventoryListKindsMessages {
   /// "Lagerliste henta ut av arkivet"
   /// ```
   String get listUnarchived => """Lagerliste henta ut av arkivet""";
+
+  /// ```dart
+  /// "Alle lagerlister"
+  /// ```
+  String get allTitle => """Alle lagerlister""";
+
+  /// ```dart
+  /// "Oppføringar frå alle lagerlister"
+  /// ```
+  String get allSubtitle => """Oppføringar frå alle lagerlister""";
 }
 
 class TemplateListKindsMessagesNn extends TemplateListKindsMessages {
@@ -5341,6 +5490,18 @@ class TemplatesMessagesNn extends TemplatesMessages {
   /// ```
   String get suggestInHint =>
       """Når du skriv inn ei ny oppføring i desse listene, får du forslag om samsvarande oppføringar frå denne malen. Vel du «Alle lister», kjem òg lister som vert oppretta seinare med.""";
+
+  /// ```dart
+  /// "Legg automatisk til nye oppføringar frå tilknytte lister"
+  /// ```
+  String get learnItems =>
+      """Legg automatisk til nye oppføringar frå tilknytte lister""";
+
+  /// ```dart
+  /// "Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn."
+  /// ```
+  String get learnItemsHint =>
+      """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.""";
 
   /// ```dart
   /// "$list ($kind)"
@@ -6237,6 +6398,21 @@ class LinksStockMessagesNn extends LinksStockMessages {
   String get linkToItem => """Kople til ei oppføring …""";
 
   /// ```dart
+  /// "Legg til i ei handleliste …"
+  /// ```
+  String get addToList => """Legg til i ei handleliste …""";
+
+  /// ```dart
+  /// "Kva liste skal ho i?"
+  /// ```
+  String get addToListTitle => """Kva liste skal ho i?""";
+
+  /// ```dart
+  /// "Kunne ikkje leggje til i lista"
+  /// ```
+  String get addToListFailed => """Kunne ikkje leggje til i lista""";
+
+  /// ```dart
   /// "Kople til ei oppføring på ei sjekkliste"
   /// ```
   String get pickerTitle => """Kople til ei oppføring på ei sjekkliste""";
@@ -6628,6 +6804,66 @@ class NotesWallMessagesNn extends NotesWallMessages {
   String syncedAt(String when) => """Synkronisert ${when}""";
 
   /// ```dart
+  /// "Synkroniser med ei fil"
+  /// ```
+  String get startFileSync => """Synkroniser med ei fil""";
+
+  /// ```dart
+  /// "Stopp synkronisering med fila"
+  /// ```
+  String get stopFileSync => """Stopp synkronisering med fila""";
+
+  /// ```dart
+  /// "Importer frå Nextcloud"
+  /// ```
+  String get importFromNextcloud => """Importer frå Nextcloud""";
+
+  /// ```dart
+  /// "Synkroniserer med ${path}"
+  /// ```
+  String syncingWith(String path) => """Synkroniserer med ${path}""";
+
+  /// ```dart
+  /// "Slutta å synkronisere med fila"
+  /// ```
+  String get fileSyncStopped => """Slutta å synkronisere med fila""";
+
+  /// ```dart
+  /// "Importerte ${title}"
+  /// ```
+  String importedNote(String title) => """Importerte ${title}""";
+
+  /// ```dart
+  /// "Kunne ikkje starte synkronisering med ei fil."
+  /// ```
+  String get startFileSyncFailed =>
+      """Kunne ikkje starte synkronisering med ei fil.""";
+
+  /// ```dart
+  /// "Kunne ikkje stoppe synkroniseringa med fila."
+  /// ```
+  String get stopFileSyncFailed =>
+      """Kunne ikkje stoppe synkroniseringa med fila.""";
+
+  /// ```dart
+  /// "Kunne ikkje importere fila."
+  /// ```
+  String get importFromFileFailed => """Kunne ikkje importere fila.""";
+
+  /// ```dart
+  /// "Stoppe synkroniseringa med fila?"
+  /// ```
+  String get stopFileSyncConfirm => """Stoppe synkroniseringa med fila?""";
+
+  /// ```dart
+  /// "Notatet og fila beheld det dei har no, men endringar i den eine kjem ikkje lenger fram til den andre."
+  /// ```
+  String get stopFileSyncConfirmBody =>
+      """Notatet og fila beheld det dei har no, men endringar i den eine kjem ikkje lenger fram til den andre.""";
+  FilePickerNotesWallMessagesNn get filePicker =>
+      FilePickerNotesWallMessagesNn(this);
+
+  /// ```dart
   /// "Tittel"
   /// ```
   String get title => """Tittel""";
@@ -6642,6 +6878,84 @@ class NotesWallMessagesNn extends NotesWallMessages {
   /// ```
   String get color => """Farge""";
   SortNotesWallMessagesNn get sort => SortNotesWallMessagesNn(this);
+}
+
+class FilePickerNotesWallMessagesNn extends FilePickerNotesWallMessages {
+  final NotesWallMessagesNn _parent;
+  const FilePickerNotesWallMessagesNn(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Vel ei mappe"
+  /// ```
+  String get chooseFolder => """Vel ei mappe""";
+
+  /// ```dart
+  /// "Vel ei fil"
+  /// ```
+  String get chooseFile => """Vel ei fil""";
+
+  /// ```dart
+  /// "Vel denne mappa"
+  /// ```
+  String get chooseThisFolder => """Vel denne mappa""";
+
+  /// ```dart
+  /// "Filer"
+  /// ```
+  String get root => """Filer""";
+
+  /// ```dart
+  /// "Denne mappa er tom."
+  /// ```
+  String get emptyFolder => """Denne mappa er tom.""";
+
+  /// ```dart
+  /// "Ingen tekstfiler i denne mappa."
+  /// ```
+  String get noTextFiles => """Ingen tekstfiler i denne mappa.""";
+
+  /// ```dart
+  /// "Kunne ikkje opne denne mappa."
+  /// ```
+  String get failedToLoad => """Kunne ikkje opne denne mappa.""";
+
+  /// ```dart
+  /// "Du kan ikkje leggje til filer i denne mappa."
+  /// ```
+  String get folderReadOnly =>
+      """Du kan ikkje leggje til filer i denne mappa.""";
+
+  /// ```dart
+  /// "Vel eit bilete"
+  /// ```
+  String get chooseImage => """Vel eit bilete""";
+
+  /// ```dart
+  /// "Ingen bilete i denne mappa."
+  /// ```
+  String get noImages => """Ingen bilete i denne mappa.""";
+
+  /// ```dart
+  /// "Lenk til fila"
+  /// ```
+  String get linkFile => """Lenk til fila""";
+
+  /// ```dart
+  /// "Viser fila frå Nextcloud-en din. Lenkja verkar framleis om du endrar namn på fila eller flyttar ho."
+  /// ```
+  String get linkFileHint =>
+      """Viser fila frå Nextcloud-en din. Lenkja verkar framleis om du endrar namn på fila eller flyttar ho.""";
+
+  /// ```dart
+  /// "Importer ein kopi"
+  /// ```
+  String get importCopy => """Importer ein kopi""";
+
+  /// ```dart
+  /// "Lagrar ein eigen kopi i Pantry. Endringar i originalen påverkar ikkje kopien."
+  /// ```
+  String get importCopyHint =>
+      """Lagrar ein eigen kopi i Pantry. Endringar i originalen påverkar ikkje kopien.""";
 }
 
 class SortNotesWallMessagesNn extends SortNotesWallMessages {
@@ -6698,6 +7012,11 @@ class PhotoBoardMessagesNn extends PhotoBoardMessages {
   /// ```
   String queuedOffline(int count) =>
       """${_plural(count, one: 'Inga tilkopling — biletet blir lasta opp når du er tilkopla att.', many: 'Inga tilkopling — $count bilete blir lasta opp når du er tilkopla att.')}""";
+
+  /// ```dart
+  /// "Kunne ikkje leggje til fila."
+  /// ```
+  String get attachFromFilesFailed => """Kunne ikkje leggje til fila.""";
 
   /// ```dart
   /// "Ventar på tilkopling"
@@ -6861,14 +7180,24 @@ class AddMenuPhotoBoardMessagesNn extends AddMenuPhotoBoardMessages {
   const AddMenuPhotoBoardMessagesNn(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Last opp bilete"
+  /// "Frå eininga"
   /// ```
-  String get upload => """Last opp bilete""";
+  String get fromDevice => """Frå eininga""";
+
+  /// ```dart
+  /// "Frå datamaskina"
+  /// ```
+  String get fromComputer => """Frå datamaskina""";
 
   /// ```dart
   /// "Ta bilete"
   /// ```
   String get camera => """Ta bilete""";
+
+  /// ```dart
+  /// "Frå Nextcloud-filer"
+  /// ```
+  String get fromFiles => """Frå Nextcloud-filer""";
 
   /// ```dart
   /// "Ny mappe"
@@ -7213,6 +7542,21 @@ class ShoppingMessagesNn extends ShoppingMessages {
   String get checkFailed => """Klarte ikkje å oppdatere vara.""";
 
   /// ```dart
+  /// "Minsk mengda som er kjøpt"
+  /// ```
+  String get buyLess => """Minsk mengda som er kjøpt""";
+
+  /// ```dart
+  /// "Auk mengda som er kjøpt"
+  /// ```
+  String get buyMore => """Auk mengda som er kjøpt""";
+
+  /// ```dart
+  /// "Klarte ikkje å endre mengda som er kjøpt."
+  /// ```
+  String get quantityFailed => """Klarte ikkje å endre mengda som er kjøpt.""";
+
+  /// ```dart
   /// "Klarte ikkje å laste varene."
   /// ```
   String get loadItemsFailed => """Klarte ikkje å laste varene.""";
@@ -7220,7 +7564,43 @@ class ShoppingMessagesNn extends ShoppingMessages {
   /// ```dart
   /// "Denne handelen er avslutta."
   /// ```
-  String get tripFinishedByHousemate => """Denne handelen er avslutta.""";
+  String get tripEndedByHousemate => """Denne handelen er avslutta.""";
+
+  /// ```dart
+  /// "Avbryt handelen"
+  /// ```
+  String get cancelTrip => """Avbryt handelen""";
+
+  /// ```dart
+  /// "Avbryte denne handelen?"
+  /// ```
+  String get cancelTripTitle => """Avbryte denne handelen?""";
+
+  /// ```dart
+  /// "Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra."
+  /// ```
+  String get cancelTripBody =>
+      """Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.""";
+
+  /// ```dart
+  /// "Handle vidare"
+  /// ```
+  String get keepShopping => """Handle vidare""";
+
+  /// ```dart
+  /// "Handelen er avbroten"
+  /// ```
+  String get tripCancelled => """Handelen er avbroten""";
+
+  /// ```dart
+  /// "Denne handelen var alt avslutta."
+  /// ```
+  String get tripAlreadyEnded => """Denne handelen var alt avslutta.""";
+
+  /// ```dart
+  /// "Klarte ikkje å avbryte handelen."
+  /// ```
+  String get cancelTripFailed => """Klarte ikkje å avbryte handelen.""";
 
   /// ```dart
   /// "${_plural(count, one: 'Handlar med 1 annan', many: 'Handlar med $count andre')}"
@@ -7296,6 +7676,12 @@ class ShoppingMessagesNn extends ShoppingMessages {
       """${_plural(count, one: '1 vare enno ikkje kryssa av', many: '$count varer enno ikkje kryssa av')}""";
 
   /// ```dart
+  /// "Når du avsluttar handleturen, blir desse varene kryssa av på listene sine."
+  /// ```
+  String get finishChecksOff =>
+      """Når du avsluttar handleturen, blir desse varene kryssa av på listene sine.""";
+
+  /// ```dart
   /// "Kva som helst butikk"
   /// ```
   String get anyStore => """Kva som helst butikk""";
@@ -7314,6 +7700,48 @@ class ShoppingMessagesNn extends ShoppingMessages {
   /// "Ferdig"
   /// ```
   String get doneEditing => """Ferdig""";
+
+  /// ```dart
+  /// "Rydd på plass"
+  /// ```
+  String get putAwayTitle => """Rydd på plass""";
+
+  /// ```dart
+  /// "Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står."
+  /// ```
+  String get putAwayHint =>
+      """Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står.""";
+
+  /// ```dart
+  /// "Full"
+  /// ```
+  String get putAwayFull => """Full""";
+
+  /// ```dart
+  /// "Fjern frå denne lagerlista"
+  /// ```
+  String get putAwayRemove => """Fjern frå denne lagerlista""";
+
+  /// ```dart
+  /// "Legg til i ei lagerliste …"
+  /// ```
+  String get putAwayAdd => """Legg til i ei lagerliste …""";
+
+  /// ```dart
+  /// "Ikkje rydda på plass"
+  /// ```
+  String get notPutAway => """Ikkje rydda på plass""";
+
+  /// ```dart
+  /// "Ukjend lagerliste"
+  /// ```
+  String get unknownInventory => """Ukjend lagerliste""";
+
+  /// ```dart
+  /// "Mengd av $item i $storage"
+  /// ```
+  String putAwayAmount(String item, String storage) =>
+      """Mengd av $item i $storage""";
 
   /// ```dart
   /// "Påminningar"
@@ -7461,6 +7889,73 @@ class ShoppingMessagesNn extends ShoppingMessages {
   /// "Klarte ikkje å slette handelen."
   /// ```
   String get deleteTripFailed => """Klarte ikkje å slette handelen.""";
+
+  /// ```dart
+  /// "Avbroten"
+  /// ```
+  String get cancelledBadge => """Avbroten""";
+
+  /// ```dart
+  /// "Angre handelen"
+  /// ```
+  String get undoTrip => """Angre handelen""";
+
+  /// ```dart
+  /// "Angre denne handelen?"
+  /// ```
+  String get undoTripTitle => """Angre denne handelen?""";
+
+  /// ```dart
+  /// "Alt som vart kryssa av på denne handelen går tilbake på lista si, og det han la til i lagera dine vert teke ut att. Varer som er endra sidan handelen, vert verande som dei er."
+  /// ```
+  String get undoTripBody =>
+      """Alt som vart kryssa av på denne handelen går tilbake på lista si, og det han la til i lagera dine vert teke ut att. Varer som er endra sidan handelen, vert verande som dei er.""";
+
+  /// ```dart
+  /// "Handelen er angra"
+  /// ```
+  String get undoTripDone => """Handelen er angra""";
+
+  /// ```dart
+  /// "Denne handelen kan ikkje angrast lenger"
+  /// ```
+  String get undoTripConflict => """Denne handelen kan ikkje angrast lenger""";
+
+  /// ```dart
+  /// "Klarte ikkje å angre handelen."
+  /// ```
+  String get undoTripFailed => """Klarte ikkje å angre handelen.""";
+
+  /// ```dart
+  /// "Nokre varer vart verande som dei var"
+  /// ```
+  String get undoSkippedTitle => """Nokre varer vart verande som dei var""";
+
+  /// ```dart
+  /// "Handelen vart angra, men desse varene vart ikkje sette tilbake:"
+  /// ```
+  String get undoSkippedBody =>
+      """Handelen vart angra, men desse varene vart ikkje sette tilbake:""";
+
+  /// ```dart
+  /// "Ei vare"
+  /// ```
+  String get undoSkippedUnnamed => """Ei vare""";
+
+  /// ```dart
+  /// "ho vart endra etter handelen"
+  /// ```
+  String get undoSkippedChanged => """ho vart endra etter handelen""";
+
+  /// ```dart
+  /// "ho vart sletta"
+  /// ```
+  String get undoSkippedGone => """ho vart sletta""";
+
+  /// ```dart
+  /// "Angra"
+  /// ```
+  String get undoneBadge => """Angra""";
 
   /// ```dart
   /// "Noko gjekk gale. Prøv igjen."
@@ -7934,6 +8429,24 @@ class SyncMessagesNn extends SyncMessages {
       """Kunne ikkje lagre ${count} endringar: tenaren avviste dei (${status}).""";
 
   /// ```dart
+  /// "Kunne ikkje lagre «${name}». Tenaren svarte: ${reason}"
+  /// ```
+  String refusedNamedSaying(String name, String reason) =>
+      """Kunne ikkje lagre «${name}». Tenaren svarte: ${reason}""";
+
+  /// ```dart
+  /// "Kunne ikkje lagre ei endring. Tenaren svarte: ${reason}"
+  /// ```
+  String refusedOneSaying(String reason) =>
+      """Kunne ikkje lagre ei endring. Tenaren svarte: ${reason}""";
+
+  /// ```dart
+  /// "Kunne ikkje lagre ${count} endringar. Tenaren svarte: ${reason}"
+  /// ```
+  String refusedManySaying(int count, String reason) =>
+      """Kunne ikkje lagre ${count} endringar. Tenaren svarte: ${reason}""";
+
+  /// ```dart
   /// "Kunne ikkje lagre «${name}»: tenaren feila gong på gong."
   /// ```
   String failedNamed(String name) =>
@@ -8401,6 +8914,17 @@ class WearMessagesNn extends WearMessages {
   /// "Fekk ikkje gå ut"
   /// ```
   String get leaveFailed => """Fekk ikkje gå ut""";
+
+  /// ```dart
+  /// "Tek slutt for alle. Ingenting avkryssa kjem på listene."
+  /// ```
+  String get cancelTripBody =>
+      """Tek slutt for alle. Ingenting avkryssa kjem på listene.""";
+
+  /// ```dart
+  /// "Fekk ikkje avbryte"
+  /// ```
+  String get cancelFailed => """Fekk ikkje avbryte""";
 
   /// ```dart
   /// "${_plural(count, one: '1 kjøpt', many: '$count kjøpte')}"
@@ -9246,6 +9770,13 @@ Passord: pantry""",
   """onboarding.templateMockTyped""": """Mj""",
   """onboarding.templateMockFirst""": """Mjølk""",
   """onboarding.templateMockSecond""": """Mjøl""",
+  """onboarding.smartInputTitle""": """Skriv det slik du seier det""",
+  """onboarding.smartInputBody""":
+      """Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.""",
+  """onboarding.smartInputMockTyped""": """2 L mjølk""",
+  """onboarding.smartInputMockName""": """mjølk""",
+  """onboarding.smartInputMockAmount""": """2 L""",
+  """onboarding.smartInputMockCategory""": """Meieri""",
   """onboarding.dev.showOnboarding""": """Vis oppstartshjelp""",
   """onboarding.dev.pickLastSeenTitle""": """Førehandsvis kva som er nytt""",
   """onboarding.dev.pickLastSeenBody""":
@@ -9286,6 +9817,8 @@ Passord: pantry""",
   """settings.interfaceListsSection""": """Lister""",
   """settings.interfaceItemActionsSection""": """Handlingar på oppføringar""",
   """settings.interfaceAddingSection""": """Leggja til oppføringar""",
+  """settings.interfaceNotesSection""": """Notat""",
+  """settings.interfaceShoppingSection""": """Handel""",
   """settings.defaultItemTapAction""": """Standardhandling for rad""",
   """settings.defaultItemTapActionBody""":
       """Kva som skjer når du trykkar på ei rad.""",
@@ -9336,6 +9869,13 @@ Passord: pantry""",
   """settings.truncateItemNames""": """Forkort lange oppføringsnamn""",
   """settings.truncateItemNamesBody""":
       """Hald kvart oppføringsnamn på ei enkelt linje, som sluttar med ellipse. Når slått av, bryt lange namn over fleire linjer.""",
+  """settings.notesCheckedToBottom""": """Flytt avkryssa punkt nedst""",
+  """settings.notesCheckedToBottomBody""":
+      """Når du kryssar av eit punkt i ei sjekkliste i eit notat, blir det flytt under dei som ikkje er kryssa av. Fjernar du krysset, flyttar det seg opp att.""",
+  """settings.keepScreenOnWhileShopping""":
+      """Hald skjermen på under handelen""",
+  """settings.keepScreenOnWhileShoppingBody""":
+      """Skjermen slår seg ikkje av av seg sjølv under ein handel. Av/på-knappen slår han framleis av.""",
   """settings.itemDescription""": """Skildring på oppføringar""",
   """settings.itemDescriptionBody""":
       """Kvar skildringa til ei oppføring blir vist i linja hennar. Ei skildring som er for lang, sluttar med ellipse i begge tilfelle.""",
@@ -9350,6 +9890,9 @@ Passord: pantry""",
   """settings.reuseExistingItemsNames.reuse""": """Alltid bruk igjen""",
   """settings.reuseExistingItemsNames.never""": """Aldri bruk igjen""",
   """settings.suggestArchivedItems""": """Føreslå arkiverte oppføringar""",
+  """settings.smartItemInput""": """Smart innskriving""",
+  """settings.smartItemInputBody""":
+      """Les mengder som «2 L mjølk» medan du skriv, og føreslå kategorien og mengda som vart brukt før.""",
   """settings.barcodeFillImageBody""":
       """Når du leggjer til ei oppføring, søk òg blant arkiverte oppføringar etter forslag til gjenbruk. Å bruke ei arkivert oppføring på nytt hentar ho ut av arkivet.""",
   """settings.navOrderTitle""": """Navigasjonsrekkefylgje""",
@@ -9485,6 +10028,7 @@ Passord: pantry""",
       """Oppføringar i denne kategorien vil verta ukategoriserte. Dette kan ikkje angrast.""",
   """categories.list""": """Liste""",
   """categories.globalList""": """Alle lister (global)""",
+  """categories.nameTaken""": """Det finst alt ein kategori med dette namnet""",
   """categories.sort.nameAZ""": """Namn A-Z""",
   """categories.sort.nameZA""": """Namn Z-A""",
   """categories.sort.custom""": """Sjølvvald""",
@@ -9557,6 +10101,7 @@ Passord: pantry""",
   """customFields.remapClear""": """Fjern det frå desse oppføringane""",
   """stores.manageTitle""": """Behandle butikkar""",
   """stores.noStores""": """Ingen butikkar enno.""",
+  """stores.itemStoresTitle""": """Butikkar""",
   """stores.editTitle""": """Rediger butikk""",
   """stores.addTitle""": """Ny butikk""",
   """stores.name""": """Namn""",
@@ -9663,6 +10208,10 @@ Passord: pantry""",
   """checklists.batch.storesTitle""": """Vel butikkar""",
   """checklists.batch.labelsTitle""": """Vel etikettar""",
   """checklists.batch.clearCategory""": """Ingen kategori""",
+  """checklists.batch.noSharedCategories""":
+      """Dei valde oppføringane er på ulike lister som ikkje har felles kategoriar.""",
+  """checklists.batch.noSharedLabels""":
+      """Dei valde oppføringane er på ulike lister som ikkje har felles etikettar.""",
   """checklists.batch.move""": """Flytt""",
   """checklists.batch.copy""": """Kopier""",
   """checklists.batch.category""": """Kategori""",
@@ -9793,7 +10342,9 @@ Passord: pantry""",
   """checklists.itemForm.image""": """Bilete""",
   """checklists.itemForm.addImage""": """Legg til bilete""",
   """checklists.itemForm.takePhoto""": """Ta bilete""",
-  """checklists.itemForm.chooseImage""": """Vel bilete""",
+  """checklists.itemForm.fromDevice""": """Frå eininga""",
+  """checklists.itemForm.fromComputer""": """Frå datamaskina""",
+  """checklists.itemForm.fromNextcloud""": """Frå Nextcloud""",
   """checklists.itemForm.replaceImage""": """Erstatt""",
   """checklists.itemForm.removeImage""": """Fjern""",
   """checklists.itemForm.imageQueuedOffline""":
@@ -9819,6 +10370,7 @@ Passord: pantry""",
   """checklists.allDone""": """Ferdig 🎉""",
   """checklists.hideProgressHero""": """Sjul framgangskort""",
   """checklists.sortTooltip""": """Sorter""",
+  """checklists.estimatedTotal""": """Estimert sum:""",
   """checklists.uncheckAll""": """Fjern alle avkryssingar""",
   """checklists.uncheckAllConfirm""":
       """Fjerne avkryssing på alle oppføringar?""",
@@ -9928,6 +10480,8 @@ Passord: pantry""",
   """checklists.compose.multiple""": """Fleire""",
   """checklists.compose.multipleHint""":
       """Skil ulike oppføringar ved å lage ei ny linje""",
+  """checklists.compose.suggested""": """Føreslått""",
+  """checklists.compose.dropSuggestion""": """Fjern forslaget""",
   """checklists.price.label""": """Pris""",
   """checklists.price.set""": """Fast""",
   """checklists.price.range""": """Område""",
@@ -10035,6 +10589,8 @@ Passord: pantry""",
   """listKinds.inventory.listArchived""": """Lagerliste arkivert""",
   """listKinds.inventory.listUnarchived""":
       """Lagerliste henta ut av arkivet""",
+  """listKinds.inventory.allTitle""": """Alle lagerlister""",
+  """listKinds.inventory.allSubtitle""": """Oppføringar frå alle lagerlister""",
   """listKinds.template.title""": """Malar""",
   """listKinds.template.name""": """Mal""",
   """listKinds.template.newList""": """Ny mal""",
@@ -10071,6 +10627,10 @@ Passord: pantry""",
   """templates.suggestInPlaceholder""": """Ingen lister""",
   """templates.suggestInHint""":
       """Når du skriv inn ei ny oppføring i desse listene, får du forslag om samsvarande oppføringar frå denne malen. Vel du «Alle lister», kjem òg lister som vert oppretta seinare med.""",
+  """templates.learnItems""":
+      """Legg automatisk til nye oppføringar frå tilknytte lister""",
+  """templates.learnItemsHint""":
+      """Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.""",
   """templates.attachFailed""": """Klarte ikkje lagre dei tilknytte malane""",
   """templates.fillLabel""":
       """Fyll maloppføringar frå desse standardverdiane""",
@@ -10208,6 +10768,9 @@ Passord: pantry""",
   """stock.links.autoHintOff""":
       """Denne oppføringa blir berre merkt her når det blir lite av ho.""",
   """stock.links.linkToItem""": """Kople til ei oppføring …""",
+  """stock.links.addToList""": """Legg til i ei handleliste …""",
+  """stock.links.addToListTitle""": """Kva liste skal ho i?""",
+  """stock.links.addToListFailed""": """Kunne ikkje leggje til i lista""",
   """stock.links.pickerTitle""": """Kople til ei oppføring på ei sjekkliste""",
   """stock.links.pickerField""": """Oppføring på sjekkliste""",
   """stock.links.pickerSearch""": """Søk i oppføringar på sjekklister …""",
@@ -10256,6 +10819,35 @@ Passord: pantry""",
   """notesWall.importNoLists""":
       """Ingen lister tilgjengelege å importere til.""",
   """notesWall.syncedFileMissing""": """Den synkroniserte fila manglar""",
+  """notesWall.startFileSync""": """Synkroniser med ei fil""",
+  """notesWall.stopFileSync""": """Stopp synkronisering med fila""",
+  """notesWall.importFromNextcloud""": """Importer frå Nextcloud""",
+  """notesWall.fileSyncStopped""": """Slutta å synkronisere med fila""",
+  """notesWall.startFileSyncFailed""":
+      """Kunne ikkje starte synkronisering med ei fil.""",
+  """notesWall.stopFileSyncFailed""":
+      """Kunne ikkje stoppe synkroniseringa med fila.""",
+  """notesWall.importFromFileFailed""": """Kunne ikkje importere fila.""",
+  """notesWall.stopFileSyncConfirm""": """Stoppe synkroniseringa med fila?""",
+  """notesWall.stopFileSyncConfirmBody""":
+      """Notatet og fila beheld det dei har no, men endringar i den eine kjem ikkje lenger fram til den andre.""",
+  """notesWall.filePicker.chooseFolder""": """Vel ei mappe""",
+  """notesWall.filePicker.chooseFile""": """Vel ei fil""",
+  """notesWall.filePicker.chooseThisFolder""": """Vel denne mappa""",
+  """notesWall.filePicker.root""": """Filer""",
+  """notesWall.filePicker.emptyFolder""": """Denne mappa er tom.""",
+  """notesWall.filePicker.noTextFiles""": """Ingen tekstfiler i denne mappa.""",
+  """notesWall.filePicker.failedToLoad""": """Kunne ikkje opne denne mappa.""",
+  """notesWall.filePicker.folderReadOnly""":
+      """Du kan ikkje leggje til filer i denne mappa.""",
+  """notesWall.filePicker.chooseImage""": """Vel eit bilete""",
+  """notesWall.filePicker.noImages""": """Ingen bilete i denne mappa.""",
+  """notesWall.filePicker.linkFile""": """Lenk til fila""",
+  """notesWall.filePicker.linkFileHint""":
+      """Viser fila frå Nextcloud-en din. Lenkja verkar framleis om du endrar namn på fila eller flyttar ho.""",
+  """notesWall.filePicker.importCopy""": """Importer ein kopi""",
+  """notesWall.filePicker.importCopyHint""":
+      """Lagrar ein eigen kopi i Pantry. Endringar i originalen påverkar ikkje kopien.""",
   """notesWall.title""": """Tittel""",
   """notesWall.content""": """Innhald""",
   """notesWall.color""": """Farge""",
@@ -10267,6 +10859,7 @@ Passord: pantry""",
   """photoBoard.noPhotos""": """Ingen bilete enno.""",
   """photoBoard.failedToLoad""": """Klarte ikkje laste bilete.""",
   """photoBoard.uploadFailed""": """Klarte ikkje laste opp bilete.""",
+  """photoBoard.attachFromFilesFailed""": """Kunne ikkje leggje til fila.""",
   """photoBoard.waitingForConnection""": """Ventar på tilkopling""",
   """photoBoard.deleteFailed""": """Klarte ikkje slette bilete""",
   """photoBoard.deleteConfirm""": """Slett dette biletet?""",
@@ -10295,8 +10888,10 @@ Passord: pantry""",
   """photoBoard.folderName""": """Katalognavn""",
   """photoBoard.renameFolder""": """Gi nytt namn til mappe""",
   """photoBoard.caption""": """Bilettekst""",
-  """photoBoard.addMenu.upload""": """Last opp bilete""",
+  """photoBoard.addMenu.fromDevice""": """Frå eininga""",
+  """photoBoard.addMenu.fromComputer""": """Frå datamaskina""",
   """photoBoard.addMenu.camera""": """Ta bilete""",
+  """photoBoard.addMenu.fromFiles""": """Frå Nextcloud-filer""",
   """photoBoard.addMenu.newFolder""": """Ny mappe""",
   """photoBoard.sort.foldersFirst""": """Mapper fyrst""",
   """photoBoard.sort.newestFirst""": """Nyaste fyrst""",
@@ -10355,8 +10950,20 @@ Passord: pantry""",
   """shopping.everythingInCart""": """Alt er i korga.""",
   """shopping.nothingToBuyHere""": """Ingenting å kjøpe her.""",
   """shopping.checkFailed""": """Klarte ikkje å oppdatere vara.""",
+  """shopping.buyLess""": """Minsk mengda som er kjøpt""",
+  """shopping.buyMore""": """Auk mengda som er kjøpt""",
+  """shopping.quantityFailed""":
+      """Klarte ikkje å endre mengda som er kjøpt.""",
   """shopping.loadItemsFailed""": """Klarte ikkje å laste varene.""",
-  """shopping.tripFinishedByHousemate""": """Denne handelen er avslutta.""",
+  """shopping.tripEndedByHousemate""": """Denne handelen er avslutta.""",
+  """shopping.cancelTrip""": """Avbryt handelen""",
+  """shopping.cancelTripTitle""": """Avbryte denne handelen?""",
+  """shopping.cancelTripBody""":
+      """Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.""",
+  """shopping.keepShopping""": """Handle vidare""",
+  """shopping.tripCancelled""": """Handelen er avbroten""",
+  """shopping.tripAlreadyEnded""": """Denne handelen var alt avslutta.""",
+  """shopping.cancelTripFailed""": """Klarte ikkje å avbryte handelen.""",
   """shopping.removeFromTrip""": """Fjern frå handleturen""",
   """shopping.removedFromTrip""": """Fjerna frå denne handleturen""",
   """shopping.undo""": """Angre""",
@@ -10367,10 +10974,20 @@ Passord: pantry""",
   """shopping.advanceTitle""": """Neste butikk""",
   """shopping.actualPaid""": """Faktisk betalt""",
   """shopping.grandTotal""": """Totalsum""",
+  """shopping.finishChecksOff""":
+      """Når du avsluttar handleturen, blir desse varene kryssa av på listene sine.""",
   """shopping.anyStore""": """Kva som helst butikk""",
   """shopping.editTotalsTitle""": """Rediger summane for handelen""",
   """shopping.editTotals""": """Rediger summar""",
   """shopping.doneEditing""": """Ferdig""",
+  """shopping.putAwayTitle""": """Rydd på plass""",
+  """shopping.putAwayHint""":
+      """Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står.""",
+  """shopping.putAwayFull""": """Full""",
+  """shopping.putAwayRemove""": """Fjern frå denne lagerlista""",
+  """shopping.putAwayAdd""": """Legg til i ei lagerliste …""",
+  """shopping.notPutAway""": """Ikkje rydda på plass""",
+  """shopping.unknownInventory""": """Ukjend lagerliste""",
   """shopping.remindersTitle""": """Påminningar""",
   """shopping.manageReminders""": """Handter påminningar""",
   """shopping.reminderGroupStart""": """Ved start""",
@@ -10401,6 +11018,22 @@ Passord: pantry""",
   """shopping.deleteTripBody""":
       """Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.""",
   """shopping.deleteTripFailed""": """Klarte ikkje å slette handelen.""",
+  """shopping.cancelledBadge""": """Avbroten""",
+  """shopping.undoTrip""": """Angre handelen""",
+  """shopping.undoTripTitle""": """Angre denne handelen?""",
+  """shopping.undoTripBody""":
+      """Alt som vart kryssa av på denne handelen går tilbake på lista si, og det han la til i lagera dine vert teke ut att. Varer som er endra sidan handelen, vert verande som dei er.""",
+  """shopping.undoTripDone""": """Handelen er angra""",
+  """shopping.undoTripConflict""":
+      """Denne handelen kan ikkje angrast lenger""",
+  """shopping.undoTripFailed""": """Klarte ikkje å angre handelen.""",
+  """shopping.undoSkippedTitle""": """Nokre varer vart verande som dei var""",
+  """shopping.undoSkippedBody""":
+      """Handelen vart angra, men desse varene vart ikkje sette tilbake:""",
+  """shopping.undoSkippedUnnamed""": """Ei vare""",
+  """shopping.undoSkippedChanged""": """ho vart endra etter handelen""",
+  """shopping.undoSkippedGone""": """ho vart sletta""",
+  """shopping.undoneBadge""": """Angra""",
   """shopping.loadFailed""": """Noko gjekk gale. Prøv igjen.""",
   """shopping.uncategorized""": """Utan kategori""",
   """share.title""": """Del til Pantry""",
@@ -10553,6 +11186,9 @@ Passord: pantry""",
   """wear.sharedTrip""": """Delt handletur""",
   """wear.leaveTripBody""": """Handleturen held fram for dei andre.""",
   """wear.leaveFailed""": """Fekk ikkje gå ut""",
+  """wear.cancelTripBody""":
+      """Tek slutt for alle. Ingenting avkryssa kjem på listene.""",
+  """wear.cancelFailed""": """Fekk ikkje avbryte""",
   """wear.notBilled""": """Ikkje sett""",
   """wear.currency""": """Valuta""",
   """wear.notANumber""": """Berre tal""",

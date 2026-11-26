@@ -1081,6 +1081,49 @@ Mot de passe : pantry-rocks""";
   /// "Lardons"
   /// ```
   String get templateMockSecond => """Lardons""";
+
+  /// ```dart
+  /// "Écrivez comme vous le diriez"
+  /// ```
+  String get smartInputTitle => """Écrivez comme vous le diriez""";
+
+  /// ```dart
+  /// "Tapez « 2 L de lait » et Pantry remplit la quantité, puis propose une catégorie d'après ce que votre foyer a choisi pour cet article auparavant. Ce que vous tapez ou choisissez vous-même l'emporte toujours."
+  /// ```
+  String get smartInputBody =>
+      """Tapez « 2 L de lait » et Pantry remplit la quantité, puis propose une catégorie d'après ce que votre foyer a choisi pour cet article auparavant. Ce que vous tapez ou choisissez vous-même l'emporte toujours.""";
+
+  /// ```dart
+  /// "Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section}."
+  /// ```
+  String smartInputHow(String settings, String section, String toggle) =>
+      """Écartez une suggestion dont vous ne voulez pas avec son ✕. Pour ne plus recevoir de suggestions, désactivez ${toggle} dans ${settings} → ${section}.""";
+
+  /// ```dart
+  /// "2 L de lait"
+  /// ```
+  String get smartInputMockTyped => """2 L de lait""";
+
+  /// ```dart
+  /// "lait"
+  /// ```
+  String get smartInputMockName => """lait""";
+
+  /// ```dart
+  /// "2 L"
+  /// ```
+  String get smartInputMockAmount => """2 L""";
+
+  /// ```dart
+  /// "Produits laitiers"
+  /// ```
+  String get smartInputMockCategory => """Produits laitiers""";
+
+  /// ```dart
+  /// "* Les suggestions de catégorie nécessitent Pantry pour Nextcloud v${version}+"
+  /// ```
+  String smartInputMemoryNote(String version) =>
+      """* Les suggestions de catégorie nécessitent Pantry pour Nextcloud v${version}+""";
   DevOnboardingMessagesFr get dev => DevOnboardingMessagesFr(this);
 }
 
@@ -1288,9 +1331,19 @@ class SettingsMessagesFr extends SettingsMessages {
   String get interfaceAddingSection => """Ajout d'éléments""";
 
   /// ```dart
+  /// "Notes"
+  /// ```
+  String get interfaceNotesSection => """Notes""";
+
+  /// ```dart
   /// "Lecture de codes-barres"
   /// ```
   String get interfaceBarcodeSection => """Lecture de codes-barres""";
+
+  /// ```dart
+  /// "Courses"
+  /// ```
+  String get interfaceShoppingSection => """Courses""";
 
   /// ```dart
   /// "Action par défaut au toucher"
@@ -1416,6 +1469,29 @@ class SettingsMessagesFr extends SettingsMessages {
       """Garde chaque nom d'article sur une seule ligne, se terminant par des points de suspension. Désactivé, les noms longs passent sur plusieurs lignes.""";
 
   /// ```dart
+  /// "Déplacer les éléments cochés en bas"
+  /// ```
+  String get notesCheckedToBottom => """Déplacer les éléments cochés en bas""";
+
+  /// ```dart
+  /// "Quand vous cochez un élément de la liste d’une note, il passe sous les éléments non cochés. Le décocher le fait remonter."
+  /// ```
+  String get notesCheckedToBottomBody =>
+      """Quand vous cochez un élément de la liste d’une note, il passe sous les éléments non cochés. Le décocher le fait remonter.""";
+
+  /// ```dart
+  /// "Garder l’écran allumé pendant les courses"
+  /// ```
+  String get keepScreenOnWhileShopping =>
+      """Garder l’écran allumé pendant les courses""";
+
+  /// ```dart
+  /// "L’écran ne s’éteint pas tout seul pendant les courses. Le bouton d’alimentation l’éteint toujours."
+  /// ```
+  String get keepScreenOnWhileShoppingBody =>
+      """L’écran ne s’éteint pas tout seul pendant les courses. Le bouton d’alimentation l’éteint toujours.""";
+
+  /// ```dart
   /// "Description sur les articles"
   /// ```
   String get itemDescription => """Description sur les articles""";
@@ -1452,6 +1528,17 @@ class SettingsMessagesFr extends SettingsMessages {
   /// ```
   String get suggestArchivedItemsBody =>
       """Lors de l'ajout d'un article, rechercher aussi des suggestions de réutilisation parmi les articles archivés. Réutiliser un article archivé le désarchive.""";
+
+  /// ```dart
+  /// "Saisie intelligente"
+  /// ```
+  String get smartItemInput => """Saisie intelligente""";
+
+  /// ```dart
+  /// "Reconnaître les quantités comme « 2 L lait » pendant la saisie et suggérer la catégorie et la quantité utilisées auparavant."
+  /// ```
+  String get smartItemInputBody =>
+      """Reconnaître les quantités comme « 2 L lait » pendant la saisie et suggérer la catégorie et la quantité utilisées auparavant.""";
 
   /// ```dart
   /// "Remplir le nom"
@@ -2278,6 +2365,11 @@ class CategoriesMessagesFr extends CategoriesMessages {
   /// "Toutes les listes (global)"
   /// ```
   String get globalList => """Toutes les listes (global)""";
+
+  /// ```dart
+  /// "Une catégorie portant ce nom existe déjà"
+  /// ```
+  String get nameTaken => """Une catégorie portant ce nom existe déjà""";
   SortCategoriesMessagesFr get sort => SortCategoriesMessagesFr(this);
   StoreOrderCategoriesMessagesFr get storeOrder =>
       StoreOrderCategoriesMessagesFr(this);
@@ -2650,6 +2742,17 @@ class StoresMessagesFr extends StoresMessages {
   /// "Aucun magasin pour le moment."
   /// ```
   String get noStores => """Aucun magasin pour le moment.""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 magasin', many: '$count magasins')}"
+  /// ```
+  String count(int count) =>
+      """${_plural(count, one: '1 magasin', many: '$count magasins')}""";
+
+  /// ```dart
+  /// "Magasins"
+  /// ```
+  String get itemStoresTitle => """Magasins""";
 
   /// ```dart
   /// "Modifier le magasin"
@@ -3410,6 +3513,11 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   String doneCount(int count) => """Faits · $count""";
 
   /// ```dart
+  /// "Total estimé :"
+  /// ```
+  String get estimatedTotal => """Total estimé :""";
+
+  /// ```dart
   /// "Tout décocher"
   /// ```
   String get uncheckAll => """Tout décocher""";
@@ -3831,6 +3939,18 @@ class BatchChecklistsMessagesFr extends BatchChecklistsMessages {
   String get clearCategory => """Aucune catégorie""";
 
   /// ```dart
+  /// "Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune catégorie."
+  /// ```
+  String get noSharedCategories =>
+      """Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune catégorie.""";
+
+  /// ```dart
+  /// "Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune étiquette."
+  /// ```
+  String get noSharedLabels =>
+      """Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune étiquette.""";
+
+  /// ```dart
   /// "Déplacer"
   /// ```
   String get move => """Déplacer""";
@@ -4234,9 +4354,19 @@ class ItemFormChecklistsMessagesFr extends ItemFormChecklistsMessages {
   String get takePhoto => """Prendre une photo""";
 
   /// ```dart
-  /// "Choisir une image"
+  /// "De l'appareil"
   /// ```
-  String get chooseImage => """Choisir une image""";
+  String get fromDevice => """De l'appareil""";
+
+  /// ```dart
+  /// "De l'ordinateur"
+  /// ```
+  String get fromComputer => """De l'ordinateur""";
+
+  /// ```dart
+  /// "De Nextcloud"
+  /// ```
+  String get fromNextcloud => """De Nextcloud""";
 
   /// ```dart
   /// "Remplacer"
@@ -4700,6 +4830,16 @@ class ComposeChecklistsMessagesFr extends ComposeChecklistsMessages {
   /// ```
   String get multipleHint =>
       """Séparer les éléments par des retours à la ligne""";
+
+  /// ```dart
+  /// "Suggéré"
+  /// ```
+  String get suggested => """Suggéré""";
+
+  /// ```dart
+  /// "Retirer la suggestion"
+  /// ```
+  String get dropSuggestion => """Retirer la suggestion""";
 }
 
 class PriceChecklistsMessagesFr extends PriceChecklistsMessages {
@@ -5205,6 +5345,16 @@ class InventoryListKindsMessagesFr extends InventoryListKindsMessages {
   /// "Inventaire désarchivé"
   /// ```
   String get listUnarchived => """Inventaire désarchivé""";
+
+  /// ```dart
+  /// "Tous les inventaires"
+  /// ```
+  String get allTitle => """Tous les inventaires""";
+
+  /// ```dart
+  /// "Éléments de tous les inventaires"
+  /// ```
+  String get allSubtitle => """Éléments de tous les inventaires""";
 }
 
 class TemplateListKindsMessagesFr extends TemplateListKindsMessages {
@@ -5387,6 +5537,18 @@ class TemplatesMessagesFr extends TemplatesMessages {
   /// ```
   String get suggestInHint =>
       """La saisie d'un nouvel article dans ces listes suggère les articles correspondants de ce modèle. Sélectionner « Toutes les listes » inclut aussi les listes créées par la suite.""";
+
+  /// ```dart
+  /// "Ajouter automatiquement les nouveaux articles des listes associées"
+  /// ```
+  String get learnItems =>
+      """Ajouter automatiquement les nouveaux articles des listes associées""";
+
+  /// ```dart
+  /// "Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom."
+  /// ```
+  String get learnItemsHint =>
+      """Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.""";
 
   /// ```dart
   /// "$list ($kind)"
@@ -6288,6 +6450,21 @@ class LinksStockMessagesFr extends LinksStockMessages {
   String get linkToItem => """Lier à un article …""";
 
   /// ```dart
+  /// "Ajouter à une liste de courses …"
+  /// ```
+  String get addToList => """Ajouter à une liste de courses …""";
+
+  /// ```dart
+  /// "L’ajouter à quelle liste ?"
+  /// ```
+  String get addToListTitle => """L’ajouter à quelle liste ?""";
+
+  /// ```dart
+  /// "Impossible de l’ajouter à la liste"
+  /// ```
+  String get addToListFailed => """Impossible de l’ajouter à la liste""";
+
+  /// ```dart
   /// "Lier à un article de liste"
   /// ```
   String get pickerTitle => """Lier à un article de liste""";
@@ -6681,6 +6858,67 @@ class NotesWallMessagesFr extends NotesWallMessages {
   String syncedAt(String when) => """Synchronisée ${when}""";
 
   /// ```dart
+  /// "Synchroniser avec un fichier"
+  /// ```
+  String get startFileSync => """Synchroniser avec un fichier""";
+
+  /// ```dart
+  /// "Arrêter la synchronisation avec le fichier"
+  /// ```
+  String get stopFileSync => """Arrêter la synchronisation avec le fichier""";
+
+  /// ```dart
+  /// "Importer depuis Nextcloud"
+  /// ```
+  String get importFromNextcloud => """Importer depuis Nextcloud""";
+
+  /// ```dart
+  /// "Synchronisation avec ${path}"
+  /// ```
+  String syncingWith(String path) => """Synchronisation avec ${path}""";
+
+  /// ```dart
+  /// "Synchronisation avec le fichier arrêtée"
+  /// ```
+  String get fileSyncStopped => """Synchronisation avec le fichier arrêtée""";
+
+  /// ```dart
+  /// "${title} importée"
+  /// ```
+  String importedNote(String title) => """${title} importée""";
+
+  /// ```dart
+  /// "Impossible de démarrer la synchronisation avec un fichier."
+  /// ```
+  String get startFileSyncFailed =>
+      """Impossible de démarrer la synchronisation avec un fichier.""";
+
+  /// ```dart
+  /// "Impossible d'arrêter la synchronisation avec le fichier."
+  /// ```
+  String get stopFileSyncFailed =>
+      """Impossible d'arrêter la synchronisation avec le fichier.""";
+
+  /// ```dart
+  /// "Impossible d'importer le fichier."
+  /// ```
+  String get importFromFileFailed => """Impossible d'importer le fichier.""";
+
+  /// ```dart
+  /// "Arrêter la synchronisation avec le fichier ?"
+  /// ```
+  String get stopFileSyncConfirm =>
+      """Arrêter la synchronisation avec le fichier ?""";
+
+  /// ```dart
+  /// "La note et le fichier gardent leur contenu actuel, mais les modifications de l'un n'atteindront plus l'autre."
+  /// ```
+  String get stopFileSyncConfirmBody =>
+      """La note et le fichier gardent leur contenu actuel, mais les modifications de l'un n'atteindront plus l'autre.""";
+  FilePickerNotesWallMessagesFr get filePicker =>
+      FilePickerNotesWallMessagesFr(this);
+
+  /// ```dart
   /// "Titre"
   /// ```
   String get title => """Titre""";
@@ -6695,6 +6933,84 @@ class NotesWallMessagesFr extends NotesWallMessages {
   /// ```
   String get color => """Couleur""";
   SortNotesWallMessagesFr get sort => SortNotesWallMessagesFr(this);
+}
+
+class FilePickerNotesWallMessagesFr extends FilePickerNotesWallMessages {
+  final NotesWallMessagesFr _parent;
+  const FilePickerNotesWallMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Choisir un dossier"
+  /// ```
+  String get chooseFolder => """Choisir un dossier""";
+
+  /// ```dart
+  /// "Choisir un fichier"
+  /// ```
+  String get chooseFile => """Choisir un fichier""";
+
+  /// ```dart
+  /// "Choisir ce dossier"
+  /// ```
+  String get chooseThisFolder => """Choisir ce dossier""";
+
+  /// ```dart
+  /// "Fichiers"
+  /// ```
+  String get root => """Fichiers""";
+
+  /// ```dart
+  /// "Ce dossier est vide."
+  /// ```
+  String get emptyFolder => """Ce dossier est vide.""";
+
+  /// ```dart
+  /// "Aucun fichier texte dans ce dossier."
+  /// ```
+  String get noTextFiles => """Aucun fichier texte dans ce dossier.""";
+
+  /// ```dart
+  /// "Impossible d'ouvrir ce dossier."
+  /// ```
+  String get failedToLoad => """Impossible d'ouvrir ce dossier.""";
+
+  /// ```dart
+  /// "Vous ne pouvez pas ajouter de fichiers à ce dossier."
+  /// ```
+  String get folderReadOnly =>
+      """Vous ne pouvez pas ajouter de fichiers à ce dossier.""";
+
+  /// ```dart
+  /// "Choisir une image"
+  /// ```
+  String get chooseImage => """Choisir une image""";
+
+  /// ```dart
+  /// "Aucune image dans ce dossier."
+  /// ```
+  String get noImages => """Aucune image dans ce dossier.""";
+
+  /// ```dart
+  /// "Lier au fichier"
+  /// ```
+  String get linkFile => """Lier au fichier""";
+
+  /// ```dart
+  /// "Affiche le fichier depuis votre Nextcloud. Il reste disponible si vous le renommez ou le déplacez."
+  /// ```
+  String get linkFileHint =>
+      """Affiche le fichier depuis votre Nextcloud. Il reste disponible si vous le renommez ou le déplacez.""";
+
+  /// ```dart
+  /// "Importer une copie"
+  /// ```
+  String get importCopy => """Importer une copie""";
+
+  /// ```dart
+  /// "Enregistre une copie distincte dans Pantry. Les modifications de l'original ne l'affectent pas."
+  /// ```
+  String get importCopyHint =>
+      """Enregistre une copie distincte dans Pantry. Les modifications de l'original ne l'affectent pas.""";
 }
 
 class SortNotesWallMessagesFr extends SortNotesWallMessages {
@@ -6751,6 +7067,11 @@ class PhotoBoardMessagesFr extends PhotoBoardMessages {
   /// ```
   String queuedOffline(int count) =>
       """${_plural(count, one: 'Pas de connexion — la photo sera envoyée dès votre retour en ligne.', many: 'Pas de connexion — $count photos seront envoyées dès votre retour en ligne.')}""";
+
+  /// ```dart
+  /// "Impossible d'ajouter ce fichier."
+  /// ```
+  String get attachFromFilesFailed => """Impossible d'ajouter ce fichier.""";
 
   /// ```dart
   /// "En attente d'une connexion"
@@ -6916,14 +7237,24 @@ class AddMenuPhotoBoardMessagesFr extends AddMenuPhotoBoardMessages {
   const AddMenuPhotoBoardMessagesFr(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Téléverser des photos"
+  /// "De l'appareil"
   /// ```
-  String get upload => """Téléverser des photos""";
+  String get fromDevice => """De l'appareil""";
+
+  /// ```dart
+  /// "De l'ordinateur"
+  /// ```
+  String get fromComputer => """De l'ordinateur""";
 
   /// ```dart
   /// "Prendre une photo"
   /// ```
   String get camera => """Prendre une photo""";
+
+  /// ```dart
+  /// "Depuis les fichiers Nextcloud"
+  /// ```
+  String get fromFiles => """Depuis les fichiers Nextcloud""";
 
   /// ```dart
   /// "Nouveau dossier"
@@ -7271,14 +7602,66 @@ class ShoppingMessagesFr extends ShoppingMessages {
   String get checkFailed => """Impossible de mettre à jour l'article.""";
 
   /// ```dart
+  /// "Diminuer la quantité achetée"
+  /// ```
+  String get buyLess => """Diminuer la quantité achetée""";
+
+  /// ```dart
+  /// "Augmenter la quantité achetée"
+  /// ```
+  String get buyMore => """Augmenter la quantité achetée""";
+
+  /// ```dart
+  /// "Impossible de modifier la quantité achetée."
+  /// ```
+  String get quantityFailed =>
+      """Impossible de modifier la quantité achetée.""";
+
+  /// ```dart
   /// "Impossible de charger les articles."
   /// ```
   String get loadItemsFailed => """Impossible de charger les articles.""";
 
   /// ```dart
-  /// "Ces courses ont été terminées."
+  /// "Ces courses sont terminées."
   /// ```
-  String get tripFinishedByHousemate => """Ces courses ont été terminées.""";
+  String get tripEndedByHousemate => """Ces courses sont terminées.""";
+
+  /// ```dart
+  /// "Annuler les courses"
+  /// ```
+  String get cancelTrip => """Annuler les courses""";
+
+  /// ```dart
+  /// "Annuler ces courses ?"
+  /// ```
+  String get cancelTripTitle => """Annuler ces courses ?""";
+
+  /// ```dart
+  /// "Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié."
+  /// ```
+  String get cancelTripBody =>
+      """Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié.""";
+
+  /// ```dart
+  /// "Continuer les courses"
+  /// ```
+  String get keepShopping => """Continuer les courses""";
+
+  /// ```dart
+  /// "Courses annulées"
+  /// ```
+  String get tripCancelled => """Courses annulées""";
+
+  /// ```dart
+  /// "Ces courses étaient déjà terminées."
+  /// ```
+  String get tripAlreadyEnded => """Ces courses étaient déjà terminées.""";
+
+  /// ```dart
+  /// "Impossible d'annuler les courses."
+  /// ```
+  String get cancelTripFailed => """Impossible d'annuler les courses.""";
 
   /// ```dart
   /// "${_plural(count, one: 'Courses avec 1 personne', many: 'Courses avec $count personnes')}"
@@ -7354,6 +7737,12 @@ class ShoppingMessagesFr extends ShoppingMessages {
       """${_plural(count, one: '1 article non coché', many: '$count articles non cochés')}""";
 
   /// ```dart
+  /// "Terminer les courses coche ces articles sur leurs listes."
+  /// ```
+  String get finishChecksOff =>
+      """Terminer les courses coche ces articles sur leurs listes.""";
+
+  /// ```dart
   /// "N'importe quel magasin"
   /// ```
   String get anyStore => """N'importe quel magasin""";
@@ -7372,6 +7761,48 @@ class ShoppingMessagesFr extends ShoppingMessages {
   /// "Terminé"
   /// ```
   String get doneEditing => """Terminé""";
+
+  /// ```dart
+  /// "Ranger"
+  /// ```
+  String get putAwayTitle => """Ranger""";
+
+  /// ```dart
+  /// "Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude."
+  /// ```
+  String get putAwayHint =>
+      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""";
+
+  /// ```dart
+  /// "Plein"
+  /// ```
+  String get putAwayFull => """Plein""";
+
+  /// ```dart
+  /// "Retirer de ce rangement"
+  /// ```
+  String get putAwayRemove => """Retirer de ce rangement""";
+
+  /// ```dart
+  /// "Ajouter à un rangement …"
+  /// ```
+  String get putAwayAdd => """Ajouter à un rangement …""";
+
+  /// ```dart
+  /// "Non rangé"
+  /// ```
+  String get notPutAway => """Non rangé""";
+
+  /// ```dart
+  /// "Inventaire inconnu"
+  /// ```
+  String get unknownInventory => """Inventaire inconnu""";
+
+  /// ```dart
+  /// "Quantité de $item rangée dans $storage"
+  /// ```
+  String putAwayAmount(String item, String storage) =>
+      """Quantité de $item rangée dans $storage""";
 
   /// ```dart
   /// "Rappels"
@@ -7521,6 +7952,74 @@ class ShoppingMessagesFr extends ShoppingMessages {
   /// "Impossible de supprimer la course."
   /// ```
   String get deleteTripFailed => """Impossible de supprimer la course.""";
+
+  /// ```dart
+  /// "Annulées"
+  /// ```
+  String get cancelledBadge => """Annulées""";
+
+  /// ```dart
+  /// "Défaire les courses"
+  /// ```
+  String get undoTrip => """Défaire les courses""";
+
+  /// ```dart
+  /// "Défaire ces courses ?"
+  /// ```
+  String get undoTripTitle => """Défaire ces courses ?""";
+
+  /// ```dart
+  /// "Tout ce qui a été coché pendant ces courses retourne sur sa liste, et ce qu'elles ont ajouté à vos inventaires en est retiré. Les articles modifiés depuis restent tels quels."
+  /// ```
+  String get undoTripBody =>
+      """Tout ce qui a été coché pendant ces courses retourne sur sa liste, et ce qu'elles ont ajouté à vos inventaires en est retiré. Les articles modifiés depuis restent tels quels.""";
+
+  /// ```dart
+  /// "Courses défaites"
+  /// ```
+  String get undoTripDone => """Courses défaites""";
+
+  /// ```dart
+  /// "Ces courses ne peuvent plus être défaites"
+  /// ```
+  String get undoTripConflict =>
+      """Ces courses ne peuvent plus être défaites""";
+
+  /// ```dart
+  /// "Impossible de défaire les courses."
+  /// ```
+  String get undoTripFailed => """Impossible de défaire les courses.""";
+
+  /// ```dart
+  /// "Certains articles sont restés tels quels"
+  /// ```
+  String get undoSkippedTitle => """Certains articles sont restés tels quels""";
+
+  /// ```dart
+  /// "Les courses ont été défaites, mais ces articles n'ont pas été rétablis :"
+  /// ```
+  String get undoSkippedBody =>
+      """Les courses ont été défaites, mais ces articles n'ont pas été rétablis :""";
+
+  /// ```dart
+  /// "Un article"
+  /// ```
+  String get undoSkippedUnnamed => """Un article""";
+
+  /// ```dart
+  /// "il a été modifié après les courses"
+  /// ```
+  String get undoSkippedChanged => """il a été modifié après les courses""";
+
+  /// ```dart
+  /// "il a été supprimé"
+  /// ```
+  String get undoSkippedGone => """il a été supprimé""";
+
+  /// ```dart
+  /// "Défaites"
+  /// ```
+  String get undoneBadge => """Défaites""";
 
   /// ```dart
   /// "Une erreur s'est produite. Veuillez réessayer."
@@ -7995,6 +8494,24 @@ class SyncMessagesFr extends SyncMessages {
       """Impossible d'enregistrer ${count} modifications : le serveur les a refusées (${status}).""";
 
   /// ```dart
+  /// "Impossible d'enregistrer « ${name} ». Le serveur a répondu : ${reason}"
+  /// ```
+  String refusedNamedSaying(String name, String reason) =>
+      """Impossible d'enregistrer « ${name} ». Le serveur a répondu : ${reason}""";
+
+  /// ```dart
+  /// "Impossible d'enregistrer une modification. Le serveur a répondu : ${reason}"
+  /// ```
+  String refusedOneSaying(String reason) =>
+      """Impossible d'enregistrer une modification. Le serveur a répondu : ${reason}""";
+
+  /// ```dart
+  /// "Impossible d'enregistrer ${count} modifications. Le serveur a répondu : ${reason}"
+  /// ```
+  String refusedManySaying(int count, String reason) =>
+      """Impossible d'enregistrer ${count} modifications. Le serveur a répondu : ${reason}""";
+
+  /// ```dart
   /// "Impossible d'enregistrer « ${name} » : le serveur a échoué à plusieurs reprises."
   /// ```
   String failedNamed(String name) =>
@@ -8463,6 +8980,17 @@ class WearMessagesFr extends WearMessages {
   /// "Impossible de quitter"
   /// ```
   String get leaveFailed => """Impossible de quitter""";
+
+  /// ```dart
+  /// "Fin pour tout le monde. Rien de coché n'arrive sur vos listes."
+  /// ```
+  String get cancelTripBody =>
+      """Fin pour tout le monde. Rien de coché n'arrive sur vos listes.""";
+
+  /// ```dart
+  /// "Impossible d'annuler"
+  /// ```
+  String get cancelFailed => """Impossible d'annuler""";
 
   /// ```dart
   /// "${_plural(count, one: '1 acheté', many: '$count achetés')}"
@@ -9319,6 +9847,13 @@ Mot de passe : pantry-rocks""",
   """onboarding.templateMockTyped""": """La""",
   """onboarding.templateMockFirst""": """Lait""",
   """onboarding.templateMockSecond""": """Lardons""",
+  """onboarding.smartInputTitle""": """Écrivez comme vous le diriez""",
+  """onboarding.smartInputBody""":
+      """Tapez « 2 L de lait » et Pantry remplit la quantité, puis propose une catégorie d'après ce que votre foyer a choisi pour cet article auparavant. Ce que vous tapez ou choisissez vous-même l'emporte toujours.""",
+  """onboarding.smartInputMockTyped""": """2 L de lait""",
+  """onboarding.smartInputMockName""": """lait""",
+  """onboarding.smartInputMockAmount""": """2 L""",
+  """onboarding.smartInputMockCategory""": """Produits laitiers""",
   """onboarding.dev.showOnboarding""": """Afficher l'intro""",
   """onboarding.dev.pickLastSeenTitle""": """Aperçu des nouveautés""",
   """onboarding.dev.pickLastSeenBody""":
@@ -9363,7 +9898,9 @@ Mot de passe : pantry-rocks""",
   """settings.interfaceListsSection""": """Listes""",
   """settings.interfaceItemActionsSection""": """Actions sur les éléments""",
   """settings.interfaceAddingSection""": """Ajout d'éléments""",
+  """settings.interfaceNotesSection""": """Notes""",
   """settings.interfaceBarcodeSection""": """Lecture de codes-barres""",
+  """settings.interfaceShoppingSection""": """Courses""",
   """settings.defaultItemTapAction""": """Action par défaut au toucher""",
   """settings.defaultItemTapActionBody""":
       """Ce qui se passe quand vous touchez la ligne d'un élément.""",
@@ -9414,6 +9951,14 @@ Mot de passe : pantry-rocks""",
   """settings.truncateItemNames""": """Tronquer les noms d'articles longs""",
   """settings.truncateItemNamesBody""":
       """Garde chaque nom d'article sur une seule ligne, se terminant par des points de suspension. Désactivé, les noms longs passent sur plusieurs lignes.""",
+  """settings.notesCheckedToBottom""":
+      """Déplacer les éléments cochés en bas""",
+  """settings.notesCheckedToBottomBody""":
+      """Quand vous cochez un élément de la liste d’une note, il passe sous les éléments non cochés. Le décocher le fait remonter.""",
+  """settings.keepScreenOnWhileShopping""":
+      """Garder l’écran allumé pendant les courses""",
+  """settings.keepScreenOnWhileShoppingBody""":
+      """L’écran ne s’éteint pas tout seul pendant les courses. Le bouton d’alimentation l’éteint toujours.""",
   """settings.itemDescription""": """Description sur les articles""",
   """settings.itemDescriptionBody""":
       """Où la description d'un article apparaît sur sa ligne. Une description trop longue se termine par des points de suspension dans les deux cas.""",
@@ -9430,6 +9975,9 @@ Mot de passe : pantry-rocks""",
   """settings.suggestArchivedItems""": """Suggérer les articles archivés""",
   """settings.suggestArchivedItemsBody""":
       """Lors de l'ajout d'un article, rechercher aussi des suggestions de réutilisation parmi les articles archivés. Réutiliser un article archivé le désarchive.""",
+  """settings.smartItemInput""": """Saisie intelligente""",
+  """settings.smartItemInputBody""":
+      """Reconnaître les quantités comme « 2 L lait » pendant la saisie et suggérer la catégorie et la quantité utilisées auparavant.""",
   """settings.barcodeFillName""": """Remplir le nom""",
   """settings.barcodeFillNameBody""":
       """Utiliser le nom du produit d'un code-barres scanné comme nom de l'article.""",
@@ -9577,6 +10125,7 @@ Mot de passe : pantry-rocks""",
       """Les articles de cette catégorie seront non catégorisés. Cette action est irréversible.""",
   """categories.list""": """Liste""",
   """categories.globalList""": """Toutes les listes (global)""",
+  """categories.nameTaken""": """Une catégorie portant ce nom existe déjà""",
   """categories.sort.nameAZ""": """Nom A–Z""",
   """categories.sort.nameZA""": """Nom Z–A""",
   """categories.sort.custom""": """Personnalisé""",
@@ -9652,6 +10201,7 @@ Mot de passe : pantry-rocks""",
   """customFields.remapClear""": """La retirer de ces articles""",
   """stores.manageTitle""": """Gérer les magasins""",
   """stores.noStores""": """Aucun magasin pour le moment.""",
+  """stores.itemStoresTitle""": """Magasins""",
   """stores.editTitle""": """Modifier le magasin""",
   """stores.addTitle""": """Nouveau magasin""",
   """stores.name""": """Nom""",
@@ -9758,6 +10308,10 @@ Mot de passe : pantry-rocks""",
   """checklists.batch.storesTitle""": """Définir les magasins""",
   """checklists.batch.labelsTitle""": """Définir les étiquettes""",
   """checklists.batch.clearCategory""": """Aucune catégorie""",
+  """checklists.batch.noSharedCategories""":
+      """Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune catégorie.""",
+  """checklists.batch.noSharedLabels""":
+      """Les articles sélectionnés sont dans des listes différentes qui ne partagent aucune étiquette.""",
   """checklists.batch.move""": """Déplacer""",
   """checklists.batch.copy""": """Copier""",
   """checklists.batch.category""": """Catégorie""",
@@ -9892,7 +10446,9 @@ Mot de passe : pantry-rocks""",
   """checklists.itemForm.image""": """Image""",
   """checklists.itemForm.addImage""": """Ajouter une image""",
   """checklists.itemForm.takePhoto""": """Prendre une photo""",
-  """checklists.itemForm.chooseImage""": """Choisir une image""",
+  """checklists.itemForm.fromDevice""": """De l'appareil""",
+  """checklists.itemForm.fromComputer""": """De l'ordinateur""",
+  """checklists.itemForm.fromNextcloud""": """De Nextcloud""",
   """checklists.itemForm.replaceImage""": """Remplacer""",
   """checklists.itemForm.removeImage""": """Supprimer""",
   """checklists.itemForm.imageQueuedOffline""":
@@ -9921,6 +10477,7 @@ Mot de passe : pantry-rocks""",
   """checklists.allDone""": """Tout est fait 🎉""",
   """checklists.hideProgressHero""": """Masquer la carte de progression""",
   """checklists.sortTooltip""": """Trier""",
+  """checklists.estimatedTotal""": """Total estimé :""",
   """checklists.uncheckAll""": """Tout décocher""",
   """checklists.uncheckAllConfirm""": """Décocher tous les articles ?""",
   """checklists.uncheckAllConfirmBody""":
@@ -10032,6 +10589,8 @@ Mot de passe : pantry-rocks""",
   """checklists.compose.multiple""": """Plusieurs""",
   """checklists.compose.multipleHint""":
       """Séparer les éléments par des retours à la ligne""",
+  """checklists.compose.suggested""": """Suggéré""",
+  """checklists.compose.dropSuggestion""": """Retirer la suggestion""",
   """checklists.price.label""": """Prix""",
   """checklists.price.set""": """Fixe""",
   """checklists.price.range""": """Plage""",
@@ -10139,6 +10698,8 @@ Mot de passe : pantry-rocks""",
       """Inventaire déplacé vers la corbeille""",
   """listKinds.inventory.listArchived""": """Inventaire archivé""",
   """listKinds.inventory.listUnarchived""": """Inventaire désarchivé""",
+  """listKinds.inventory.allTitle""": """Tous les inventaires""",
+  """listKinds.inventory.allSubtitle""": """Éléments de tous les inventaires""",
   """listKinds.template.title""": """Modèles""",
   """listKinds.template.name""": """Modèle""",
   """listKinds.template.newList""": """Nouveau modèle""",
@@ -10178,6 +10739,10 @@ Mot de passe : pantry-rocks""",
   """templates.suggestInPlaceholder""": """Aucune liste""",
   """templates.suggestInHint""":
       """La saisie d'un nouvel article dans ces listes suggère les articles correspondants de ce modèle. Sélectionner « Toutes les listes » inclut aussi les listes créées par la suite.""",
+  """templates.learnItems""":
+      """Ajouter automatiquement les nouveaux articles des listes associées""",
+  """templates.learnItemsHint""":
+      """Un article ajouté dans ces listes est copié dans ce modèle, sauf si un modèle associé à cette liste contient déjà un article du même nom.""",
   """templates.attachFailed""":
       """Impossible d'enregistrer les modèles associés""",
   """templates.fillLabel""":
@@ -10318,6 +10883,9 @@ Mot de passe : pantry-rocks""",
   """stock.links.autoHintOff""":
       """Cet article est seulement signalé ici quand il est bas.""",
   """stock.links.linkToItem""": """Lier à un article …""",
+  """stock.links.addToList""": """Ajouter à une liste de courses …""",
+  """stock.links.addToListTitle""": """L’ajouter à quelle liste ?""",
+  """stock.links.addToListFailed""": """Impossible de l’ajouter à la liste""",
   """stock.links.pickerTitle""": """Lier à un article de liste""",
   """stock.links.pickerField""": """Article de liste""",
   """stock.links.pickerSearch""": """Rechercher des articles …""",
@@ -10368,6 +10936,40 @@ Mot de passe : pantry-rocks""",
       """Aucune liste disponible pour l'importation.""",
   """notesWall.syncedFileMissing""":
       """Le fichier synchronisé est introuvable""",
+  """notesWall.startFileSync""": """Synchroniser avec un fichier""",
+  """notesWall.stopFileSync""":
+      """Arrêter la synchronisation avec le fichier""",
+  """notesWall.importFromNextcloud""": """Importer depuis Nextcloud""",
+  """notesWall.fileSyncStopped""":
+      """Synchronisation avec le fichier arrêtée""",
+  """notesWall.startFileSyncFailed""":
+      """Impossible de démarrer la synchronisation avec un fichier.""",
+  """notesWall.stopFileSyncFailed""":
+      """Impossible d'arrêter la synchronisation avec le fichier.""",
+  """notesWall.importFromFileFailed""": """Impossible d'importer le fichier.""",
+  """notesWall.stopFileSyncConfirm""":
+      """Arrêter la synchronisation avec le fichier ?""",
+  """notesWall.stopFileSyncConfirmBody""":
+      """La note et le fichier gardent leur contenu actuel, mais les modifications de l'un n'atteindront plus l'autre.""",
+  """notesWall.filePicker.chooseFolder""": """Choisir un dossier""",
+  """notesWall.filePicker.chooseFile""": """Choisir un fichier""",
+  """notesWall.filePicker.chooseThisFolder""": """Choisir ce dossier""",
+  """notesWall.filePicker.root""": """Fichiers""",
+  """notesWall.filePicker.emptyFolder""": """Ce dossier est vide.""",
+  """notesWall.filePicker.noTextFiles""":
+      """Aucun fichier texte dans ce dossier.""",
+  """notesWall.filePicker.failedToLoad""":
+      """Impossible d'ouvrir ce dossier.""",
+  """notesWall.filePicker.folderReadOnly""":
+      """Vous ne pouvez pas ajouter de fichiers à ce dossier.""",
+  """notesWall.filePicker.chooseImage""": """Choisir une image""",
+  """notesWall.filePicker.noImages""": """Aucune image dans ce dossier.""",
+  """notesWall.filePicker.linkFile""": """Lier au fichier""",
+  """notesWall.filePicker.linkFileHint""":
+      """Affiche le fichier depuis votre Nextcloud. Il reste disponible si vous le renommez ou le déplacez.""",
+  """notesWall.filePicker.importCopy""": """Importer une copie""",
+  """notesWall.filePicker.importCopyHint""":
+      """Enregistre une copie distincte dans Pantry. Les modifications de l'original ne l'affectent pas.""",
   """notesWall.title""": """Titre""",
   """notesWall.content""": """Contenu""",
   """notesWall.color""": """Couleur""",
@@ -10379,6 +10981,8 @@ Mot de passe : pantry-rocks""",
   """photoBoard.noPhotos""": """Aucune photo pour le moment.""",
   """photoBoard.failedToLoad""": """Impossible de charger les photos.""",
   """photoBoard.uploadFailed""": """Impossible de télécharger la photo.""",
+  """photoBoard.attachFromFilesFailed""":
+      """Impossible d'ajouter ce fichier.""",
   """photoBoard.waitingForConnection""": """En attente d'une connexion""",
   """photoBoard.deleteFailed""": """Impossible de supprimer la photo.""",
   """photoBoard.deleteConfirm""": """Supprimer cette photo ?""",
@@ -10410,8 +11014,10 @@ Mot de passe : pantry-rocks""",
   """photoBoard.folderName""": """Nom du dossier""",
   """photoBoard.renameFolder""": """Renommer le dossier""",
   """photoBoard.caption""": """Légende""",
-  """photoBoard.addMenu.upload""": """Téléverser des photos""",
+  """photoBoard.addMenu.fromDevice""": """De l'appareil""",
+  """photoBoard.addMenu.fromComputer""": """De l'ordinateur""",
   """photoBoard.addMenu.camera""": """Prendre une photo""",
+  """photoBoard.addMenu.fromFiles""": """Depuis les fichiers Nextcloud""",
   """photoBoard.addMenu.newFolder""": """Nouveau dossier""",
   """photoBoard.sort.foldersFirst""": """Dossiers en premier""",
   """photoBoard.sort.newestFirst""": """Plus récents""",
@@ -10473,8 +11079,20 @@ Mot de passe : pantry-rocks""",
   """shopping.everythingInCart""": """Tout est dans le panier.""",
   """shopping.nothingToBuyHere""": """Rien à acheter ici.""",
   """shopping.checkFailed""": """Impossible de mettre à jour l'article.""",
+  """shopping.buyLess""": """Diminuer la quantité achetée""",
+  """shopping.buyMore""": """Augmenter la quantité achetée""",
+  """shopping.quantityFailed""":
+      """Impossible de modifier la quantité achetée.""",
   """shopping.loadItemsFailed""": """Impossible de charger les articles.""",
-  """shopping.tripFinishedByHousemate""": """Ces courses ont été terminées.""",
+  """shopping.tripEndedByHousemate""": """Ces courses sont terminées.""",
+  """shopping.cancelTrip""": """Annuler les courses""",
+  """shopping.cancelTripTitle""": """Annuler ces courses ?""",
+  """shopping.cancelTripBody""":
+      """Les courses prennent fin pour tous ceux qui y participent. Rien de ce qui a été coché pendant ces courses n'est coché sur vos listes, et aucun stock n'est modifié.""",
+  """shopping.keepShopping""": """Continuer les courses""",
+  """shopping.tripCancelled""": """Courses annulées""",
+  """shopping.tripAlreadyEnded""": """Ces courses étaient déjà terminées.""",
+  """shopping.cancelTripFailed""": """Impossible d'annuler les courses.""",
   """shopping.removeFromTrip""": """Retirer de la sortie""",
   """shopping.removedFromTrip""": """Retiré de cette sortie""",
   """shopping.undo""": """Annuler""",
@@ -10485,10 +11103,20 @@ Mot de passe : pantry-rocks""",
   """shopping.advanceTitle""": """Magasin suivant""",
   """shopping.actualPaid""": """Payé réel""",
   """shopping.grandTotal""": """Total général""",
+  """shopping.finishChecksOff""":
+      """Terminer les courses coche ces articles sur leurs listes.""",
   """shopping.anyStore""": """N'importe quel magasin""",
   """shopping.editTotalsTitle""": """Modifier les totaux des courses""",
   """shopping.editTotals""": """Modifier les totaux""",
   """shopping.doneEditing""": """Terminé""",
+  """shopping.putAwayTitle""": """Ranger""",
+  """shopping.putAwayHint""":
+      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""",
+  """shopping.putAwayFull""": """Plein""",
+  """shopping.putAwayRemove""": """Retirer de ce rangement""",
+  """shopping.putAwayAdd""": """Ajouter à un rangement …""",
+  """shopping.notPutAway""": """Non rangé""",
+  """shopping.unknownInventory""": """Inventaire inconnu""",
   """shopping.remindersTitle""": """Rappels""",
   """shopping.manageReminders""": """Gérer les rappels""",
   """shopping.reminderGroupStart""": """Au début""",
@@ -10520,6 +11148,23 @@ Mot de passe : pantry-rocks""",
   """shopping.deleteTripBody""":
       """Cette course et ses totaux seront définitivement supprimés de l'historique des courses. Cette action est irréversible.""",
   """shopping.deleteTripFailed""": """Impossible de supprimer la course.""",
+  """shopping.cancelledBadge""": """Annulées""",
+  """shopping.undoTrip""": """Défaire les courses""",
+  """shopping.undoTripTitle""": """Défaire ces courses ?""",
+  """shopping.undoTripBody""":
+      """Tout ce qui a été coché pendant ces courses retourne sur sa liste, et ce qu'elles ont ajouté à vos inventaires en est retiré. Les articles modifiés depuis restent tels quels.""",
+  """shopping.undoTripDone""": """Courses défaites""",
+  """shopping.undoTripConflict""":
+      """Ces courses ne peuvent plus être défaites""",
+  """shopping.undoTripFailed""": """Impossible de défaire les courses.""",
+  """shopping.undoSkippedTitle""":
+      """Certains articles sont restés tels quels""",
+  """shopping.undoSkippedBody""":
+      """Les courses ont été défaites, mais ces articles n'ont pas été rétablis :""",
+  """shopping.undoSkippedUnnamed""": """Un article""",
+  """shopping.undoSkippedChanged""": """il a été modifié après les courses""",
+  """shopping.undoSkippedGone""": """il a été supprimé""",
+  """shopping.undoneBadge""": """Défaites""",
   """shopping.loadFailed""":
       """Une erreur s'est produite. Veuillez réessayer.""",
   """shopping.uncategorized""": """Sans catégorie""",
@@ -10676,6 +11321,9 @@ Mot de passe : pantry-rocks""",
   """wear.sharedTrip""": """Sortie partagée""",
   """wear.leaveTripBody""": """La sortie continue pour les autres.""",
   """wear.leaveFailed""": """Impossible de quitter""",
+  """wear.cancelTripBody""":
+      """Fin pour tout le monde. Rien de coché n'arrive sur vos listes.""",
+  """wear.cancelFailed""": """Impossible d'annuler""",
   """wear.notBilled""": """Non renseigné""",
   """wear.currency""": """Devise""",
   """wear.notANumber""": """Chiffres uniquement""",

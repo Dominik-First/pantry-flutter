@@ -3,6 +3,13 @@
 /// the link endpoints after the item's own fields.
 const stockLinkTargetKey = 'stockLinkTarget';
 
+/// A [SyncOpKind.setImage] body key naming one of the caller's Nextcloud files
+/// to attach, in place of bytes parked in the pending upload store.
+const itemImageFileIdKey = 'fileId';
+
+/// The [FileAttachMode] name of an [itemImageFileIdKey] attach.
+const itemImageModeKey = 'mode';
+
 enum SyncEntity {
   checklistList,
   checklistItem,
@@ -14,7 +21,8 @@ enum SyncEntity {
   /// document: it ticks a single markdown task line, carrying
   /// `{ordinal, text, checked}` — the line, what it read, and the state it
   /// must end in. Absolute rather than a flip, so an op landing after someone
-  /// else set the same state converges instead of undoing them.
+  /// else set the same state converges instead of undoing them. An optional
+  /// `sink: true` also moves the line past its siblings of the other state.
   note,
   customField,
 

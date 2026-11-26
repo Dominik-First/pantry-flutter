@@ -3,11 +3,12 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart'
-    show AppLifecycleListener, AppLifecycleState;
+    show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart' as models;
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/custom_field.dart';
+import 'package:pantry_core/models/file_attach.dart';
 import 'package:pantry_core/models/house.dart';
 import 'package:pantry_core/models/item_defaults.dart';
 import 'package:pantry_core/models/label.dart' as models;
@@ -16,17 +17,20 @@ import 'package:pantry_core/models/list_recurrence.dart';
 import 'package:pantry_core/models/list_template.dart';
 import 'package:pantry_core/models/member.dart';
 import 'package:pantry_core/models/stock.dart';
+import 'package:pantry_core/models/suggestion_rejected.dart';
 import 'package:pantry_core/models/store.dart' as models;
 import 'package:pantry_core/services/api_client.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/category_service.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/custom_field_service.dart';
+import 'package:pantry_core/services/item_memory_service.dart';
 import 'package:pantry_core/services/label_service.dart';
 import 'package:pantry_core/services/pending_upload_store.dart';
 import 'package:pantry_core/services/store_service.dart';
 import 'package:pantry_core/services/house_service.dart';
 import 'package:pantry/services/image_cache_service.dart';
+import 'package:pantry/services/list_link_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -57,7 +61,33 @@ class ChecklistsController extends ChangeNotifier {
   /// controller behaves normally before the view assigns real permissions.
   HousePermissions permissions = HousePermissions.unrestricted;
 
-  ChecklistsController({required this.houseId}) {
+  /// The one kind a section shows, for the Inventories tab; null for the
+  /// lists section, which switches between every kind but [excludedKinds].
+  final ListKind? section;
+
+  /// Kinds the lists section leaves out because they have a tab of their own.
+  /// Assigned by the view; a kind whose tab is hidden comes back here so its
+  /// lists stay reachable.
+  Set<ListKind> _excludedKinds = const {};
+  Set<ListKind> get excludedKinds => _excludedKinds;
+  set excludedKinds(Set<ListKind> kinds) {
+    if (setEquals(kinds, _excludedKinds)) return;
+    _excludedKinds = kinds;
+    if (!shownKinds.contains(kind)) {
+      unawaited(selectKind(ListKind.checklist));
+    } else {
+      notifyListeners();
+    }
+  }
+
+  /// The kinds this view opens, in switcher order.
+  List<ListKind> get shownKinds => [
+    for (final k in ListKind.values)
+      if (section == null ? !_excludedKinds.contains(k) : k == section) k,
+  ];
+
+  ChecklistsController({required this.houseId, this.section}) {
+    if (section != null) _kind = section!;
     _appliedSub = SyncManager.instance.onApplied.listen(_onSyncApplied);
     _skippedSub = SyncManager.instance.onSkipped.listen(_onSyncSkipped);
     _reconnectSub = SyncManager.instance.onReconnect.listen(_onReconnect);
@@ -76,8 +106,18 @@ class ChecklistsController extends ChangeNotifier {
 
   late final AppLifecycleListener _lifecycle;
 
-  /// True when the synthetic "All lists" entry is selected.
-  bool get isMetaMode => _currentList?.id == kAllListsId;
+  /// True when a synthetic "All lists" or "All inventories" entry is selected.
+  bool get isMetaMode => isAllListsId(_currentList?.id);
+
+  /// Whether [kind]'s section offers an "All" view, which needs at least two
+  /// lists to gather.
+  bool hasAllView(ListKind kind) =>
+      switch (kind) {
+        ListKind.checklist => ServerFeature.checklistAllView,
+        ListKind.inventory => ServerFeature.inventoryAllView,
+        ListKind.template => false,
+      } &&
+      listsOfKind(kind).length >= 2;
 
   /// Whether the current concrete list permits item writes. A view-only shared
   /// list is read-only; everything else is writable (and the granular house
@@ -240,9 +280,25 @@ class ChecklistsController extends ChangeNotifier {
   /// Whether the open section's items are checked off, recur and shop.
   bool get isChecklistKind => kind.isChecklist;
 
-  /// Opens [kind]'s section on its first list, or on its empty state.
+  /// The list this view reopens on: the lists section's `selectedListId`, or
+  /// the Inventories tab's own.
+  int? get _savedListId => section == ListKind.inventory
+      ? _checklistService.selectedInventoryId
+      : _checklistService.selectedListId;
+
+  set _savedListId(int? id) {
+    if (section == ListKind.inventory) {
+      _checklistService.selectedInventoryId = id;
+    } else {
+      _checklistService.selectedListId = id;
+    }
+  }
+
+  /// Opens [kind]'s section on its first list, or on its empty state. A view
+  /// pinned to one [section] stays on it.
   Future<void> selectKind(ListKind kind) async {
     if (kind == this.kind) return;
+    if (!shownKinds.contains(kind)) return;
     final first = sortedListsOfKind(kind).firstOrNull;
     if (first != null) {
       await selectList(first);
@@ -250,7 +306,7 @@ class ChecklistsController extends ChangeNotifier {
     }
     _kind = kind;
     _currentList = null;
-    _checklistService.selectedListId = null;
+    _savedListId = null;
     _items = [];
     _isLoading = false;
     _isRefreshing = false;
@@ -288,6 +344,18 @@ class ChecklistsController extends ChangeNotifier {
     ];
   }
 
+  /// Categories valid for every one of [items]: their list's when they all
+  /// share one, otherwise only the globals. The batch endpoints don't check
+  /// scope, so this is the only guard against a category from another list.
+  List<models.Category> categoriesForItems(Iterable<ListItem> items) =>
+      categoriesForList(_sharedListId(items));
+
+  /// The one list every item in [items] is on, or null when they span lists.
+  static int? _sharedListId(Iterable<ListItem> items) {
+    final ids = {for (final i in items) i.listId};
+    return ids.length == 1 ? ids.single : null;
+  }
+
   Map<int, models.Store> _stores = {};
   Map<int, models.Store> get stores => _stores;
 
@@ -319,6 +387,10 @@ class ChecklistsController extends ChangeNotifier {
         if (l.listId == null || (listId != null && l.listId == listId)) l,
     ];
   }
+
+  /// Labels valid for every one of [items]. Mirrors [categoriesForItems].
+  List<models.Label> labelsForItems(Iterable<ListItem> items) =>
+      labelsForList(_sharedListId(items));
 
   /// Resolve an item's `labelIds` to the labels that still exist, in sort
   /// order. Ids whose label was deleted are silently dropped.
@@ -533,7 +605,9 @@ class ChecklistsController extends ChangeNotifier {
         : list.copyWith(hideProgressHero: hidden);
   }
 
-  Future<void> load() async {
+  /// [rewarm] false leaves the other lists' offline copies alone unless the
+  /// last warm-up is [_warmInterval] old or never finished.
+  Future<void> load({bool rewarm = true}) async {
     _error = null;
 
     _restoreFromCache();
@@ -560,6 +634,8 @@ class ChecklistsController extends ChangeNotifier {
 
       final cats = results[1] as List<models.Category>;
       _categories = {for (final c in cats) c.id: c};
+
+      unawaited(ItemMemoryService.instance.refresh(houseId));
 
       // Stores are gated on the `stores` capability and fetched non-fatally so
       // a server without the feature (404) doesn't break the whole load.
@@ -641,19 +717,24 @@ class ChecklistsController extends ChangeNotifier {
         // wrote `selectedListId` out-of-band) over the list currently shown;
         // during normal use the two are identical since `selectList` keeps
         // `selectedListId` in sync.
-        final targetId = _checklistService.selectedListId ?? _currentList?.id;
-        if (targetId == kAllListsId && ServerFeature.checklistAllView) {
+        final targetId = _savedListId ?? _currentList?.id;
+        final allView = _allViewFor(targetId);
+        if (allView != null) {
           // Stay on the meta view — falling back to `_lists.first` would
           // flicker the per-list view in between refreshes.
-          await selectList(allListsSentinel(houseId));
+          await selectList(allView);
         } else {
-          if (!ServerFeature.listKinds) _kind = ListKind.checklist;
+          if (!ServerFeature.listKinds || !shownKinds.contains(_kind)) {
+            _kind = ListKind.checklist;
+          }
           final target =
-              _lists.where((l) => l.id == targetId).firstOrNull ??
+              _lists
+                  .where((l) => l.id == targetId && _inSection(l))
+                  .firstOrNull ??
               sortedListsOfKind(_kind).firstOrNull ??
               // An emptied template or inventory section stays open on its
               // empty state.
-              (_kind.isChecklist ? _lists.first : null);
+              (_kind.isChecklist ? _lists.where(_inSection).firstOrNull : null);
           if (target != null) {
             await selectList(target);
           } else {
@@ -673,12 +754,7 @@ class ChecklistsController extends ChangeNotifier {
       // infinite spinner. Fire-and-forget; never blocks the UI. Once every
       // list's items are cached, sweep their images (plus any cached photos)
       // into the offline image store.
-      unawaited(
-        _precacheListItems().then((_) {
-          if (_disposed) return;
-          unawaited(ImageCacheService.instance.sweepHouse(houseId));
-        }),
-      );
+      if (rewarm || _warmDue) unawaited(_warmOtherLists());
     } catch (e) {
       debugPrint('[ChecklistsController] Failed to load: $e');
       if (_lists.isEmpty) {
@@ -689,24 +765,56 @@ class ChecklistsController extends ChangeNotifier {
     }
   }
 
+  /// When the warm-up of the other lists last ran to completion.
+  DateTime? _warmedAt;
+  bool _warming = false;
+
+  /// How long a completed warm-up stands before a [poll] repeats it. Every
+  /// list costs two requests and the server can't say which lists changed, so
+  /// re-warming on every poll tick would re-download the whole house each
+  /// time while only the list on screen is being looked at.
+  static const _warmInterval = Duration(minutes: 10);
+
+  bool get _warmDue {
+    final at = _warmedAt;
+    return at == null || DateTime.now().difference(at) >= _warmInterval;
+  }
+
+  Future<void> _warmOtherLists() async {
+    if (_warming) return;
+    _warming = true;
+    try {
+      if (!await _precacheListItems()) return;
+      _warmedAt = DateTime.now();
+      if (_disposed || _backgrounded) return;
+      unawaited(ImageCacheService.instance.sweepHouse(houseId));
+    } finally {
+      _warming = false;
+    }
+  }
+
   /// Best-effort fetch + cache of items for every list the user isn't
   /// currently viewing, so they're available offline. Skips
   /// optimistic (temp-id) lists and any list with a pending op — caching a
   /// server snapshot there would clobber the un-acked optimistic change. A
   /// per-list fetch failure is skipped (a transient error on one list must not
   /// starve the rest), but going offline stops the pass immediately since every
-  /// remaining fetch would just wait out the request timeout.
-  Future<void> _precacheListItems() async {
-    if (!_sync.isOnline) return;
+  /// remaining fetch would just wait out the request timeout. So does leaving
+  /// the foreground.
+  ///
+  /// False when the pass was cut short that way, so it isn't counted as a
+  /// completed warm-up.
+  Future<bool> _precacheListItems() async {
+    if (!_sync.isOnline || _backgrounded) return false;
     // `null` means a house-scoped batch op is queued whose affected lists we
     // can't resolve — stay conservative and skip the warm-up entirely.
     final pendingLists = _sync.pendingListIds(houseId);
-    if (pendingLists == null) return;
+    if (pendingLists == null) return false;
     final currentId = _currentList?.id;
     for (final list in _lists) {
-      if (list.id == currentId || list.id < 0) continue;
+      if (list.id == currentId || list.id < 0 || !_inSection(list)) continue;
       if (pendingLists.contains(list.id)) continue;
-      if (!_sync.isOnline) return;
+      if (!_sync.isOnline || _backgrounded) return false;
       try {
         final sort =
             await _fetchListItemSort(list.id) ??
@@ -722,44 +830,75 @@ class ChecklistsController extends ChangeNotifier {
         _checklistService.cacheItems(list.id, items);
       } on OfflineException {
         // Lost connectivity mid-pass — the rest would only time out.
-        return;
+        return false;
       } catch (e) {
         debugPrint('[ChecklistsController] Pre-cache failed (${list.id}): $e');
       }
     }
 
-    // Warm the All-lists aggregate too, so it opens offline like any list. The
-    // snapshot spans every list, so only cache it when nothing is pending —
-    // otherwise it would predate an un-acked optimistic change. Skipped when
-    // the aggregate is the current view (already fetched above) or the server
-    // doesn't offer it.
-    if (currentId == kAllListsId ||
-        !ServerFeature.checklistAllView ||
-        !_sync.isOnline ||
-        pendingLists.isNotEmpty) {
-      return;
-    }
-    try {
-      final sort =
-          await _fetchListItemSort(kAllListsId) ??
-          _checklistService.cachedItemSort(houseId, kAllListsId);
-      final all = await _checklistService.getHouseItems(
-        houseId,
-        sortBy: ChecklistsControllerSort._allListsSort(sort),
-      );
-      if (_sync.pendingListIds(houseId)?.isEmpty ?? false) {
-        _checklistService.cacheItems(kAllListsId, all);
+    // Warm the "All" aggregates too, so they open offline like any list. A
+    // snapshot spans every list of its kind, so only cache it when nothing is
+    // pending — otherwise it would predate an un-acked optimistic change.
+    // Skipped for the aggregate that is the current view (already fetched
+    // above) and for one the server doesn't offer.
+    for (final kind in const [ListKind.checklist, ListKind.inventory]) {
+      final allId = allListsIdOf(kind)!;
+      if (currentId == allId || _allViewFor(allId) == null) continue;
+      if (!_sync.isOnline || _backgrounded) return false;
+      if (pendingLists.isNotEmpty) return true;
+      try {
+        final sort =
+            await _fetchListItemSort(allId) ??
+            _checklistService.cachedItemSort(houseId, allId);
+        final all = await _checklistService.getHouseItems(
+          houseId,
+          sortBy: ChecklistsControllerSort._allListsSort(sort),
+          kind: kind,
+        );
+        if (_sync.pendingListIds(houseId)?.isEmpty ?? false) {
+          _checklistService.cacheItems(allId, all);
+        }
+      } on OfflineException {
+        return false;
+      } catch (e) {
+        debugPrint('[ChecklistsController] Pre-cache ($allId) failed: $e');
       }
-    } on OfflineException {
-      return;
-    } catch (e) {
-      debugPrint('[ChecklistsController] Pre-cache (all-lists) failed: $e');
     }
+    return true;
   }
+
+  /// Android aborts a backgrounded app's sockets ("Software caused connection
+  /// abort"), so a warm-up still running then fails mid-request and flips the
+  /// whole app offline until the next request lands.
+  bool get _backgrounded => switch (WidgetsBinding.instance.lifecycleState) {
+    AppLifecycleState.hidden ||
+    AppLifecycleState.paused ||
+    AppLifecycleState.detached => true,
+    _ => false,
+  };
+
+  /// The "All" sentinel [id] names, when the server offers that view and it
+  /// belongs in this section.
+  ChecklistList? _allViewFor(int? id) {
+    final view = switch (id) {
+      kAllListsId when ServerFeature.checklistAllView => allListsSentinel(
+        houseId,
+      ),
+      kAllInventoriesId when ServerFeature.inventoryAllView => allListsSentinel(
+        houseId,
+        kind: ListKind.inventory,
+      ),
+      _ => null,
+    };
+    return view != null && _inSection(view) ? view : null;
+  }
+
+  /// Whether [list] may be opened here: one of [shownKinds].
+  bool _inSection(ChecklistList list) => shownKinds.contains(list.kind);
 
   void _restoreFromCache() {
     final cache = _checklistService.cache;
-    final shownListId = _currentList?.id ?? _checklistService.selectedListId;
+    final shownListId = _currentList?.id ?? _savedListId;
     // Fall back to the legacy global key for installs that cached prefs
     // before they were scoped per-house. First scoped write overwrites it.
     _sortBy = shownListId != null
@@ -821,29 +960,33 @@ class ChecklistsController extends ChangeNotifier {
     if (cachedLists != null && _lists.isEmpty) {
       _lists = _applyLocalListPrefs(cachedLists);
       if (_lists.isNotEmpty) {
-        final savedId = _checklistService.selectedListId;
-        if (savedId == kAllListsId && ServerFeature.checklistAllView) {
-          _currentList = allListsSentinel(houseId);
-          _sortBy = _checklistService.cachedItemSort(houseId, kAllListsId);
-          // The aggregate has its own cache slot (kAllListsId), so the
-          // All-lists view restores offline just like a concrete list.
-          _items = _checklistService.getCachedItems(kAllListsId) ?? const [];
+        final savedId = _savedListId;
+        final allView = _allViewFor(savedId);
+        if (allView != null) {
+          _currentList = allView;
+          _sortBy = _checklistService.cachedItemSort(houseId, allView.id);
+          // Each aggregate has its own cache slot (its sentinel id), so an
+          // "All" view restores offline just like a concrete list.
+          _items = _checklistService.getCachedItems(allView.id) ?? const [];
           _isLoading = false;
           notifyListeners();
         } else {
-          _currentList =
-              (savedId != null
-                  ? _lists.cast<ChecklistList?>().firstWhere(
-                      (l) => l!.id == savedId,
-                      orElse: () => null,
-                    )
-                  : null) ??
-              _lists.first;
-          _sortBy = _checklistService.cachedItemSort(houseId, _currentList!.id);
-          _items =
-              _checklistService.getCachedItems(_currentList!.id) ?? const [];
-          _isLoading = false;
-          notifyListeners();
+          final shown =
+              _lists
+                  .where((l) => l.id == savedId && _inSection(l))
+                  .firstOrNull ??
+              (section == null
+                  ? _lists.where(_inSection).firstOrNull
+                  : sortedListsOfKind(section!).firstOrNull);
+          // A pinned section with none of its lists yet opens on its empty
+          // state.
+          if (shown != null) {
+            _currentList = shown;
+            _sortBy = _checklistService.cachedItemSort(houseId, shown.id);
+            _items = _checklistService.getCachedItems(shown.id) ?? const [];
+            _isLoading = false;
+            notifyListeners();
+          }
         }
       }
     }
@@ -858,6 +1001,16 @@ class ChecklistsController extends ChangeNotifier {
     ChecklistList list, {
     bool refreshInPlace = false,
   }) async {
+    // A list of a kind with its own tab (a copy made as an inventory) opens
+    // there; the home view routes the link by the list's kind.
+    if (!_inSection(list)) {
+      _checklistService.rememberKinds([list]);
+      ListLinkService.instance.pending.value = ListLink(
+        listId: list.id,
+        houseId: houseId,
+      );
+      return;
+    }
     final previousListId = _currentList?.id;
     if (previousListId != list.id) {
       _sendAllStagedStock();
@@ -866,7 +1019,7 @@ class ChecklistsController extends ChangeNotifier {
     }
     _currentList = list;
     _kind = list.kind;
-    _checklistService.selectedListId = list.id;
+    _savedListId = list.id;
     if (ServerFeature.listItemSort) {
       _sortBy = _checklistService.cachedItemSort(houseId, list.id);
     }
@@ -877,7 +1030,7 @@ class ChecklistsController extends ChangeNotifier {
       _isRefreshing = false;
       notifyListeners();
       // Meta view has no trash/archive of its own — exit the soft view silently.
-      if (list.id == kAllListsId) {
+      if (isAllListsId(list.id)) {
         _isTrashMode = false;
         _isArchiveMode = false;
         _isLoading = false;
@@ -891,21 +1044,22 @@ class ChecklistsController extends ChangeNotifier {
       }
     }
 
-    if (list.id == kAllListsId) {
-      // The aggregate is cached under the sentinel id so the All-lists view
-      // opens with data while offline instead of an infinite spinner or an
-      // empty state. Show it first, then refresh in place.
-      final cachedAll = _checklistService.getCachedItems(kAllListsId);
+    if (isAllListsId(list.id)) {
+      // The aggregate is cached under the sentinel id so the "All" view opens
+      // with data while offline instead of an infinite spinner or an empty
+      // state. Show it first, then refresh in place.
+      final cachedAll = _checklistService.getCachedItems(list.id);
       if (cachedAll != null) {
         _items = cachedAll;
         _error = null;
         _isLoading = false;
         _isRefreshing = refreshInPlace;
         notifyListeners();
-      } else if (_items.isEmpty) {
-        // On the first entry we have no prior items; subsequent refreshes keep
-        // the previous list visible so the user sees an in-place swap rather
+      } else if (_items.isEmpty || previousListId != list.id) {
+        // On the first entry we have no items of this view; subsequent
+        // refreshes keep them visible so the user sees an in-place swap rather
         // than an empty-state flash.
+        _items = [];
         _isLoading = true;
         _isRefreshing = false;
         notifyListeners();
@@ -915,7 +1069,7 @@ class ChecklistsController extends ChangeNotifier {
       }
       try {
         final fresh = await _fetchItemsInListSort(list);
-        if (_currentList?.id == kAllListsId && !isSoftView) {
+        if (_currentList?.id == list.id && !isSoftView) {
           _items = _overlayPending(fresh);
           _error = null;
           _cacheVisibleItems();
@@ -925,7 +1079,7 @@ class ChecklistsController extends ChangeNotifier {
         }
       } catch (e) {
         debugPrint('[ChecklistsController] Failed to load house items: $e');
-        if (_currentList?.id == kAllListsId) {
+        if (_currentList?.id == list.id) {
           if (_items.isEmpty) _error = m.checklists.failedToLoadItems;
           _isLoading = false;
           _isRefreshing = false;
@@ -955,6 +1109,16 @@ class ChecklistsController extends ChangeNotifier {
       _isLoading = true;
       _isRefreshing = false;
       notifyListeners();
+    }
+
+    // A list whose create hasn't reached the server has nothing there to
+    // fetch; asking would 404 and leave it showing an error once it syncs.
+    if (list.id < 0) {
+      _error = null;
+      _isLoading = false;
+      _isRefreshing = false;
+      notifyListeners();
+      return;
     }
 
     try {
@@ -1150,6 +1314,14 @@ class ChecklistsController extends ChangeNotifier {
     await load();
   }
 
+  /// [refresh] for what nobody asked for — the auto-refresh tick and coming
+  /// back to the app — which keeps what's on screen current without
+  /// re-downloading every other list each time.
+  Future<void> poll() async {
+    _resetTemplateSuggestions();
+    await load(rewarm: false);
+  }
+
   /// Silently re-fetches the current soft view's items in place. Unlike
   /// [selectList]'s soft-view path, it leaves the existing rows on screen while
   /// the new snapshot loads (no empty flash, no spinner), so background polling
@@ -1158,7 +1330,7 @@ class ChecklistsController extends ChangeNotifier {
   Future<void> refreshSoftView() async {
     if (!isSoftView) return;
     final list = _currentList;
-    if (list == null || list.id == kAllListsId) return;
+    if (list == null || isAllListsId(list.id)) return;
     if (_isArchiveMode) {
       await _loadArchiveItems(list);
     } else {
@@ -1167,12 +1339,12 @@ class ChecklistsController extends ChangeNotifier {
   }
 
   /// Persist the current `_items` snapshot to the cache slot backing the
-  /// active view: the concrete list's slot, or the shared All-lists aggregate
-  /// slot ([kAllListsId]) in meta mode. Routing every item-cache write through
-  /// here keeps the All-lists view — and optimistic edits made from it —
-  /// available offline alongside the per-list caches.
+  /// active view: the concrete list's slot, or the aggregate slot (the
+  /// sentinel id) in meta mode. Routing every item-cache write through here
+  /// keeps the "All" views — and optimistic edits made from them — available
+  /// offline alongside the per-list caches.
   void _cacheVisibleItems([int? listId]) {
-    final key = isMetaMode ? kAllListsId : (listId ?? _currentList?.id);
+    final key = isMetaMode ? _currentList!.id : (listId ?? _currentList?.id);
     if (key == null) return;
     _checklistService.cacheItems(key, List.of(_items));
     _recountNeedsRestock();
@@ -1229,8 +1401,8 @@ class ChecklistsController extends ChangeNotifier {
             _checklistService.rebindItemSort(houseId, tempId, entity.id);
             // The next load reopens the persisted selection; left on the
             // temp id, it would find no such list and fall back to the first.
-            if (_checklistService.selectedListId == tempId) {
-              _checklistService.selectedListId = entity.id;
+            if (_savedListId == tempId) {
+              _savedListId = entity.id;
             }
             final i = _lists.indexWhere((l) => l.id == tempId);
             if (i != -1) {

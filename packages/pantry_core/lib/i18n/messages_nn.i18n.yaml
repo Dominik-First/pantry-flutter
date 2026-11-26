@@ -254,6 +254,14 @@ onboarding:
   templateMockTyped: "Mj"
   templateMockFirst: "Mjølk"
   templateMockSecond: "Mjøl"
+  smartInputTitle: "Skriv det slik du seier det"
+  smartInputBody: 'Skriv "2 L mjølk", så fyller Pantry inn mengda og føreslår ein kategori ut frå kva hushaldet ditt valde for varen før. Det du skriv eller vel sjølv, går alltid føre.'
+  smartInputHow(String settings, String section, String toggle): "Fjern eit forslag du ikkje vil ha med ✕-en. For å slutte med forslag heilt, slå av ${toggle} under ${settings} → ${section}."
+  smartInputMockTyped: "2 L mjølk"
+  smartInputMockName: "mjølk"
+  smartInputMockAmount: "2 L"
+  smartInputMockCategory: "Meieri"
+  smartInputMemoryNote(String version): "* Kategoriforslag krev Pantry for Nextcloud v${version}+"
   dev:
     showOnboarding: Vis oppstartshjelp
     pickLastSeenTitle: Førehandsvis kva som er nytt
@@ -300,7 +308,9 @@ settings:
   interfaceListsSection: Lister
   interfaceItemActionsSection: Handlingar på oppføringar
   interfaceAddingSection: Leggja til oppføringar
+  interfaceNotesSection: Notat
   interfaceBarcodeSection:
+  interfaceShoppingSection: "Handel"
   defaultItemTapAction: Standardhandling for rad
   defaultItemTapActionBody: "Kva som skjer når du trykkar på ei rad."
   itemTapActionNames:
@@ -355,6 +365,10 @@ settings:
   truncateItemNamesBody:
     Hald kvart oppføringsnamn på ei enkelt linje, som sluttar med
     ellipse. Når slått av, bryt lange namn over fleire linjer.
+  notesCheckedToBottom: Flytt avkryssa punkt nedst
+  notesCheckedToBottomBody: "Når du kryssar av eit punkt i ei sjekkliste i eit notat, blir det flytt under dei som ikkje er kryssa av. Fjernar du krysset, flyttar det seg opp att."
+  keepScreenOnWhileShopping: "Hald skjermen på under handelen"
+  keepScreenOnWhileShoppingBody: "Skjermen slår seg ikkje av av seg sjølv under ein handel. Av/på-knappen slår han framleis av."
   itemDescription: Skildring på oppføringar
   itemDescriptionBody:
     Kvar skildringa til ei oppføring blir vist i linja hennar. Ei
@@ -373,6 +387,8 @@ settings:
     never: Aldri bruk igjen
   suggestArchivedItems: Føreslå arkiverte oppføringar
   suggestArchivedItemsBody:
+  smartItemInput: Smart innskriving
+  smartItemInputBody: Les mengder som «2 L mjølk» medan du skriv, og føreslå kategorien og mengda som vart brukt før.
   barcodeFillName:
   barcodeFillNameBody:
   barcodeFillCategory:
@@ -506,6 +522,7 @@ categories:
     kan ikkje angrast."
   list: Liste
   globalList: Alle lister (global)
+  nameTaken: "Det finst alt ein kategori med dette namnet"
   sort:
     nameAZ: "Namn A-Z"
     nameZA: "Namn Z-A"
@@ -582,6 +599,8 @@ customFields:
 stores:
   manageTitle: Behandle butikkar
   noStores: Ingen butikkar enno.
+  count(int count): "${_plural(count, one: '1 butikk', many: '$count butikkar')}"
+  itemStoresTitle: Butikkar
   editTitle: Rediger butikk
   addTitle: Ny butikk
   name: Namn
@@ -696,6 +715,8 @@ checklists:
     storesTitle: Vel butikkar
     labelsTitle: Vel etikettar
     clearCategory: Ingen kategori
+    noSharedCategories: "Dei valde oppføringane er på ulike lister som ikkje har felles kategoriar."
+    noSharedLabels: "Dei valde oppføringane er på ulike lister som ikkje har felles etikettar."
     move: Flytt
     copy: Kopier
     category: Kategori
@@ -867,7 +888,9 @@ checklists:
     image: Bilete
     addImage: Legg til bilete
     takePhoto: Ta bilete
-    chooseImage: Vel bilete
+    fromDevice: "Frå eininga"
+    fromComputer: "Frå datamaskina"
+    fromNextcloud: "Frå Nextcloud"
     replaceImage: Erstatt
     removeImage: Fjern
     imageQueuedOffline: Inga tilkopling — biletet blir lagt ved når du er tilkopla att.
@@ -899,6 +922,7 @@ checklists:
   hideProgressHero: Sjul framgangskort
   sortTooltip: Sorter
   doneCount(int count): Fullført · $count
+  estimatedTotal: "Estimert sum:"
   uncheckAll: "Fjern alle avkryssingar"
   uncheckAllConfirm: "Fjerne avkryssing på alle oppføringar?"
   uncheckAllConfirmBody: "Alle avkryssa oppføringar i denne lista blir sende tilbake til den aktive lista."
@@ -1007,6 +1031,8 @@ checklists:
     pickTargetList: Vel ei liste
     multiple: Fleire
     multipleHint: Skil ulike oppføringar ved å lage ei ny linje
+    suggested: Føreslått
+    dropSuggestion: Fjern forslaget
   price:
     label: Pris
     set: Fast
@@ -1117,6 +1143,8 @@ listKinds:
     listMovedToTrash: Lagerliste flytta til papirkorga
     listArchived: Lagerliste arkivert
     listUnarchived: Lagerliste henta ut av arkivet
+    allTitle: "Alle lagerlister"
+    allSubtitle: "Oppføringar frå alle lagerlister"
   template:
     title: Malar
     name: Mal
@@ -1152,6 +1180,8 @@ templates:
   everyList: Alle lister
   suggestInPlaceholder: Ingen lister
   suggestInHint: Når du skriv inn ei ny oppføring i desse listene, får du forslag om samsvarande oppføringar frå denne malen. Vel du «Alle lister», kjem òg lister som vert oppretta seinare med.
+  learnItems: Legg automatisk til nye oppføringar frå tilknytte lister
+  learnItemsHint: Ei oppføring som vert lagd til i desse listene, vert kopiert til denne malen, med mindre ein mal som er knytt til den lista, alt har ei oppføring med same namn.
   listWithKind(String list, String kind): "$list ($kind)"
   attachFailed: Klarte ikkje lagre dei tilknytte malane
   fillLabel: Fyll maloppføringar frå desse standardverdiane
@@ -1319,6 +1349,9 @@ stock:
     autoHintNoChecklist: Vel ei sjekkliste for påfylling i innstillingane for lagerlista for å finne eller leggje til denne oppføringa der.
     autoHintOff: Denne oppføringa blir berre merkt her når det blir lite av ho.
     linkToItem: Kople til ei oppføring …
+    addToList: "Legg til i ei handleliste …"
+    addToListTitle: "Kva liste skal ho i?"
+    addToListFailed: "Kunne ikkje leggje til i lista"
     pickerTitle: Kople til ei oppføring på ei sjekkliste
     pickerField: Oppføring på sjekkliste
     pickerSearch: Søk i oppføringar på sjekklister …
@@ -1399,6 +1432,32 @@ notesWall:
   syncedToFile(String path): "Synkronisert med ${path}"
   syncedFileMissing: Den synkroniserte fila manglar
   syncedAt(String when): "Synkronisert ${when}"
+  startFileSync: "Synkroniser med ei fil"
+  stopFileSync: "Stopp synkronisering med fila"
+  importFromNextcloud: "Importer frå Nextcloud"
+  syncingWith(String path): "Synkroniserer med ${path}"
+  fileSyncStopped: "Slutta å synkronisere med fila"
+  importedNote(String title): "Importerte ${title}"
+  startFileSyncFailed: "Kunne ikkje starte synkronisering med ei fil."
+  stopFileSyncFailed: "Kunne ikkje stoppe synkroniseringa med fila."
+  importFromFileFailed: "Kunne ikkje importere fila."
+  stopFileSyncConfirm: "Stoppe synkroniseringa med fila?"
+  stopFileSyncConfirmBody: "Notatet og fila beheld det dei har no, men endringar i den eine kjem ikkje lenger fram til den andre."
+  filePicker:
+    chooseFolder: "Vel ei mappe"
+    chooseFile: "Vel ei fil"
+    chooseThisFolder: "Vel denne mappa"
+    root: "Filer"
+    emptyFolder: "Denne mappa er tom."
+    noTextFiles: "Ingen tekstfiler i denne mappa."
+    failedToLoad: "Kunne ikkje opne denne mappa."
+    folderReadOnly: "Du kan ikkje leggje til filer i denne mappa."
+    chooseImage: "Vel eit bilete"
+    noImages: "Ingen bilete i denne mappa."
+    linkFile: "Lenk til fila"
+    linkFileHint: "Viser fila frå Nextcloud-en din. Lenkja verkar framleis om du endrar namn på fila eller flyttar ho."
+    importCopy: "Importer ein kopi"
+    importCopyHint: "Lagrar ein eigen kopi i Pantry. Endringar i originalen påverkar ikkje kopien."
   title: Tittel
   content: Innhald
   color: Farge
@@ -1413,6 +1472,7 @@ photoBoard:
   failedToLoad: Klarte ikkje laste bilete.
   uploadFailed: Klarte ikkje laste opp bilete.
   queuedOffline(int count): "${_plural(count, one: 'Inga tilkopling — biletet blir lasta opp når du er tilkopla att.', many: 'Inga tilkopling — $count bilete blir lasta opp når du er tilkopla att.')}"
+  attachFromFilesFailed: "Kunne ikkje leggje til fila."
   waitingForConnection: Ventar på tilkopling
   deleteFailed: Klarte ikkje slette bilete
   deleteConfirm: Slett dette biletet?
@@ -1448,8 +1508,10 @@ photoBoard:
   caption: Bilettekst
   photoCount(int count): "$count"
   addMenu:
-    upload: Last opp bilete
+    fromDevice: "Frå eininga"
+    fromComputer: "Frå datamaskina"
     camera: Ta bilete
+    fromFiles: "Frå Nextcloud-filer"
     newFolder: Ny mappe
   sort:
     foldersFirst: Mapper fyrst
@@ -1516,8 +1578,18 @@ shopping:
   doneToday(int count): "Ferdig ($count)"
   nothingToBuyHere: Ingenting å kjøpe her.
   checkFailed: Klarte ikkje å oppdatere vara.
+  buyLess: Minsk mengda som er kjøpt
+  buyMore: Auk mengda som er kjøpt
+  quantityFailed: Klarte ikkje å endre mengda som er kjøpt.
   loadItemsFailed: Klarte ikkje å laste varene.
-  tripFinishedByHousemate: Denne handelen er avslutta.
+  tripEndedByHousemate: Denne handelen er avslutta.
+  cancelTrip: Avbryt handelen
+  cancelTripTitle: Avbryte denne handelen?
+  cancelTripBody: Handelen tek slutt for alle som er med. Ingenting som er kryssa av på denne handelen, blir kryssa av på listene dine, og ingen lager blir endra.
+  keepShopping: Handle vidare
+  tripCancelled: Handelen er avbroten
+  tripAlreadyEnded: Denne handelen var alt avslutta.
+  cancelTripFailed: Klarte ikkje å avbryte handelen.
   shoppingWith(int count): "${_plural(count, one: 'Handlar med 1 annan', many: 'Handlar med $count andre')}"
   removeFromTrip: Fjern frå handleturen
   removedFromTrip: Fjerna frå denne handleturen
@@ -1532,10 +1604,19 @@ shopping:
   grandTotal: Totalsum
   itemsWithoutPrice(int count): "${_plural(count, one: '1 vare utan pris', many: '$count varer utan pris')}"
   itemsStillUnchecked(int count): "${_plural(count, one: '1 vare enno ikkje kryssa av', many: '$count varer enno ikkje kryssa av')}"
+  finishChecksOff: Når du avsluttar handleturen, blir desse varene kryssa av på listene sine.
   anyStore: Kva som helst butikk
   editTotalsTitle: Rediger summane for handelen
   editTotals: Rediger summar
   doneEditing: Ferdig
+  putAwayTitle: "Rydd på plass"
+  putAwayHint: "Vel kvar det du kjøpte skal setjast. Kvar oppføring startar der ho vanlegvis står."
+  putAwayFull: "Full"
+  putAwayRemove: "Fjern frå denne lagerlista"
+  putAwayAdd: "Legg til i ei lagerliste …"
+  notPutAway: "Ikkje rydda på plass"
+  unknownInventory: "Ukjend lagerliste"
+  putAwayAmount(String item, String storage): "Mengd av $item i $storage"
   remindersTitle: Påminningar
   manageReminders: Handter påminningar
   reminderGroupStart: Ved start
@@ -1565,6 +1646,19 @@ shopping:
   deleteTripTitle: Slett handelen
   deleteTripBody: Denne handelen og summane hennar blir fjerna for godt frå handlehistorikken. Dette kan ikkje angrast.
   deleteTripFailed: Klarte ikkje å slette handelen.
+  cancelledBadge: Avbroten
+  undoTrip: Angre handelen
+  undoTripTitle: "Angre denne handelen?"
+  undoTripBody: Alt som vart kryssa av på denne handelen går tilbake på lista si, og det han la til i lagera dine vert teke ut att. Varer som er endra sidan handelen, vert verande som dei er.
+  undoTripDone: Handelen er angra
+  undoTripConflict: Denne handelen kan ikkje angrast lenger
+  undoTripFailed: Klarte ikkje å angre handelen.
+  undoSkippedTitle: Nokre varer vart verande som dei var
+  undoSkippedBody: "Handelen vart angra, men desse varene vart ikkje sette tilbake:"
+  undoSkippedUnnamed: Ei vare
+  undoSkippedChanged: ho vart endra etter handelen
+  undoSkippedGone: ho vart sletta
+  undoneBadge: Angra
   loadFailed: Noko gjekk gale. Prøv igjen.
   uncategorized: Utan kategori
 
@@ -1663,6 +1757,9 @@ sync:
   refusedNamed(String name, int status): "Kunne ikkje lagre «${name}»: tenaren avviste endringa (${status})."
   refusedOne(int status): "Kunne ikkje lagre ei endring: tenaren avviste ho (${status})."
   refusedMany(int count, int status): "Kunne ikkje lagre ${count} endringar: tenaren avviste dei (${status})."
+  refusedNamedSaying(String name, String reason): "Kunne ikkje lagre «${name}». Tenaren svarte: ${reason}"
+  refusedOneSaying(String reason): "Kunne ikkje lagre ei endring. Tenaren svarte: ${reason}"
+  refusedManySaying(int count, String reason): "Kunne ikkje lagre ${count} endringar. Tenaren svarte: ${reason}"
   failedNamed(String name): "Kunne ikkje lagre «${name}»: tenaren feila gong på gong."
   failedOne: "Kunne ikkje lagre ei endring: tenaren feila gong på gong."
   failedMany(int count): "Kunne ikkje lagre ${count} endringar: tenaren feila gong på gong."
@@ -1755,6 +1852,8 @@ wear:
   sharedTrip: Delt handletur
   leaveTripBody: Handleturen held fram for dei andre.
   leaveFailed: Fekk ikkje gå ut
+  cancelTripBody: Tek slutt for alle. Ingenting avkryssa kjem på listene.
+  cancelFailed: Fekk ikkje avbryte
   boughtTally(int count): "${_plural(count, one: '1 kjøpt', many: '$count kjøpte')}"
   storeTally(int count): "${_plural(count, one: '1 butikk', many: '$count butikkar')}"
   notBilled: Ikkje sett

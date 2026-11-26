@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
+import 'package:pantry_core/models/shopping_put_away.dart';
 import 'package:pantry_core/models/shopping_reminder.dart';
 import 'package:pantry_core/models/shopping_session.dart';
 import 'package:pantry_core/services/checklist_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
+import 'package:pantry_core/services/server_version_service.dart';
+import 'package:pantry_core/services/shopping_service.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/utils/item_modal_route.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
@@ -33,17 +39,48 @@ class ShoppingSessionView extends StatefulWidget {
 
 class _ShoppingSessionViewState extends State<ShoppingSessionView> {
   late final _controller = ShoppingSessionController(session: widget.session);
+  bool _keepingScreenOn = false;
+
+  /// Whether a wakelock was already on before this trip took one — debug
+  /// builds hold one for the whole run (see main.dart) — so leaving the trip
+  /// puts it back as it was rather than switching it off.
+  Future<bool>? _wakelockBefore;
 
   @override
   void initState() {
     super.initState();
     _controller.load();
+    PrefsService.instance.addListener(_syncWakelock);
+    _syncWakelock();
   }
 
   @override
   void dispose() {
+    PrefsService.instance.removeListener(_syncWakelock);
+    if (_keepingScreenOn) unawaited(_setKeepScreenOn(false));
     _controller.dispose();
     super.dispose();
+  }
+
+  void _syncWakelock() {
+    final keepOn = PrefsService.instance.keepScreenOnWhileShopping;
+    if (keepOn == _keepingScreenOn) return;
+    _keepingScreenOn = keepOn;
+    unawaited(_setKeepScreenOn(keepOn));
+  }
+
+  Future<void> _setKeepScreenOn(bool keepOn) async {
+    try {
+      if (keepOn) {
+        _wakelockBefore ??= WakelockPlus.enabled;
+        await _wakelockBefore;
+        await WakelockPlus.enable();
+      } else {
+        await WakelockPlus.toggle(enable: await _wakelockBefore ?? false);
+      }
+    } catch (e) {
+      debugPrint('[ShoppingSessionView] Failed to toggle wakelock: $e');
+    }
   }
 
   @override
@@ -208,10 +245,64 @@ class _SessionBodyState extends State<_SessionBody> {
     if (_departed || !mounted) return;
     _departed = true;
     showAppToast(
-      message: m.shopping.tripFinishedByHousemate,
+      message: m.shopping.tripEndedByHousemate,
       kind: ToastKind.info,
     );
     Navigator.of(context).pop();
+  }
+
+  /// Ends the trip for everyone without anything on it reaching the lists.
+  /// Online only: a housemate finishing it first means their checks went
+  /// through, and the shopper has to hear that rather than "cancelled".
+  Future<void> _cancelTrip() async {
+    if (_busy) return;
+    if (!await _confirmCancelTrip()) return;
+    if (!mounted) return;
+    setState(() => _busy = true);
+    try {
+      await _c.cancel();
+      _departed = true;
+      showAppToast(message: m.shopping.tripCancelled, kind: ToastKind.success);
+      if (mounted) Navigator.of(context).pop();
+    } on ShoppingSessionConflict catch (e) {
+      _departed = true;
+      showAppToast(
+        message: e.session.isCancelled
+            ? m.shopping.tripCancelled
+            : m.shopping.tripAlreadyEnded,
+        kind: ToastKind.info,
+      );
+      if (mounted) Navigator.of(context).pop();
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      showAppToast(message: m.shopping.cancelTripFailed, kind: ToastKind.error);
+    }
+  }
+
+  Future<bool> _confirmCancelTrip() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(m.shopping.cancelTripTitle),
+        content: Text(m.shopping.cancelTripBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(m.shopping.keepShopping),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(ctx).colorScheme.error,
+              foregroundColor: Theme.of(ctx).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(m.shopping.cancelTrip),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
   }
 
   Future<void> _openReminders() async {
@@ -237,6 +328,7 @@ class _SessionBodyState extends State<_SessionBody> {
         ? ShoppingReminderMoment.onStoreAdvance
         : ShoppingReminderMoment.onClose;
 
+    var putAway = const <PutAwayEntry>[];
     final confirmed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (_) => ShoppingReviewView(
@@ -248,6 +340,7 @@ class _SessionBodyState extends State<_SessionBody> {
           stores: controller.stores,
           reminders: controller.remindersFor(moment),
           onManageReminders: _openReminders,
+          onPutAway: (entries) => putAway = entries,
         ),
       ),
     );
@@ -264,7 +357,7 @@ class _SessionBodyState extends State<_SessionBody> {
       if (isAdvance) {
         await controller.advance(nextStoreId);
       } else {
-        await controller.close();
+        await controller.close(putAway: putAway);
         if (mounted) Navigator.of(context).pop();
         return;
       }
@@ -320,6 +413,33 @@ class _SessionBodyState extends State<_SessionBody> {
                 icon: const Icon(Icons.logout),
                 tooltip: m.shopping.leaveTrip,
                 onPressed: _busy ? null : _leave,
+              ),
+            if (ServerFeature.shoppingCancelTrip)
+              PopupMenuButton<VoidCallback>(
+                key: const ValueKey('trip-overflow'),
+                enabled: !_busy,
+                onSelected: (action) => action(),
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: _cancelTrip,
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.cancel_outlined,
+                          size: 20,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                        const SizedBox(width: 12),
+                        Text(
+                          m.shopping.cancelTrip,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
           ],
         ),
