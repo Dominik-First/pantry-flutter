@@ -55,6 +55,7 @@ login:
   signIn: Se connecter
   couldNotReachServer: Impossible de joindre le serveur. Vérifiez l'adresse ainsi que votre connexion réseau ou VPN.
   connectionTimeout: Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.
+  couldNotSaveSignIn: "Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous."
   certProbeFailed: Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable.
 
 home:
@@ -607,6 +608,35 @@ checklists:
   itemRemoved: "Article supprimé"
   undo: Annuler
   selectItems: Sélectionner
+  tasksSync:
+    menuAction: "Synchroniser avec Tâches …"
+    title: "Synchroniser avec Tâches"
+    hint: "Les articles de cette liste apparaissent dans Nextcloud Tâches et dans toute app de tâches reliée à votre compte. Vous seul les voyez ; les autres membres peuvent l'activer pour eux-mêmes."
+    taskListGone: "La liste de tâches synchronisée avec cette liste n'existe plus ou ne peut plus être modifiée. Choisissez-en une autre."
+    taskList: "Liste de tâches"
+    newTaskList: "Nouvelle liste de tâches"
+    newName: "Nom de la nouvelle liste de tâches"
+    scope: "Articles à synchroniser"
+    scopeAll: "Tous les articles"
+    scopeScheduled: "Seulement les articles planifiés"
+    turnOn: "Activer"
+    save: "Enregistrer"
+    cancel: "Annuler"
+    turnOff: "Désactiver"
+    back: "Retour"
+    offQuestion: "Que faire des tâches synchronisées ?"
+    removeTasks: "Supprimer les tâches synchronisées"
+    keepTasks: "Les garder comme tâches normales"
+    removeTasksHint: "Les tâches sont supprimées de Tâches. Une liste de tâches créée par Pantry est aussi supprimée une fois vide."
+    keepTasksHint: "Les tâches restent dans Tâches comme les vôtres. Les changements dans Pantry ne les atteignent plus, et leurs changements n'atteignent plus Pantry."
+    turnedOn: "La synchronisation avec Tâches est activée"
+    turnedOff: "La synchronisation avec Tâches est désactivée"
+    loadFailed: "Impossible de charger vos listes de tâches."
+    saveFailed: "Impossible de modifier la synchronisation avec Tâches."
+    syncToTasks: "Synchroniser avec Tâches"
+    swipeSyncToTasks: "Vers Tâches"
+    relinked(String name): "« $name » est de retour dans vos Tâches"
+    relinkFailed: "Impossible de synchroniser l'article avec Tâches."
   menu:
     sortAndView: Tri et affichage
     manage: Gérer
@@ -1469,10 +1499,15 @@ shopping:
   editTotals: Modifier les totaux
   doneEditing: "Terminé"
   putAwayTitle: "Ranger"
-  putAwayHint: "Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude."
-  putAwayFull: "Plein"
+  putAwayFill: "Remplir"
+  putAwayFillHint: "Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité."
+  putAwayMoveTo: "Déplacer vers"
+  putAwaySplitWith: "En ranger aussi dans"
+  putAwayPutIn: "Ranger dans"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 non rangé', many: '$count non rangés')}"
+  putAwayItemActions(String item): "Où va $item"
+  putAwayPlace(String item): "Ranger $item"
   putAwayRemove: "Retirer de ce rangement"
-  putAwayAdd: "Ajouter à un rangement …"
   notPutAway: "Non rangé"
   unknownInventory: "Inventaire inconnu"
   putAwayAmount(String item, String storage): "Quantité de $item rangée dans $storage"
@@ -1725,6 +1760,7 @@ wear:
   qrShowCode: Afficher le code
   qrUnreachable: Serveur injoignable
   qrExpired: Le code a expiré
+  qrNotSaved: "Impossible d'enregistrer la connexion sur cette montre"
   qrStartOver: Recommencer
   certUntrustedBody(String host): "${host} envoie un certificat que cette montre ne peut pas vérifier. Ne l'acceptez que si l'empreinte est celle attendue."
   certUntrustedShort: Serveur non vérifié

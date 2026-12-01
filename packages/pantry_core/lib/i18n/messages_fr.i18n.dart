@@ -392,6 +392,12 @@ Veuillez terminer la connexion dans votre navigateur.""";
       """Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.""";
 
   /// ```dart
+  /// "Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous.""";
+
+  /// ```dart
   /// "Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable."
   /// ```
   String get certProbeFailed =>
@@ -3120,6 +3126,8 @@ class ChecklistsMessagesFr extends ChecklistsMessages {
   /// "Sélectionner"
   /// ```
   String get selectItems => """Sélectionner""";
+  TasksSyncChecklistsMessagesFr get tasksSync =>
+      TasksSyncChecklistsMessagesFr(this);
   MenuChecklistsMessagesFr get menu => MenuChecklistsMessagesFr(this);
   BatchChecklistsMessagesFr get batch => BatchChecklistsMessagesFr(this);
 
@@ -3866,6 +3874,157 @@ class FiltersChecklistsMessagesFr extends FiltersChecklistsMessages {
   /// "N'importe quelle devise"
   /// ```
   String get anyCurrency => """N'importe quelle devise""";
+}
+
+class TasksSyncChecklistsMessagesFr extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesFr _parent;
+  const TasksSyncChecklistsMessagesFr(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Synchroniser avec Tâches …"
+  /// ```
+  String get menuAction => """Synchroniser avec Tâches …""";
+
+  /// ```dart
+  /// "Synchroniser avec Tâches"
+  /// ```
+  String get title => """Synchroniser avec Tâches""";
+
+  /// ```dart
+  /// "Les articles de cette liste apparaissent dans Nextcloud Tâches et dans toute app de tâches reliée à votre compte. Vous seul les voyez ; les autres membres peuvent l'activer pour eux-mêmes."
+  /// ```
+  String get hint =>
+      """Les articles de cette liste apparaissent dans Nextcloud Tâches et dans toute app de tâches reliée à votre compte. Vous seul les voyez ; les autres membres peuvent l'activer pour eux-mêmes.""";
+
+  /// ```dart
+  /// "La liste de tâches synchronisée avec cette liste n'existe plus ou ne peut plus être modifiée. Choisissez-en une autre."
+  /// ```
+  String get taskListGone =>
+      """La liste de tâches synchronisée avec cette liste n'existe plus ou ne peut plus être modifiée. Choisissez-en une autre.""";
+
+  /// ```dart
+  /// "Liste de tâches"
+  /// ```
+  String get taskList => """Liste de tâches""";
+
+  /// ```dart
+  /// "Nouvelle liste de tâches"
+  /// ```
+  String get newTaskList => """Nouvelle liste de tâches""";
+
+  /// ```dart
+  /// "Nom de la nouvelle liste de tâches"
+  /// ```
+  String get newName => """Nom de la nouvelle liste de tâches""";
+
+  /// ```dart
+  /// "Articles à synchroniser"
+  /// ```
+  String get scope => """Articles à synchroniser""";
+
+  /// ```dart
+  /// "Tous les articles"
+  /// ```
+  String get scopeAll => """Tous les articles""";
+
+  /// ```dart
+  /// "Seulement les articles planifiés"
+  /// ```
+  String get scopeScheduled => """Seulement les articles planifiés""";
+
+  /// ```dart
+  /// "Activer"
+  /// ```
+  String get turnOn => """Activer""";
+
+  /// ```dart
+  /// "Enregistrer"
+  /// ```
+  String get save => """Enregistrer""";
+
+  /// ```dart
+  /// "Annuler"
+  /// ```
+  String get cancel => """Annuler""";
+
+  /// ```dart
+  /// "Désactiver"
+  /// ```
+  String get turnOff => """Désactiver""";
+
+  /// ```dart
+  /// "Retour"
+  /// ```
+  String get back => """Retour""";
+
+  /// ```dart
+  /// "Que faire des tâches synchronisées ?"
+  /// ```
+  String get offQuestion => """Que faire des tâches synchronisées ?""";
+
+  /// ```dart
+  /// "Supprimer les tâches synchronisées"
+  /// ```
+  String get removeTasks => """Supprimer les tâches synchronisées""";
+
+  /// ```dart
+  /// "Les garder comme tâches normales"
+  /// ```
+  String get keepTasks => """Les garder comme tâches normales""";
+
+  /// ```dart
+  /// "Les tâches sont supprimées de Tâches. Une liste de tâches créée par Pantry est aussi supprimée une fois vide."
+  /// ```
+  String get removeTasksHint =>
+      """Les tâches sont supprimées de Tâches. Une liste de tâches créée par Pantry est aussi supprimée une fois vide.""";
+
+  /// ```dart
+  /// "Les tâches restent dans Tâches comme les vôtres. Les changements dans Pantry ne les atteignent plus, et leurs changements n'atteignent plus Pantry."
+  /// ```
+  String get keepTasksHint =>
+      """Les tâches restent dans Tâches comme les vôtres. Les changements dans Pantry ne les atteignent plus, et leurs changements n'atteignent plus Pantry.""";
+
+  /// ```dart
+  /// "La synchronisation avec Tâches est activée"
+  /// ```
+  String get turnedOn => """La synchronisation avec Tâches est activée""";
+
+  /// ```dart
+  /// "La synchronisation avec Tâches est désactivée"
+  /// ```
+  String get turnedOff => """La synchronisation avec Tâches est désactivée""";
+
+  /// ```dart
+  /// "Impossible de charger vos listes de tâches."
+  /// ```
+  String get loadFailed => """Impossible de charger vos listes de tâches.""";
+
+  /// ```dart
+  /// "Impossible de modifier la synchronisation avec Tâches."
+  /// ```
+  String get saveFailed =>
+      """Impossible de modifier la synchronisation avec Tâches.""";
+
+  /// ```dart
+  /// "Synchroniser avec Tâches"
+  /// ```
+  String get syncToTasks => """Synchroniser avec Tâches""";
+
+  /// ```dart
+  /// "Vers Tâches"
+  /// ```
+  String get swipeSyncToTasks => """Vers Tâches""";
+
+  /// ```dart
+  /// "« $name » est de retour dans vos Tâches"
+  /// ```
+  String relinked(String name) => """« $name » est de retour dans vos Tâches""";
+
+  /// ```dart
+  /// "Impossible de synchroniser l'article avec Tâches."
+  /// ```
+  String get relinkFailed =>
+      """Impossible de synchroniser l'article avec Tâches.""";
 }
 
 class MenuChecklistsMessagesFr extends MenuChecklistsMessages {
@@ -7768,25 +7927,51 @@ class ShoppingMessagesFr extends ShoppingMessages {
   String get putAwayTitle => """Ranger""";
 
   /// ```dart
-  /// "Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude."
+  /// "Remplir"
   /// ```
-  String get putAwayHint =>
-      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""";
+  String get putAwayFill => """Remplir""";
 
   /// ```dart
-  /// "Plein"
+  /// "Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité."
   /// ```
-  String get putAwayFull => """Plein""";
+  String get putAwayFillHint =>
+      """Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité.""";
+
+  /// ```dart
+  /// "Déplacer vers"
+  /// ```
+  String get putAwayMoveTo => """Déplacer vers""";
+
+  /// ```dart
+  /// "En ranger aussi dans"
+  /// ```
+  String get putAwaySplitWith => """En ranger aussi dans""";
+
+  /// ```dart
+  /// "Ranger dans"
+  /// ```
+  String get putAwayPutIn => """Ranger dans""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 non rangé', many: '$count non rangés')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 non rangé', many: '$count non rangés')}""";
+
+  /// ```dart
+  /// "Où va $item"
+  /// ```
+  String putAwayItemActions(String item) => """Où va $item""";
+
+  /// ```dart
+  /// "Ranger $item"
+  /// ```
+  String putAwayPlace(String item) => """Ranger $item""";
 
   /// ```dart
   /// "Retirer de ce rangement"
   /// ```
   String get putAwayRemove => """Retirer de ce rangement""";
-
-  /// ```dart
-  /// "Ajouter à un rangement …"
-  /// ```
-  String get putAwayAdd => """Ajouter à un rangement …""";
 
   /// ```dart
   /// "Non rangé"
@@ -9081,6 +9266,12 @@ class WearMessagesFr extends WearMessages {
   String get qrExpired => """Le code a expiré""";
 
   /// ```dart
+  /// "Impossible d'enregistrer la connexion sur cette montre"
+  /// ```
+  String get qrNotSaved =>
+      """Impossible d'enregistrer la connexion sur cette montre""";
+
+  /// ```dart
   /// "Recommencer"
   /// ```
   String get qrStartOver => """Recommencer""";
@@ -9689,6 +9880,8 @@ Veuillez terminer la connexion dans votre navigateur.""",
       """Impossible de joindre le serveur. Vérifiez l'adresse ainsi que votre connexion réseau ou VPN.""",
   """login.connectionTimeout""":
       """Le serveur a mis trop de temps à répondre. Vérifiez votre connexion réseau ou VPN et réessayez.""",
+  """login.couldNotSaveSignIn""":
+      """Connexion réussie, mais cet appareil n'a pas pu l'enregistrer. Effacez le stockage de Pantry dans les réglages de l'appareil, puis reconnectez-vous.""",
   """login.certProbeFailed""":
       """Impossible de lire le certificat du serveur pour le vérifier. La connexion est peut-être instable ou le serveur injoignable.""",
   """home.noHouses""": """Aucune maison pour le moment.""",
@@ -10297,6 +10490,45 @@ Mot de passe : pantry-rocks""",
   """checklists.itemRemoved""": """Article supprimé""",
   """checklists.undo""": """Annuler""",
   """checklists.selectItems""": """Sélectionner""",
+  """checklists.tasksSync.menuAction""": """Synchroniser avec Tâches …""",
+  """checklists.tasksSync.title""": """Synchroniser avec Tâches""",
+  """checklists.tasksSync.hint""":
+      """Les articles de cette liste apparaissent dans Nextcloud Tâches et dans toute app de tâches reliée à votre compte. Vous seul les voyez ; les autres membres peuvent l'activer pour eux-mêmes.""",
+  """checklists.tasksSync.taskListGone""":
+      """La liste de tâches synchronisée avec cette liste n'existe plus ou ne peut plus être modifiée. Choisissez-en une autre.""",
+  """checklists.tasksSync.taskList""": """Liste de tâches""",
+  """checklists.tasksSync.newTaskList""": """Nouvelle liste de tâches""",
+  """checklists.tasksSync.newName""": """Nom de la nouvelle liste de tâches""",
+  """checklists.tasksSync.scope""": """Articles à synchroniser""",
+  """checklists.tasksSync.scopeAll""": """Tous les articles""",
+  """checklists.tasksSync.scopeScheduled""":
+      """Seulement les articles planifiés""",
+  """checklists.tasksSync.turnOn""": """Activer""",
+  """checklists.tasksSync.save""": """Enregistrer""",
+  """checklists.tasksSync.cancel""": """Annuler""",
+  """checklists.tasksSync.turnOff""": """Désactiver""",
+  """checklists.tasksSync.back""": """Retour""",
+  """checklists.tasksSync.offQuestion""":
+      """Que faire des tâches synchronisées ?""",
+  """checklists.tasksSync.removeTasks""":
+      """Supprimer les tâches synchronisées""",
+  """checklists.tasksSync.keepTasks""": """Les garder comme tâches normales""",
+  """checklists.tasksSync.removeTasksHint""":
+      """Les tâches sont supprimées de Tâches. Une liste de tâches créée par Pantry est aussi supprimée une fois vide.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """Les tâches restent dans Tâches comme les vôtres. Les changements dans Pantry ne les atteignent plus, et leurs changements n'atteignent plus Pantry.""",
+  """checklists.tasksSync.turnedOn""":
+      """La synchronisation avec Tâches est activée""",
+  """checklists.tasksSync.turnedOff""":
+      """La synchronisation avec Tâches est désactivée""",
+  """checklists.tasksSync.loadFailed""":
+      """Impossible de charger vos listes de tâches.""",
+  """checklists.tasksSync.saveFailed""":
+      """Impossible de modifier la synchronisation avec Tâches.""",
+  """checklists.tasksSync.syncToTasks""": """Synchroniser avec Tâches""",
+  """checklists.tasksSync.swipeSyncToTasks""": """Vers Tâches""",
+  """checklists.tasksSync.relinkFailed""":
+      """Impossible de synchroniser l'article avec Tâches.""",
   """checklists.menu.sortAndView""": """Tri et affichage""",
   """checklists.menu.manage""": """Gérer""",
   """checklists.menu.list""": """Liste""",
@@ -11110,11 +11342,13 @@ Mot de passe : pantry-rocks""",
   """shopping.editTotals""": """Modifier les totaux""",
   """shopping.doneEditing""": """Terminé""",
   """shopping.putAwayTitle""": """Ranger""",
-  """shopping.putAwayHint""":
-      """Choisissez où vont vos achats. Chaque article part de l'endroit où il va d'habitude.""",
-  """shopping.putAwayFull""": """Plein""",
+  """shopping.putAwayFill""": """Remplir""",
+  """shopping.putAwayFillHint""":
+      """Remplit l'article jusqu'à son objectif. Touchez pour saisir une quantité.""",
+  """shopping.putAwayMoveTo""": """Déplacer vers""",
+  """shopping.putAwaySplitWith""": """En ranger aussi dans""",
+  """shopping.putAwayPutIn""": """Ranger dans""",
   """shopping.putAwayRemove""": """Retirer de ce rangement""",
-  """shopping.putAwayAdd""": """Ajouter à un rangement …""",
   """shopping.notPutAway""": """Non rangé""",
   """shopping.unknownInventory""": """Inventaire inconnu""",
   """shopping.remindersTitle""": """Rappels""",
@@ -11338,6 +11572,8 @@ Mot de passe : pantry-rocks""",
   """wear.qrShowCode""": """Afficher le code""",
   """wear.qrUnreachable""": """Serveur injoignable""",
   """wear.qrExpired""": """Le code a expiré""",
+  """wear.qrNotSaved""":
+      """Impossible d'enregistrer la connexion sur cette montre""",
   """wear.qrStartOver""": """Recommencer""",
   """wear.certUntrustedShort""": """Serveur non vérifié""",
   """wear.serverMovedShort""": """Adresse du serveur modifiée""",

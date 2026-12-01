@@ -387,6 +387,12 @@ class LoginMessagesHe extends LoginMessages {
       """השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.""";
 
   /// ```dart
+  /// "ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב.""";
+
+  /// ```dart
   /// "לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין."
   /// ```
   String get certProbeFailed =>
@@ -3094,6 +3100,8 @@ class ChecklistsMessagesHe extends ChecklistsMessages {
   /// "בחירה"
   /// ```
   String get selectItems => """בחירה""";
+  TasksSyncChecklistsMessagesHe get tasksSync =>
+      TasksSyncChecklistsMessagesHe(this);
   MenuChecklistsMessagesHe get menu => MenuChecklistsMessagesHe(this);
   BatchChecklistsMessagesHe get batch => BatchChecklistsMessagesHe(this);
 
@@ -3832,6 +3840,155 @@ class FiltersChecklistsMessagesHe extends FiltersChecklistsMessages {
   /// "כל מטבע"
   /// ```
   String get anyCurrency => """כל מטבע""";
+}
+
+class TasksSyncChecklistsMessagesHe extends TasksSyncChecklistsMessages {
+  final ChecklistsMessagesHe _parent;
+  const TasksSyncChecklistsMessagesHe(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "סנכרון עם משימות …"
+  /// ```
+  String get menuAction => """סנכרון עם משימות …""";
+
+  /// ```dart
+  /// "סנכרון עם משימות"
+  /// ```
+  String get title => """סנכרון עם משימות""";
+
+  /// ```dart
+  /// "פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם."
+  /// ```
+  String get hint =>
+      """פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם.""";
+
+  /// ```dart
+  /// "רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת."
+  /// ```
+  String get taskListGone =>
+      """רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת.""";
+
+  /// ```dart
+  /// "רשימת משימות"
+  /// ```
+  String get taskList => """רשימת משימות""";
+
+  /// ```dart
+  /// "רשימת משימות חדשה"
+  /// ```
+  String get newTaskList => """רשימת משימות חדשה""";
+
+  /// ```dart
+  /// "שם רשימת המשימות החדשה"
+  /// ```
+  String get newName => """שם רשימת המשימות החדשה""";
+
+  /// ```dart
+  /// "פריטים לסנכרון"
+  /// ```
+  String get scope => """פריטים לסנכרון""";
+
+  /// ```dart
+  /// "כל הפריטים"
+  /// ```
+  String get scopeAll => """כל הפריטים""";
+
+  /// ```dart
+  /// "רק פריטים מתוזמנים"
+  /// ```
+  String get scopeScheduled => """רק פריטים מתוזמנים""";
+
+  /// ```dart
+  /// "הפעלה"
+  /// ```
+  String get turnOn => """הפעלה""";
+
+  /// ```dart
+  /// "שמירה"
+  /// ```
+  String get save => """שמירה""";
+
+  /// ```dart
+  /// "ביטול"
+  /// ```
+  String get cancel => """ביטול""";
+
+  /// ```dart
+  /// "כיבוי"
+  /// ```
+  String get turnOff => """כיבוי""";
+
+  /// ```dart
+  /// "חזרה"
+  /// ```
+  String get back => """חזרה""";
+
+  /// ```dart
+  /// "מה לעשות עם המשימות המסונכרנות?"
+  /// ```
+  String get offQuestion => """מה לעשות עם המשימות המסונכרנות?""";
+
+  /// ```dart
+  /// "הסרת המשימות המסונכרנות"
+  /// ```
+  String get removeTasks => """הסרת המשימות המסונכרנות""";
+
+  /// ```dart
+  /// "השארתן כמשימות רגילות"
+  /// ```
+  String get keepTasks => """השארתן כמשימות רגילות""";
+
+  /// ```dart
+  /// "המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן."
+  /// ```
+  String get removeTasksHint =>
+      """המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן.""";
+
+  /// ```dart
+  /// "המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry."
+  /// ```
+  String get keepTasksHint =>
+      """המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry.""";
+
+  /// ```dart
+  /// "הסנכרון עם משימות פעיל"
+  /// ```
+  String get turnedOn => """הסנכרון עם משימות פעיל""";
+
+  /// ```dart
+  /// "הסנכרון עם משימות כבוי"
+  /// ```
+  String get turnedOff => """הסנכרון עם משימות כבוי""";
+
+  /// ```dart
+  /// "לא ניתן לטעון את רשימות המשימות שלך."
+  /// ```
+  String get loadFailed => """לא ניתן לטעון את רשימות המשימות שלך.""";
+
+  /// ```dart
+  /// "לא ניתן לעדכן את הסנכרון עם משימות."
+  /// ```
+  String get saveFailed => """לא ניתן לעדכן את הסנכרון עם משימות.""";
+
+  /// ```dart
+  /// "סנכרון למשימות"
+  /// ```
+  String get syncToTasks => """סנכרון למשימות""";
+
+  /// ```dart
+  /// "למשימות"
+  /// ```
+  String get swipeSyncToTasks => """למשימות""";
+
+  /// ```dart
+  /// ""$name" חזר למשימות שלך"
+  /// ```
+  String relinked(String name) => """"$name" חזר למשימות שלך""";
+
+  /// ```dart
+  /// "לא ניתן לסנכרן את הפריט למשימות."
+  /// ```
+  String get relinkFailed => """לא ניתן לסנכרן את הפריט למשימות.""";
 }
 
 class MenuChecklistsMessagesHe extends MenuChecklistsMessages {
@@ -5103,9 +5260,9 @@ class ChecklistListKindsMessagesHe extends ChecklistListKindsMessages {
   String get editTitle => """ערוךרשימת סימון""";
 
   /// ```dart
-  /// "שכפלרשימת סימון"
+  /// "שכפל רשימת סימון"
   /// ```
-  String get duplicateTitle => """שכפלרשימת סימון""";
+  String get duplicateTitle => """שכפל רשימת סימון""";
 
   /// ```dart
   /// "לא ניתן היה לשכפל את רשימת הסימון"
@@ -7685,25 +7842,51 @@ class ShoppingMessagesHe extends ShoppingMessages {
   String get putAwayTitle => """אחסון""";
 
   /// ```dart
-  /// "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
+  /// "מילוי"
   /// ```
-  String get putAwayHint =>
-      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""";
+  String get putAwayFill => """מילוי""";
 
   /// ```dart
-  /// "מלא"
+  /// "ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום."
   /// ```
-  String get putAwayFull => """מלא""";
+  String get putAwayFillHint =>
+      """ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום.""";
+
+  /// ```dart
+  /// "העברה אל"
+  /// ```
+  String get putAwayMoveTo => """העברה אל""";
+
+  /// ```dart
+  /// "לשים חלק גם ב…"
+  /// ```
+  String get putAwaySplitWith => """לשים חלק גם ב…""";
+
+  /// ```dart
+  /// "אחסון ב…"
+  /// ```
+  String get putAwayPutIn => """אחסון ב…""";
+
+  /// ```dart
+  /// "${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}""";
+
+  /// ```dart
+  /// "היכן לאחסן את $item"
+  /// ```
+  String putAwayItemActions(String item) => """היכן לאחסן את $item""";
+
+  /// ```dart
+  /// "אחסון $item"
+  /// ```
+  String putAwayPlace(String item) => """אחסון $item""";
 
   /// ```dart
   /// "הסרה מרשימת המלאי הזו"
   /// ```
   String get putAwayRemove => """הסרה מרשימת המלאי הזו""";
-
-  /// ```dart
-  /// "הוספה לרשימת מלאי …"
-  /// ```
-  String get putAwayAdd => """הוספה לרשימת מלאי …""";
 
   /// ```dart
   /// "לא אוחסן"
@@ -8985,6 +9168,11 @@ class WearMessagesHe extends WearMessages {
   String get qrExpired => """הקוד פג""";
 
   /// ```dart
+  /// "לא ניתן לשמור את ההתחברות בשעון הזה"
+  /// ```
+  String get qrNotSaved => """לא ניתן לשמור את ההתחברות בשעון הזה""";
+
+  /// ```dart
   /// "להתחיל מחדש"
   /// ```
   String get qrStartOver => """להתחיל מחדש""";
@@ -9577,6 +9765,8 @@ Map<String, String> get messagesHeMap => {
       """לא ניתן להגיע לשרת. בדקו את הכתובת ואת חיבור הרשת או ה‑VPN שלכם.""",
   """login.connectionTimeout""":
       """השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.""",
+  """login.couldNotSaveSignIn""":
+      """ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב.""",
   """login.certProbeFailed""":
       """לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין.""",
   """home.noHouses""": """אין בתים עדיין.""",
@@ -10149,6 +10339,40 @@ Map<String, String> get messagesHeMap => {
   """checklists.itemRemoved""": """הפריט הוסר""",
   """checklists.undo""": """בטל""",
   """checklists.selectItems""": """בחירה""",
+  """checklists.tasksSync.menuAction""": """סנכרון עם משימות …""",
+  """checklists.tasksSync.title""": """סנכרון עם משימות""",
+  """checklists.tasksSync.hint""":
+      """פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם.""",
+  """checklists.tasksSync.taskListGone""":
+      """רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת.""",
+  """checklists.tasksSync.taskList""": """רשימת משימות""",
+  """checklists.tasksSync.newTaskList""": """רשימת משימות חדשה""",
+  """checklists.tasksSync.newName""": """שם רשימת המשימות החדשה""",
+  """checklists.tasksSync.scope""": """פריטים לסנכרון""",
+  """checklists.tasksSync.scopeAll""": """כל הפריטים""",
+  """checklists.tasksSync.scopeScheduled""": """רק פריטים מתוזמנים""",
+  """checklists.tasksSync.turnOn""": """הפעלה""",
+  """checklists.tasksSync.save""": """שמירה""",
+  """checklists.tasksSync.cancel""": """ביטול""",
+  """checklists.tasksSync.turnOff""": """כיבוי""",
+  """checklists.tasksSync.back""": """חזרה""",
+  """checklists.tasksSync.offQuestion""": """מה לעשות עם המשימות המסונכרנות?""",
+  """checklists.tasksSync.removeTasks""": """הסרת המשימות המסונכרנות""",
+  """checklists.tasksSync.keepTasks""": """השארתן כמשימות רגילות""",
+  """checklists.tasksSync.removeTasksHint""":
+      """המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry.""",
+  """checklists.tasksSync.turnedOn""": """הסנכרון עם משימות פעיל""",
+  """checklists.tasksSync.turnedOff""": """הסנכרון עם משימות כבוי""",
+  """checklists.tasksSync.loadFailed""":
+      """לא ניתן לטעון את רשימות המשימות שלך.""",
+  """checklists.tasksSync.saveFailed""":
+      """לא ניתן לעדכן את הסנכרון עם משימות.""",
+  """checklists.tasksSync.syncToTasks""": """סנכרון למשימות""",
+  """checklists.tasksSync.swipeSyncToTasks""": """למשימות""",
+  """checklists.tasksSync.relinkFailed""":
+      """לא ניתן לסנכרן את הפריט למשימות.""",
   """checklists.menu.sortAndView""": """מיון ותצוגה""",
   """checklists.menu.manage""": """ניהול""",
   """checklists.menu.list""": """רשימה""",
@@ -10472,7 +10696,7 @@ Map<String, String> get messagesHeMap => {
   """listKinds.checklist.newList""": """רשימת סימון חדשה""",
   """listKinds.checklist.createTitle""": """צוררשימת סימון""",
   """listKinds.checklist.editTitle""": """ערוךרשימת סימון""",
-  """listKinds.checklist.duplicateTitle""": """שכפלרשימת סימון""",
+  """listKinds.checklist.duplicateTitle""": """שכפל רשימת סימון""",
   """listKinds.checklist.duplicateFailed""":
       """לא ניתן היה לשכפל את רשימת הסימון""",
   """listKinds.checklist.listMenu""": """פעולות רשימת סימון""",
@@ -10899,11 +11123,13 @@ Map<String, String> get messagesHeMap => {
   """shopping.editTotals""": """עריכת סכומים""",
   """shopping.doneEditing""": """סיום""",
   """shopping.putAwayTitle""": """אחסון""",
-  """shopping.putAwayHint""":
-      """יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל.""",
-  """shopping.putAwayFull""": """מלא""",
+  """shopping.putAwayFill""": """מילוי""",
+  """shopping.putAwayFillHint""":
+      """ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום.""",
+  """shopping.putAwayMoveTo""": """העברה אל""",
+  """shopping.putAwaySplitWith""": """לשים חלק גם ב…""",
+  """shopping.putAwayPutIn""": """אחסון ב…""",
   """shopping.putAwayRemove""": """הסרה מרשימת המלאי הזו""",
-  """shopping.putAwayAdd""": """הוספה לרשימת מלאי …""",
   """shopping.notPutAway""": """לא אוחסן""",
   """shopping.unknownInventory""": """רשימת מלאי לא ידועה""",
   """shopping.remindersTitle""": """תזכורות""",
@@ -11112,6 +11338,7 @@ Map<String, String> get messagesHeMap => {
   """wear.qrShowCode""": """הצגת הקוד""",
   """wear.qrUnreachable""": """לא הצלחנו להגיע לשרת הזה""",
   """wear.qrExpired""": """הקוד פג""",
+  """wear.qrNotSaved""": """לא ניתן לשמור את ההתחברות בשעון הזה""",
   """wear.qrStartOver""": """להתחיל מחדש""",
   """wear.certUntrustedShort""": """השרת לא מאומת""",
   """wear.serverMovedShort""": """כתובת השרת השתנתה""",

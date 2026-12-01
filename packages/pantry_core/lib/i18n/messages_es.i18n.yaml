@@ -55,6 +55,7 @@ login:
   signIn: Iniciar sesión
   couldNotReachServer: No se pudo conectar con el servidor. Comprueba la dirección y tu conexión de red o VPN.
   connectionTimeout: El servidor tardó demasiado en responder. Comprueba tu conexión de red o VPN e inténtalo de nuevo.
+  couldNotSaveSignIn: "Has iniciado sesión, pero este dispositivo no pudo guardarla. Borra el almacenamiento de Pantry en los ajustes del dispositivo y vuelve a iniciar sesión."
   certProbeFailed: No se pudo leer el certificado del servidor para verificarlo. La conexión puede ser inestable o el servidor no estar disponible.
 
 home:
@@ -607,6 +608,35 @@ checklists:
   itemRemoved: "Artículo eliminado"
   undo: Deshacer
   selectItems: Seleccionar
+  tasksSync:
+    menuAction: "Sincronizar con Tareas …"
+    title: "Sincronizar con Tareas"
+    hint: "Los elementos de esta lista aparecen en Nextcloud Tareas y en cualquier app de tareas conectada a tu cuenta. Solo tú los ves; otros miembros pueden activarlo para sí mismos."
+    taskListGone: "La lista de tareas con la que se sincronizaba esta lista ya no existe o no se puede modificar. Elige otra."
+    taskList: "Lista de tareas"
+    newTaskList: "Nueva lista de tareas"
+    newName: "Nombre de la nueva lista de tareas"
+    scope: "Elementos a sincronizar"
+    scopeAll: "Todos los elementos"
+    scopeScheduled: "Solo elementos programados"
+    turnOn: "Activar"
+    save: "Guardar"
+    cancel: "Cancelar"
+    turnOff: "Desactivar"
+    back: "Atrás"
+    offQuestion: "¿Qué debe pasar con las tareas sincronizadas?"
+    removeTasks: "Quitar las tareas sincronizadas"
+    keepTasks: "Conservarlas como tareas normales"
+    removeTasksHint: "Las tareas se quitan de Tareas. Una lista de tareas creada por Pantry también se quita cuando queda vacía."
+    keepTasksHint: "Las tareas se quedan en Tareas como tuyas. Los cambios en Pantry ya no les llegan, y sus cambios ya no llegan a Pantry."
+    turnedOn: "La sincronización con Tareas está activada"
+    turnedOff: "La sincronización con Tareas está desactivada"
+    loadFailed: "No se pudieron cargar tus listas de tareas."
+    saveFailed: "No se pudo actualizar la sincronización con Tareas."
+    syncToTasks: "Sincronizar con Tareas"
+    swipeSyncToTasks: "A Tareas"
+    relinked(String name): "«$name» vuelve a estar en tus Tareas"
+    relinkFailed: "No se pudo sincronizar el elemento con Tareas."
   menu:
     sortAndView: Orden y vista
     manage: Gestionar
@@ -1469,10 +1499,15 @@ shopping:
   editTotals: Editar totales
   doneEditing: Listo
   putAwayTitle: "Guardar"
-  putAwayHint: "Elige dónde va lo que compraste. Cada elemento empieza donde suele ir."
-  putAwayFull: "Lleno"
+  putAwayFill: "Rellenar"
+  putAwayFillHint: "Rellena el elemento hasta su objetivo. Toca para introducir una cantidad."
+  putAwayMoveTo: "Mover a"
+  putAwaySplitWith: "Guardar también algo en"
+  putAwayPutIn: "Guardar en"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 sin guardar', many: '$count sin guardar')}"
+  putAwayItemActions(String item): "Dónde va $item"
+  putAwayPlace(String item): "Guardar $item"
   putAwayRemove: "Quitar de este inventario"
-  putAwayAdd: "Añadir a un inventario …"
   notPutAway: "Sin guardar"
   unknownInventory: "Inventario desconocido"
   putAwayAmount(String item, String storage): "Cantidad de $item guardada en $storage"
@@ -1725,6 +1760,7 @@ wear:
   qrShowCode: Mostrar código
   qrUnreachable: No se pudo contactar con ese servidor
   qrExpired: El código ha caducado
+  qrNotSaved: "No se pudo guardar el inicio de sesión en este reloj"
   qrStartOver: Empezar de nuevo
   certUntrustedBody(String host): "${host} envía un certificado que este reloj no puede verificar. Confía en él solo si la huella es la que esperas."
   certUntrustedShort: Servidor sin verificar

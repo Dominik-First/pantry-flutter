@@ -55,6 +55,7 @@ login:
   signIn: Anmelden
   couldNotReachServer: Server nicht erreichbar. Prüfe die Adresse sowie deine Netzwerk- oder VPN-Verbindung.
   connectionTimeout: Der Server hat zu lange nicht geantwortet. Prüfe deine Netzwerk- oder VPN-Verbindung und versuche es erneut.
+  couldNotSaveSignIn: "Angemeldet, aber dieses Gerät konnte deine Anmeldung nicht speichern. Lösche den Speicher von Pantry in den Geräteeinstellungen und melde dich erneut an."
   certProbeFailed: Das Zertifikat des Servers konnte nicht zur Überprüfung gelesen werden. Die Verbindung ist möglicherweise instabil oder der Server nicht erreichbar.
 
 home:
@@ -607,6 +608,35 @@ checklists:
   itemRemoved: Eintrag entfernt
   undo: "Rückgängig"
   selectItems: Auswählen
+  tasksSync:
+    menuAction: "Mit Aufgaben synchronisieren …"
+    title: "Mit Aufgaben synchronisieren"
+    hint: "Einträge dieser Liste erscheinen in Nextcloud Aufgaben und in jeder To-do-App, die mit deinem Konto verbunden ist. Nur du siehst sie; andere Mitglieder können das für sich selbst einschalten."
+    taskListGone: "Die Aufgabenliste, in die diese Liste synchronisiert wurde, ist weg oder kann nicht mehr geändert werden. Wähle eine andere."
+    taskList: "Aufgabenliste"
+    newTaskList: "Neue Aufgabenliste"
+    newName: "Name der neuen Aufgabenliste"
+    scope: "Zu synchronisierende Einträge"
+    scopeAll: "Alle Einträge"
+    scopeScheduled: "Nur geplante Einträge"
+    turnOn: "Einschalten"
+    save: "Speichern"
+    cancel: "Abbrechen"
+    turnOff: "Ausschalten"
+    back: "Zurück"
+    offQuestion: "Was soll mit den synchronisierten Aufgaben passieren?"
+    removeTasks: "Synchronisierte Aufgaben entfernen"
+    keepTasks: "Als normale Aufgaben behalten"
+    removeTasksHint: "Die Aufgaben werden aus Aufgaben entfernt. Eine von Pantry erstellte Aufgabenliste wird ebenfalls entfernt, sobald sie leer ist."
+    keepTasksHint: "Die Aufgaben bleiben als deine eigenen in Aufgaben. Änderungen in Pantry erreichen sie nicht mehr, und Änderungen an ihnen erreichen Pantry nicht mehr."
+    turnedOn: "Aufgaben-Synchronisierung ist an"
+    turnedOff: "Aufgaben-Synchronisierung ist aus"
+    loadFailed: "Deine Aufgabenlisten konnten nicht geladen werden."
+    saveFailed: "Die Aufgaben-Synchronisierung konnte nicht geändert werden."
+    syncToTasks: "Mit Aufgaben synchronisieren"
+    swipeSyncToTasks: "Zu Aufgaben"
+    relinked(String name): "„$name“ ist wieder in deinen Aufgaben"
+    relinkFailed: "Der Eintrag konnte nicht mit Aufgaben synchronisiert werden."
   menu:
     sortAndView: "Sortierung & Ansicht"
     manage: Verwalten
@@ -1469,10 +1499,15 @@ shopping:
   editTotals: Summen bearbeiten
   doneEditing: Fertig
   putAwayTitle: "Einräumen"
-  putAwayHint: "Wähle, wohin deine Einkäufe kommen. Jeder Eintrag startet dort, wo er üblicherweise hinkommt."
-  putAwayFull: "Voll"
+  putAwayFill: "Auffüllen"
+  putAwayFillHint: "Füllt den Eintrag bis zum Zielwert auf. Tippe, um stattdessen eine Menge einzugeben."
+  putAwayMoveTo: "Verschieben nach"
+  putAwaySplitWith: "Auch etwas einräumen in"
+  putAwayPutIn: "Einräumen in"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: '1 nicht eingeräumt', many: '$count nicht eingeräumt')}"
+  putAwayItemActions(String item): "Wohin $item kommt"
+  putAwayPlace(String item): "$item einräumen"
   putAwayRemove: "Aus dieser Bestandsliste entfernen"
-  putAwayAdd: "Zu einer Bestandsliste hinzufügen …"
   notPutAway: "Nicht eingeräumt"
   unknownInventory: "Unbekannte Bestandsliste"
   putAwayAmount(String item, String storage): "Menge von $item in $storage"
@@ -1725,6 +1760,7 @@ wear:
   qrShowCode: Code zeigen
   qrUnreachable: Server nicht erreichbar
   qrExpired: Der Code ist abgelaufen
+  qrNotSaved: "Anmeldung konnte auf dieser Uhr nicht gespeichert werden"
   qrStartOver: Neu beginnen
   certUntrustedBody(String host): "${host} sendet ein Zertifikat, das diese Uhr nicht prüfen kann. Vertraue ihm nur, wenn der Fingerabdruck der erwartete ist."
   certUntrustedShort: Server nicht geprüft

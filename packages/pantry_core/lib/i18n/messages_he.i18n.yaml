@@ -55,6 +55,7 @@ login:
   signIn: התחברות
   couldNotReachServer: לא ניתן להגיע לשרת. בדקו את הכתובת ואת חיבור הרשת או ה‑VPN שלכם.
   connectionTimeout: השרת לא הגיב בזמן. בדקו את חיבור הרשת או ה‑VPN שלכם ונסו שוב.
+  couldNotSaveSignIn: "ההתחברות הצליחה, אבל המכשיר לא הצליח לשמור אותה. נקו את האחסון של Pantry בהגדרות המכשיר והתחברו שוב."
   certProbeFailed: לא ניתן היה לקרוא את אישור השרת כדי לאמת אותו. ייתכן שהחיבור אינו יציב או שהשרת אינו זמין.
 
 home:
@@ -607,6 +608,35 @@ checklists:
   itemRemoved: הפריט הוסר
   undo: בטל
   selectItems: בחירה
+  tasksSync:
+    menuAction: "סנכרון עם משימות …"
+    title: "סנכרון עם משימות"
+    hint: "פריטים מהרשימה הזו יופיעו ב־Nextcloud משימות ובכל אפליקציית משימות שמחוברת לחשבון שלך. הם גלויים רק לך; חברים אחרים יכולים להפעיל זאת לעצמם."
+    taskListGone: "רשימת המשימות שהרשימה הזו סונכרנה אליה נמחקה או שכבר אי אפשר לשנות אותה. יש לבחור רשימה אחרת."
+    taskList: "רשימת משימות"
+    newTaskList: "רשימת משימות חדשה"
+    newName: "שם רשימת המשימות החדשה"
+    scope: "פריטים לסנכרון"
+    scopeAll: "כל הפריטים"
+    scopeScheduled: "רק פריטים מתוזמנים"
+    turnOn: "הפעלה"
+    save: "שמירה"
+    cancel: "ביטול"
+    turnOff: "כיבוי"
+    back: "חזרה"
+    offQuestion: "מה לעשות עם המשימות המסונכרנות?"
+    removeTasks: "הסרת המשימות המסונכרנות"
+    keepTasks: "השארתן כמשימות רגילות"
+    removeTasksHint: "המשימות יוסרו ממשימות. רשימת משימות ש־Pantry יצרה תוסר גם היא כשתתרוקן."
+    keepTasksHint: "המשימות יישארו במשימות כמשימות שלך. שינויים ב־Pantry כבר לא יגיעו אליהן, ושינויים בהן כבר לא יגיעו ל־Pantry."
+    turnedOn: "הסנכרון עם משימות פעיל"
+    turnedOff: "הסנכרון עם משימות כבוי"
+    loadFailed: "לא ניתן לטעון את רשימות המשימות שלך."
+    saveFailed: "לא ניתן לעדכן את הסנכרון עם משימות."
+    syncToTasks: "סנכרון למשימות"
+    swipeSyncToTasks: "למשימות"
+    relinked(String name): '"$name" חזר למשימות שלך'
+    relinkFailed: "לא ניתן לסנכרן את הפריט למשימות."
   menu:
     sortAndView: מיון ותצוגה
     manage: ניהול
@@ -969,7 +999,7 @@ listKinds:
     newList: רשימת סימון חדשה
     createTitle: צוררשימת סימון
     editTitle: ערוךרשימת סימון
-    duplicateTitle: שכפלרשימת סימון
+    duplicateTitle: שכפל רשימת סימון
     duplicateFailed: לא ניתן היה לשכפל את רשימת הסימון
     listMenu: פעולות רשימת סימון
     deleteDialogTitle: הסררשימת סימון
@@ -1469,10 +1499,15 @@ shopping:
   editTotals: עריכת סכומים
   doneEditing: סיום
   putAwayTitle: "אחסון"
-  putAwayHint: "יש לבחור לאן מוכנס מה שנקנה. כל פריט מתחיל במקום שבו הוא מאוחסן בדרך כלל."
-  putAwayFull: "מלא"
+  putAwayFill: "מילוי"
+  putAwayFillHint: "ממלא את הפריט עד היעד שלו. יש להקיש כדי להזין כמות במקום."
+  putAwayMoveTo: "העברה אל"
+  putAwaySplitWith: "לשים חלק גם ב…"
+  putAwayPutIn: "אחסון ב…"
+  putAwayNotPutAwayCount(int count): "${_plural(count, one: 'פריט אחד לא אוחסן', many: '$count לא אוחסנו')}"
+  putAwayItemActions(String item): "היכן לאחסן את $item"
+  putAwayPlace(String item): "אחסון $item"
   putAwayRemove: "הסרה מרשימת המלאי הזו"
-  putAwayAdd: "הוספה לרשימת מלאי …"
   notPutAway: "לא אוחסן"
   unknownInventory: "רשימת מלאי לא ידועה"
   putAwayAmount(String item, String storage): "הכמות של $item שאוחסנה ב־$storage"
@@ -1725,6 +1760,7 @@ wear:
   qrShowCode: הצגת הקוד
   qrUnreachable: לא הצלחנו להגיע לשרת הזה
   qrExpired: הקוד פג
+  qrNotSaved: "לא ניתן לשמור את ההתחברות בשעון הזה"
   qrStartOver: להתחיל מחדש
   certUntrustedBody(String host): "‏${host} שלח אישור שהשעון הזה לא יכול לאמת. תנו בו אמון רק אם טביעת האצבע היא זו שציפיתם לה."
   certUntrustedShort: השרת לא מאומת

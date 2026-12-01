@@ -388,6 +388,12 @@ Please complete login in your browser.""";
       """The server took too long to respond. Check your network or VPN connection and try again.""";
 
   /// ```dart
+  /// "Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again."
+  /// ```
+  String get couldNotSaveSignIn =>
+      """Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again.""";
+
+  /// ```dart
   /// "Couldn't read the server's certificate to verify it. The connection may be unstable, or the server may be unreachable."
   /// ```
   String get certProbeFailed =>
@@ -3087,6 +3093,8 @@ class ChecklistsMessages {
   /// "Select items"
   /// ```
   String get selectItems => """Select items""";
+  TasksSyncChecklistsMessages get tasksSync =>
+      TasksSyncChecklistsMessages(this);
   MenuChecklistsMessages get menu => MenuChecklistsMessages(this);
   BatchChecklistsMessages get batch => BatchChecklistsMessages(this);
 
@@ -3823,6 +3831,155 @@ class FiltersChecklistsMessages {
   /// "Any currency"
   /// ```
   String get anyCurrency => """Any currency""";
+}
+
+class TasksSyncChecklistsMessages {
+  final ChecklistsMessages _parent;
+  const TasksSyncChecklistsMessages(this._parent);
+
+  /// ```dart
+  /// "Sync with Tasks …"
+  /// ```
+  String get menuAction => """Sync with Tasks …""";
+
+  /// ```dart
+  /// "Sync with Tasks"
+  /// ```
+  String get title => """Sync with Tasks""";
+
+  /// ```dart
+  /// "Items on this list show up in Nextcloud Tasks and any to-do app connected to your account. Only you see them; other members can turn this on for themselves."
+  /// ```
+  String get hint =>
+      """Items on this list show up in Nextcloud Tasks and any to-do app connected to your account. Only you see them; other members can turn this on for themselves.""";
+
+  /// ```dart
+  /// "The task list this list synced into is gone or can no longer be changed. Pick another one."
+  /// ```
+  String get taskListGone =>
+      """The task list this list synced into is gone or can no longer be changed. Pick another one.""";
+
+  /// ```dart
+  /// "Task list"
+  /// ```
+  String get taskList => """Task list""";
+
+  /// ```dart
+  /// "New task list"
+  /// ```
+  String get newTaskList => """New task list""";
+
+  /// ```dart
+  /// "Name of the new task list"
+  /// ```
+  String get newName => """Name of the new task list""";
+
+  /// ```dart
+  /// "Items to sync"
+  /// ```
+  String get scope => """Items to sync""";
+
+  /// ```dart
+  /// "All items"
+  /// ```
+  String get scopeAll => """All items""";
+
+  /// ```dart
+  /// "Only scheduled items"
+  /// ```
+  String get scopeScheduled => """Only scheduled items""";
+
+  /// ```dart
+  /// "Turn on"
+  /// ```
+  String get turnOn => """Turn on""";
+
+  /// ```dart
+  /// "Save"
+  /// ```
+  String get save => """Save""";
+
+  /// ```dart
+  /// "Cancel"
+  /// ```
+  String get cancel => """Cancel""";
+
+  /// ```dart
+  /// "Turn off"
+  /// ```
+  String get turnOff => """Turn off""";
+
+  /// ```dart
+  /// "Back"
+  /// ```
+  String get back => """Back""";
+
+  /// ```dart
+  /// "What should happen to the synced tasks?"
+  /// ```
+  String get offQuestion => """What should happen to the synced tasks?""";
+
+  /// ```dart
+  /// "Remove the synced tasks"
+  /// ```
+  String get removeTasks => """Remove the synced tasks""";
+
+  /// ```dart
+  /// "Keep them as normal tasks"
+  /// ```
+  String get keepTasks => """Keep them as normal tasks""";
+
+  /// ```dart
+  /// "The tasks are removed from Tasks. A task list Pantry created is removed too once it is empty."
+  /// ```
+  String get removeTasksHint =>
+      """The tasks are removed from Tasks. A task list Pantry created is removed too once it is empty.""";
+
+  /// ```dart
+  /// "The tasks stay in Tasks as your own. Changes in Pantry no longer reach them, and changes to them no longer reach Pantry."
+  /// ```
+  String get keepTasksHint =>
+      """The tasks stay in Tasks as your own. Changes in Pantry no longer reach them, and changes to them no longer reach Pantry.""";
+
+  /// ```dart
+  /// "Tasks sync is on"
+  /// ```
+  String get turnedOn => """Tasks sync is on""";
+
+  /// ```dart
+  /// "Tasks sync is off"
+  /// ```
+  String get turnedOff => """Tasks sync is off""";
+
+  /// ```dart
+  /// "Couldn't load your task lists."
+  /// ```
+  String get loadFailed => """Couldn't load your task lists.""";
+
+  /// ```dart
+  /// "Couldn't update Tasks sync."
+  /// ```
+  String get saveFailed => """Couldn't update Tasks sync.""";
+
+  /// ```dart
+  /// "Sync to Tasks"
+  /// ```
+  String get syncToTasks => """Sync to Tasks""";
+
+  /// ```dart
+  /// "To Tasks"
+  /// ```
+  String get swipeSyncToTasks => """To Tasks""";
+
+  /// ```dart
+  /// ""$name" is back in your Tasks"
+  /// ```
+  String relinked(String name) => """"$name" is back in your Tasks""";
+
+  /// ```dart
+  /// "Couldn't sync the item to Tasks."
+  /// ```
+  String get relinkFailed => """Couldn't sync the item to Tasks.""";
 }
 
 class MenuChecklistsMessages {
@@ -7682,25 +7839,51 @@ class ShoppingMessages {
   String get putAwayTitle => """Put away""";
 
   /// ```dart
-  /// "Choose where what you bought goes. Each item starts where it usually goes."
+  /// "Fill"
   /// ```
-  String get putAwayHint =>
-      """Choose where what you bought goes. Each item starts where it usually goes.""";
+  String get putAwayFill => """Fill""";
 
   /// ```dart
-  /// "Full"
+  /// "Fills the item up to its target. Tap to enter an amount instead."
   /// ```
-  String get putAwayFull => """Full""";
+  String get putAwayFillHint =>
+      """Fills the item up to its target. Tap to enter an amount instead.""";
+
+  /// ```dart
+  /// "Move to"
+  /// ```
+  String get putAwayMoveTo => """Move to""";
+
+  /// ```dart
+  /// "Also put some in"
+  /// ```
+  String get putAwaySplitWith => """Also put some in""";
+
+  /// ```dart
+  /// "Put in"
+  /// ```
+  String get putAwayPutIn => """Put in""";
+
+  /// ```dart
+  /// "${_plural(count, one: '1 not put away', many: '$count not put away')}"
+  /// ```
+  String putAwayNotPutAwayCount(int count) =>
+      """${_plural(count, one: '1 not put away', many: '$count not put away')}""";
+
+  /// ```dart
+  /// "Where $item goes"
+  /// ```
+  String putAwayItemActions(String item) => """Where $item goes""";
+
+  /// ```dart
+  /// "Put away $item"
+  /// ```
+  String putAwayPlace(String item) => """Put away $item""";
 
   /// ```dart
   /// "Remove from this storage"
   /// ```
   String get putAwayRemove => """Remove from this storage""";
-
-  /// ```dart
-  /// "Add to a storage …"
-  /// ```
-  String get putAwayAdd => """Add to a storage …""";
 
   /// ```dart
   /// "Not put away"
@@ -8987,6 +9170,11 @@ class WearMessages {
   String get qrExpired => """The code expired""";
 
   /// ```dart
+  /// "Couldn't save the sign-in on this watch"
+  /// ```
+  String get qrNotSaved => """Couldn't save the sign-in on this watch""";
+
+  /// ```dart
   /// "Start over"
   /// ```
   String get qrStartOver => """Start over""";
@@ -9587,6 +9775,8 @@ Please complete login in your browser.""",
       """Couldn't reach the server. Check the address, and your network or VPN connection.""",
   """login.connectionTimeout""":
       """The server took too long to respond. Check your network or VPN connection and try again.""",
+  """login.couldNotSaveSignIn""":
+      """Signed in, but this device couldn't save your sign-in. Clear Pantry's storage in your device settings, then sign in again.""",
   """login.certProbeFailed""":
       """Couldn't read the server's certificate to verify it. The connection may be unstable, or the server may be unreachable.""",
   """home.noHouses""": """No houses yet.""",
@@ -10165,6 +10355,39 @@ Password: pantry-rocks""",
   """checklists.itemRemoved""": """Item removed""",
   """checklists.undo""": """Undo""",
   """checklists.selectItems""": """Select items""",
+  """checklists.tasksSync.menuAction""": """Sync with Tasks …""",
+  """checklists.tasksSync.title""": """Sync with Tasks""",
+  """checklists.tasksSync.hint""":
+      """Items on this list show up in Nextcloud Tasks and any to-do app connected to your account. Only you see them; other members can turn this on for themselves.""",
+  """checklists.tasksSync.taskListGone""":
+      """The task list this list synced into is gone or can no longer be changed. Pick another one.""",
+  """checklists.tasksSync.taskList""": """Task list""",
+  """checklists.tasksSync.newTaskList""": """New task list""",
+  """checklists.tasksSync.newName""": """Name of the new task list""",
+  """checklists.tasksSync.scope""": """Items to sync""",
+  """checklists.tasksSync.scopeAll""": """All items""",
+  """checklists.tasksSync.scopeScheduled""": """Only scheduled items""",
+  """checklists.tasksSync.turnOn""": """Turn on""",
+  """checklists.tasksSync.save""": """Save""",
+  """checklists.tasksSync.cancel""": """Cancel""",
+  """checklists.tasksSync.turnOff""": """Turn off""",
+  """checklists.tasksSync.back""": """Back""",
+  """checklists.tasksSync.offQuestion""":
+      """What should happen to the synced tasks?""",
+  """checklists.tasksSync.removeTasks""": """Remove the synced tasks""",
+  """checklists.tasksSync.keepTasks""": """Keep them as normal tasks""",
+  """checklists.tasksSync.removeTasksHint""":
+      """The tasks are removed from Tasks. A task list Pantry created is removed too once it is empty.""",
+  """checklists.tasksSync.keepTasksHint""":
+      """The tasks stay in Tasks as your own. Changes in Pantry no longer reach them, and changes to them no longer reach Pantry.""",
+  """checklists.tasksSync.turnedOn""": """Tasks sync is on""",
+  """checklists.tasksSync.turnedOff""": """Tasks sync is off""",
+  """checklists.tasksSync.loadFailed""": """Couldn't load your task lists.""",
+  """checklists.tasksSync.saveFailed""": """Couldn't update Tasks sync.""",
+  """checklists.tasksSync.syncToTasks""": """Sync to Tasks""",
+  """checklists.tasksSync.swipeSyncToTasks""": """To Tasks""",
+  """checklists.tasksSync.relinkFailed""":
+      """Couldn't sync the item to Tasks.""",
   """checklists.menu.sortAndView""": """Sort & view""",
   """checklists.menu.manage""": """Manage""",
   """checklists.menu.list""": """List""",
@@ -10929,11 +11152,13 @@ Password: pantry-rocks""",
   """shopping.editTotals""": """Edit totals""",
   """shopping.doneEditing""": """Done""",
   """shopping.putAwayTitle""": """Put away""",
-  """shopping.putAwayHint""":
-      """Choose where what you bought goes. Each item starts where it usually goes.""",
-  """shopping.putAwayFull""": """Full""",
+  """shopping.putAwayFill""": """Fill""",
+  """shopping.putAwayFillHint""":
+      """Fills the item up to its target. Tap to enter an amount instead.""",
+  """shopping.putAwayMoveTo""": """Move to""",
+  """shopping.putAwaySplitWith""": """Also put some in""",
+  """shopping.putAwayPutIn""": """Put in""",
   """shopping.putAwayRemove""": """Remove from this storage""",
-  """shopping.putAwayAdd""": """Add to a storage …""",
   """shopping.notPutAway""": """Not put away""",
   """shopping.unknownInventory""": """Unknown inventory""",
   """shopping.remindersTitle""": """Reminders""",
@@ -11148,6 +11373,7 @@ Password: pantry-rocks""",
   """wear.qrShowCode""": """Show code""",
   """wear.qrUnreachable""": """Couldn't reach that server""",
   """wear.qrExpired""": """The code expired""",
+  """wear.qrNotSaved""": """Couldn't save the sign-in on this watch""",
   """wear.qrStartOver""": """Start over""",
   """wear.certUntrustedShort""": """Server not verified""",
   """wear.serverMovedShort""": """Server address moved""",
