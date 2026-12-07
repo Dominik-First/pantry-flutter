@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart' as models;
@@ -25,6 +25,7 @@ Future<Set<int>?> pickShoppingItems(
 }) {
   return Navigator.of(context).push<Set<int>>(
     itemModalRoute(
+      context,
       _ShoppingItemPickerView(
         items: items,
         categories: categories,

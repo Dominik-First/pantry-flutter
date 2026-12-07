@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/widgets/overflow_grid.dart';
 import 'package:pantry/widgets/overflow_menu.dart';
@@ -296,7 +296,7 @@ void main() {
           Align(
             alignment: AlignmentDirectional.topEnd,
             child: opener((context) async {
-              picked = await showOverflowListPopover(
+              picked = await showOverflowList(
                 context,
                 entries: () => groupsFor(state).first.entries,
                 listenable: state,
@@ -345,7 +345,7 @@ void main() {
       await tester.pumpWidget(
         wrapForTest(
           opener((context) async {
-            picked = await showOverflowListPopover(
+            picked = await showOverflowList(
               context,
               entries: () => groupsFor(state).first.entries,
             );

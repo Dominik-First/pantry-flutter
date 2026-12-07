@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -179,7 +179,7 @@ void main() {
     });
   });
 
-  testWidgets('the list form links to the defaults instead of its own radio', (
+  testWidgets('the list form links to its settings instead of its own radio', (
     tester,
   ) async {
     await withServer(() async {
@@ -201,13 +201,13 @@ void main() {
 
       await pumpForm(editing: true);
       expect(find.text(m.checklists.listRecurrence.remember), findsNothing);
-      final link = find.text(m.checklists.itemDefaults.title);
+      final link = find.text(m.checklists.listSettingsTitle);
       expect(link, findsOneWidget);
 
-      // A list that does not exist yet has no defaults to edit.
+      // A list that does not exist yet has no settings to edit.
       await pumpForm(editing: false);
       expect(find.text(m.checklists.listRecurrence.remember), findsNothing);
-      expect(find.text(m.checklists.itemDefaults.title), findsNothing);
+      expect(find.text(m.checklists.listSettingsTitle), findsNothing);
       await quiesce(tester);
     });
   });

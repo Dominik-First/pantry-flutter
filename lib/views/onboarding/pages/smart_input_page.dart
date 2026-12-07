@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -54,6 +54,7 @@ class SmartInputOnboardingPage extends StatelessWidget {
             text: ob.smartInputHow(
               m.settings.title,
               m.settings.interfaceSection,
+              m.settings.interfaceListsSection,
               m.settings.smartItemInput,
             ),
           ),

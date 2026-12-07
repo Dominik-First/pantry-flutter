@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
+import 'package:pantry_core/utils/template_update_strings.dart';
 
 import 'checklists_controller.dart';
 
@@ -86,7 +87,9 @@ class TemplateListsField extends StatelessWidget {
         value: value.everyList,
         onChanged: (on) => onChanged(value.copyWith(everyList: on)),
       ),
-      trailing: ServerFeature.templateLearnItems
+      trailing: ServerFeature.templateUpdateItems
+          ? _LearnModeSection(value: value, onChanged: onChanged)
+          : ServerFeature.templateLearnItems
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
@@ -110,6 +113,91 @@ class TemplateListsField extends StatelessWidget {
       options: value.everyList ? null : options,
       selected: value.listIds,
       onChanged: (ids) => onChanged(value.copyWith(listIds: ids)),
+    );
+  }
+}
+
+/// Whether the template takes items from its lists: never, new ones only, or
+/// new ones and later edits to them, with the details those edits may change.
+class _LearnModeSection extends StatelessWidget {
+  final TemplateLists value;
+  final ValueChanged<TemplateLists> onChanged;
+
+  const _LearnModeSection({required this.value, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final hintStyle = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
+    final mode = value.learnMode;
+    final hint = switch (mode) {
+      TemplateLearnMode.off => null,
+      TemplateLearnMode.add => m.templates.learnItemsHint,
+      TemplateLearnMode.update => m.templates.updateItemsHint,
+    };
+    final updated = TemplateUpdateField.values.where(value.updates).length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const SizedBox(height: 16),
+        Text(
+          m.templates.learnLabel.toUpperCase(),
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.6,
+            color: cs.onSurfaceVariant,
+          ),
+        ),
+        RadioGroup<TemplateLearnMode>(
+          groupValue: mode,
+          onChanged: (v) {
+            if (v != null) onChanged(value.withLearnMode(v));
+          },
+          child: Column(
+            children: [
+              for (final option in TemplateLearnMode.values)
+                RadioListTile<TemplateLearnMode>(
+                  contentPadding: EdgeInsetsDirectional.zero,
+                  value: option,
+                  title: Text(switch (option) {
+                    TemplateLearnMode.off => m.templates.learnOff,
+                    TemplateLearnMode.add => m.templates.learnItems,
+                    TemplateLearnMode.update => m.templates.updateItems,
+                  }),
+                ),
+            ],
+          ),
+        ),
+        if (hint != null) Text(hint, style: hintStyle),
+        if (mode == TemplateLearnMode.update)
+          ExpansionTile(
+            tilePadding: EdgeInsetsDirectional.zero,
+            childrenPadding: EdgeInsetsDirectional.zero,
+            shape: const Border(),
+            collapsedShape: const Border(),
+            title: Text(m.templates.updateFieldsLabel),
+            subtitle: Text(
+              updated == TemplateUpdateField.values.length
+                  ? m.templates.updateFieldsAll
+                  : m.templates.updateFieldsSome(updated),
+              style: hintStyle,
+            ),
+            children: [
+              for (final field in TemplateUpdateField.values)
+                CheckboxListTile(
+                  contentPadding: EdgeInsetsDirectional.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  dense: true,
+                  title: Text(field.label),
+                  value: value.updates(field),
+                  onChanged: (on) =>
+                      onChanged(value.withUpdated(field, on ?? false)),
+                ),
+            ],
+          ),
+      ],
     );
   }
 }

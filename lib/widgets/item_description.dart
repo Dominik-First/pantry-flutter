@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry_core/models/item_chip.dart';
@@ -6,6 +6,8 @@ import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/utils/markdown_preview.dart';
 import 'package:pantry_core/utils/text_direction.dart';
 import 'package:pantry_core/widgets/entity_chip.dart';
+
+import 'search_highlight.dart';
 
 /// Where an item's description is drawn on its row, for the rows that draw one
 /// at all. The setting's third value, showing nothing but the note icon, is
@@ -135,7 +137,7 @@ class ItemDescriptionLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final line = Text(
+    final line = HighlightedText(
       text,
       textDirection: detectTextDirection(text),
       maxLines: 1,

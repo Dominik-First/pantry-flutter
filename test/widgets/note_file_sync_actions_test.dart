@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/models/note.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -135,7 +135,9 @@ void main() {
     ) async {
       final holder = ValueNotifier<NavPrimaryAction?>(null);
       await tester.pumpWidget(
-        wrapForTest(NavActionOffer(holder: holder, actions: actions)),
+        wrapForTest(
+          NavActionOffer(holder: holder, tab: 'notes', actions: actions),
+        ),
       );
       await tester.pump();
       return holder.value;

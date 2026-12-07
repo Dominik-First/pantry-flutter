@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_styled_toast/flutter_styled_toast.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/utils/text_direction.dart';
@@ -132,6 +132,31 @@ void showUndoToast({
       },
     ),
   );
+}
+
+/// An Undo toast for a removal the server can't take back: [commit] waits until
+/// the toast has run its course without Undo, so undoing never has to reach
+/// the server at all.
+void showDeferredUndoToast({
+  required String message,
+  required String undoLabel,
+  required VoidCallback onUndo,
+  required Future<void> Function() commit,
+  Duration duration = const Duration(seconds: 6),
+}) {
+  var undone = false;
+  showUndoToast(
+    message: message,
+    undoLabel: undoLabel,
+    duration: duration,
+    onUndo: () async {
+      undone = true;
+      onUndo();
+    },
+  );
+  Timer(duration, () {
+    if (!undone) commit();
+  });
 }
 
 /// Drops whatever toast is on screen, without waiting out its exit animation.

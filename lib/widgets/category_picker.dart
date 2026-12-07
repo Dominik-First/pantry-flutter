@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/category.dart';
 import 'package:pantry_core/services/server_version_service.dart';
@@ -103,6 +103,7 @@ class CategoryPicker extends StatelessWidget {
     Navigator.of(context)
         .push<Category>(
           itemModalRoute(
+            context,
             CategoryFormView(houseId: houseId, defaultListId: listId),
           ),
         )

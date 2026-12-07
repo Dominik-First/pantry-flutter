@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:pantry_core/i18n.dart';
@@ -52,6 +52,19 @@ class StockDraft {
       shelfLifeDays: shelfLife,
     );
   }
+
+  /// An independent copy, for a form that may be cancelled.
+  StockDraft copy() => StockDraft._(
+    template: template,
+    mode: mode,
+    level: level,
+    quantity: quantity,
+    target: target,
+    reorderPoint: reorderPoint,
+    expiryMode: expiryMode,
+    expiresAt: expiresAt,
+    shelfLifeDays: shelfLifeDays,
+  )..conversionNote = conversionNote;
 
   /// Start a new inventory item on a list's item defaults.
   void applyStart(ItemStartValues start) {

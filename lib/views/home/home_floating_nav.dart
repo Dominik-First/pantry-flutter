@@ -1,7 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:pantry/views/onboarding/app_tour.dart';
+import 'package:pantry/widgets/bottom_edge_switcher.dart';
 
 typedef NavDestination = ({IconData icon, String label});
 
@@ -23,12 +26,21 @@ class NavPrimaryAction {
   /// say).
   final bool extended;
 
+  /// Marks the button with a dot, for a state worth noticing from the bar,
+  /// such as a search still narrowing the screen.
+  final bool badge;
+
+  /// The tour step that spotlights the button, wherever it lands.
+  final TourStep? tourStep;
+
   const NavPrimaryAction({
     required this.icon,
     required this.label,
     this.onTap,
     this.menu = const [],
     this.extended = false,
+    this.badge = false,
+    this.tourStep,
   });
 
   // Sections re-offer their action on every build, and each offer carries
@@ -41,6 +53,8 @@ class NavPrimaryAction {
       other.icon == icon &&
       other.label == label &&
       other.extended == extended &&
+      other.badge == badge &&
+      other.tourStep == tourStep &&
       other.menu.length == menu.length &&
       Iterable<int>.generate(menu.length).every(
         (i) =>
@@ -53,6 +67,8 @@ class NavPrimaryAction {
     icon,
     label,
     extended,
+    badge,
+    tourStep,
     Object.hashAll([for (final a in menu) Object.hash(a.icon, a.label)]),
   );
 }
@@ -87,6 +103,19 @@ class FloatingNavEdge extends InheritedWidget {
   bool updateShouldNotify(FloatingNavEdge oldWidget) => oldWidget.end != end;
 }
 
+/// Size of the side button, which sits in the column above the trailing
+/// button, at the height of a section's resting bar along the bottom: the same
+/// height as the add-item bar's box.
+const double kNavSideButtonSize = 46;
+
+/// How far the add-item bar's box sits above the bottom of its slot, which the
+/// side button rises by to line up with it.
+const double _sideButtonLift = 12;
+
+/// The room a resting bar along the bottom leaves for the side button beside
+/// it.
+const double kNavSideButtonFootprint = kNavSideButtonSize + _gap;
+
 /// Height the floating bar occupies above the bottom safe-area inset. Content
 /// under the bar reserves this much so its last row stays reachable.
 const double kFloatingNavReserve =
@@ -120,6 +149,9 @@ class HomeFloatingNav extends StatefulWidget {
   final List<NavDestination> destinations;
   final NavPrimaryAction? action;
 
+  /// The section's second button, stacked above [action].
+  final NavPrimaryAction? sideAction;
+
   /// Endpoints of a move that skips over destinations, while one is running.
   /// The indicator then travels between those two alone, leaving the
   /// destinations it passes over untouched.
@@ -142,6 +174,7 @@ class HomeFloatingNav extends StatefulWidget {
     required this.onTap,
     required this.destinations,
     required this.action,
+    this.sideAction,
     this.jump,
     this.visible = true,
     this.footprintHolder,
@@ -215,7 +248,10 @@ class _HomeFloatingNavState extends State<HomeFloatingNav>
       if (mounted) _publishFootprint();
     });
 
-    if (!showPill && action == null) return const SizedBox.shrink();
+    final side = widget.sideAction;
+    if (!showPill && action == null && side == null) {
+      return const SizedBox.shrink();
+    }
 
     return PopScope(
       canPop: !_menuOpen,
@@ -244,11 +280,11 @@ class _HomeFloatingNavState extends State<HomeFloatingNav>
                 : AlignmentDirectional.bottomEnd,
             child: AnimatedSlide(
               offset: widget.visible ? Offset.zero : const Offset(0, 1.4),
-              duration: const Duration(milliseconds: 240),
+              duration: bottomEdgeMotion(context),
               curve: Curves.easeOutCubic,
               child: AnimatedOpacity(
                 opacity: widget.visible ? 1 : 0,
-                duration: const Duration(milliseconds: 180),
+                duration: bottomEdgeMotion(context),
                 child: SafeArea(
                   top: false,
                   child: Padding(
@@ -274,6 +310,13 @@ class _HomeFloatingNavState extends State<HomeFloatingNav>
                                 onTap: _closeMenu,
                               ),
                             ),
+                        if (side != null)
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              bottom: _gap + _sideButtonLift,
+                            ),
+                            child: _SideButton(action: side),
+                          ),
                         Row(
                           mainAxisSize: showPill
                               ? MainAxisSize.max
@@ -479,44 +522,164 @@ class _TrailingButton extends StatelessWidget {
         angle: menuController.value * (math.pi * 3 / 4),
         child: child,
       ),
-      child: Icon(action.icon, color: cs.onPrimaryContainer),
+      child: _Badged(
+        show: action.badge,
+        child: Icon(action.icon, color: cs.onPrimaryContainer),
+      ),
     );
 
-    return Tooltip(
-      message: action.label,
-      child: Material(
-        color: cs.primaryContainer,
-        elevation: 3,
-        shadowColor: Colors.black26,
-        shape: const StadiumBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: _barHeight,
-            child: action.extended
-                ? Padding(
-                    padding: const EdgeInsetsDirectional.fromSTEB(20, 0, 24, 0),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        icon,
-                        const SizedBox(width: 8),
-                        Text(
-                          action.label,
-                          style: Theme.of(context).textTheme.labelLarge
-                              ?.copyWith(color: cs.onPrimaryContainer),
-                        ),
-                      ],
+    return _inTour(
+      action,
+      Tooltip(
+        message: action.label,
+        child: Material(
+          color: cs.primaryContainer,
+          elevation: 3,
+          shadowColor: Colors.black26,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: SizedBox(
+              height: _barHeight,
+              child: action.extended
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.fromSTEB(
+                        20,
+                        0,
+                        24,
+                        0,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          icon,
+                          const SizedBox(width: 8),
+                          Text(
+                            action.label,
+                            style: Theme.of(context).textTheme.labelLarge
+                                ?.copyWith(color: cs.onPrimaryContainer),
+                          ),
+                        ],
+                      ),
+                    )
+                  : SizedBox(
+                      width: _barHeight,
+                      child: Center(child: icon),
                     ),
-                  )
-                : SizedBox(
-                    width: _barHeight,
-                    child: Center(child: icon),
-                  ),
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// [child], spotlit by [action]'s tour step when it has one.
+Widget _inTour(NavPrimaryAction action, Widget child) {
+  final step = action.tourStep;
+  return step == null ? child : TourTarget(step: step, child: child);
+}
+
+/// The section's second button: smaller than the trailing one and quieter,
+/// so the main action stays the obvious one. Several actions open as a menu
+/// from it.
+class _SideButton extends StatelessWidget {
+  final NavPrimaryAction action;
+
+  const _SideButton({required this.action});
+
+  Future<void> _openMenu(BuildContext context) async {
+    final box = context.findRenderObject() as RenderBox?;
+    final overlay =
+        Overlay.of(context).context.findRenderObject() as RenderBox?;
+    if (box == null || overlay == null) return;
+    final topLeft = box.localToGlobal(Offset.zero, ancestor: overlay);
+    final picked = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        topLeft.dx,
+        topLeft.dy,
+        overlay.size.width - topLeft.dx - box.size.width,
+        overlay.size.height - topLeft.dy,
+      ),
+      items: [
+        for (var i = 0; i < action.menu.length; i++)
+          PopupMenuItem(
+            value: i,
+            child: Row(
+              children: [
+                Icon(action.menu[i].icon, size: 20),
+                const SizedBox(width: 12),
+                Text(action.menu[i].label),
+              ],
+            ),
+          ),
+      ],
+    );
+    if (picked != null) action.menu[picked].onTap();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return _inTour(
+      action,
+      Tooltip(
+        message: action.label,
+        child: Material(
+          color: cs.surfaceContainerHigh,
+          elevation: 3,
+          shadowColor: Colors.black26,
+          shape: const CircleBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: action.menu.isNotEmpty
+                ? () => _openMenu(context)
+                : action.onTap,
+            child: SizedBox.square(
+              dimension: kNavSideButtonSize,
+              child: Center(
+                child: _Badged(
+                  show: action.badge,
+                  child: Icon(action.icon, color: cs.onSurface),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// [child] with a small dot at its top end when [show] is set.
+class _Badged extends StatelessWidget {
+  final bool show;
+  final Widget child;
+
+  const _Badged({required this.show, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!show) return child;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        PositionedDirectional(
+          top: -2,
+          end: -2,
+          child: Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

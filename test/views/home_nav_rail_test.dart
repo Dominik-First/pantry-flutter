@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry/views/home/home_floating_nav.dart';
 import 'package:pantry/views/home/home_nav_rail.dart';
@@ -163,5 +163,25 @@ void main() {
     );
     expect(centerY(tester, 'Photo Board'), lessThan(centerY(tester, 'Fridge')));
     expect(centerY(tester, 'Fridge'), lessThan(centerY(tester, 'Notes Wall')));
+  });
+
+  testWidgets('the trailing slot sits at the rail\'s foot', (tester) async {
+    await tester.pumpWidget(
+      wrapForTest(
+        HomeNavRail(
+          extended: true,
+          selectedIndex: 0,
+          onDestinationSelected: (_) {},
+          destinations: destinations,
+          trailing: const Text('Profile'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final railBottom = tester.getBottomLeft(find.byType(HomeNavRail)).dy;
+    final profile = tester.getRect(find.text('Profile'));
+    expect(profile.top, greaterThan(centerY(tester, 'Notes Wall')));
+    expect(railBottom - profile.bottom, lessThan(40));
   });
 }

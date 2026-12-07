@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/models/checklist.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
@@ -50,7 +50,7 @@ class SwitcherDropdownRoute extends PopupRoute<void> {
       child: SheetHost(
         controller: checklistsController,
         itemCountForList: itemCountForList,
-        desktop: true,
+        asDropdown: true,
         duplicating: duplicating,
       ),
     );

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/models/checklist.dart';
@@ -10,13 +10,13 @@ import 'package:pantry_core/sync/sync_manager.dart';
 import 'package:pantry_core/utils/checklist_icons.dart';
 import 'package:pantry_core/utils/color.dart';
 import 'package:pantry_core/utils/list_kind_strings.dart';
-import 'package:pantry_core/utils/platform_info.dart';
+import 'package:pantry/utils/form_factor.dart';
 import 'package:pantry/theme/app_theme.dart';
 import 'package:pantry/utils/app_toast.dart';
 import 'package:pantry/views/checklists/checklists_controller.dart';
 
 import 'form_components.dart';
-import 'item_defaults_view.dart';
+import 'list_settings_view.dart';
 import 'switcher_widgets.dart';
 import 'template_attachments_field.dart';
 
@@ -133,8 +133,16 @@ class _ListFormStageState extends State<ListFormStage> {
     final changed = isTemplate
         ? _templateLists.everyList != _initialTemplateLists.everyList ||
               _templateLists.learnItems != _initialTemplateLists.learnItems ||
-              !_sameIds(_templateLists.listIds, _initialTemplateLists.listIds)
-        : !_sameIds(_templateIds, _initialTemplateIds);
+              _templateLists.updateItems != _initialTemplateLists.updateItems ||
+              !_sameEntries(
+                _templateLists.listIds,
+                _initialTemplateLists.listIds,
+              ) ||
+              !_sameEntries(
+                _templateLists.updateSkipFields,
+                _initialTemplateLists.updateSkipFields,
+              )
+        : !_sameEntries(_templateIds, _initialTemplateIds);
     if (!changed) return;
     final controller = widget.controller;
     final templateLists = _templateLists;
@@ -153,7 +161,7 @@ class _ListFormStageState extends State<ListFormStage> {
     }
   }
 
-  static bool _sameIds(List<int> a, List<int> b) =>
+  static bool _sameEntries<T>(List<T> a, List<T> b) =>
       a.length == b.length && a.toSet().containsAll(b);
 
   @override
@@ -325,7 +333,7 @@ class _ListFormStageState extends State<ListFormStage> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    if (PlatformInfo.isDesktopHost)
+                    if (isWideWindow(context))
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -405,14 +413,18 @@ class _ListFormStageState extends State<ListFormStage> {
                               setState(() => _templateIds = ids),
                         ),
                     ],
-                    if (_managesItemDefaults && widget.existing != null) ...[
+                    if (widget.existing case final existing?
+                        when ListSettingsView.hasSettings(
+                          widget.controller,
+                          existing,
+                        )) ...[
                       const SizedBox(height: 16),
                       InkWell(
                         borderRadius: BorderRadius.circular(SurfaceRadius.card),
-                        onTap: () => showItemDefaults(
+                        onTap: () => showListSettings(
                           context,
                           widget.controller,
-                          widget.existing!,
+                          existing,
                         ),
                         child: Ink(
                           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -431,7 +443,7 @@ class _ListFormStageState extends State<ListFormStage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      m.checklists.itemDefaults.title,
+                                      m.checklists.listSettingsTitle,
                                       style: const TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w700,
@@ -439,7 +451,7 @@ class _ListFormStageState extends State<ListFormStage> {
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      m.checklists.itemDefaults.intro,
+                                      m.checklists.listSettingsBody,
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: cs.onSurfaceVariant,

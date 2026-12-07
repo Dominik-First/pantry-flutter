@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry/views/onboarding/onboarding_pages.dart';
@@ -40,27 +40,12 @@ void main() {
     }
   });
 
-  test('the page is offered to Android only, new users included', () {
-    const android = OnboardingAudience(
-      isNewUser: false,
-      isAndroid: true,
-      isDesktop: false,
-    );
-    const newAndroid = OnboardingAudience(
-      isNewUser: true,
-      isAndroid: true,
-      isDesktop: false,
-    );
-    const iphone = OnboardingAudience(
-      isNewUser: false,
-      isAndroid: false,
-      isDesktop: false,
-    );
+  test('the page is offered to Android only', () {
+    const android = OnboardingAudience(isAndroid: true, isDesktop: false);
+    const iphone = OnboardingAudience(isAndroid: false, isDesktop: false);
     final entry = kAppOnboardingPages['0.31.0']!.single;
 
     expect(entry.showWhen!(android), isTrue);
-    // A fresh install has no other way to find out the watch app exists.
-    expect(entry.showWhen!(newAndroid), isTrue);
     expect(entry.showWhen!(iphone), isFalse);
   });
 }

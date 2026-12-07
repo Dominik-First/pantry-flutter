@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -11,6 +11,7 @@ import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/server_version_service.dart';
 import 'package:pantry_core/utils/version.dart';
+import 'package:pantry/views/shopping/shopping_history_view.dart';
 import 'package:pantry/views/shopping/shopping_start_view.dart';
 
 import '../helpers/test_app.dart';
@@ -159,5 +160,20 @@ void main() {
     );
 
     expect(created.single['allStores'], isTrue);
+  });
+
+  testWidgets('history opens from the start screen', (tester) async {
+    await pumpStart(tester, version: '0.38.0');
+
+    await tester.runAsync(
+      () => http.runWithClient(() async {
+        await tester.tap(find.byTooltip(m.shopping.historyTitle));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }, server),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.byType(ShoppingHistoryView), findsOneWidget);
   });
 }

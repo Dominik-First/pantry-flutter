@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/auth_service.dart';
 import 'package:pantry_core/utils/text_direction.dart';
@@ -153,6 +153,11 @@ class _WatchPairingViewState extends State<WatchPairingView> {
                     textDirection: detectTextDirection(paired.nodeName),
                   ),
                   subtitle: Text(m.watch.pairedStatus),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.more_horiz),
+                  title: Text(m.watch.chipsTitle),
+                  subtitle: Text(m.watch.chipsBody),
                 ),
                 ListTile(
                   leading: const Icon(Icons.link_off),

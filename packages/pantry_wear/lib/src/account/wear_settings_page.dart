@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pantry_core/i18n.dart';
 import 'package:pantry_core/services/prefs_service.dart';
 import 'package:pantry_core/services/theming_service.dart';
@@ -158,7 +158,7 @@ class _WearSettingsPageState extends State<WearSettingsPage>
     }
     row(
       icon: Icons.more_horiz,
-      label: m.settings.visibleChipsTitle,
+      label: m.wear.chipsTitle,
       value: m.wear.nSelected(visibleChipCount()),
       onTap: () => unawaited(_open(const ChipVisibilityPage())),
     );
